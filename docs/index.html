@@ -1955,7 +1955,7 @@
         <div class="flex flex-col text-left">
           <div class="flex items-center gap-2">
             <span class="font-black text-2xl md:text-3xl lg:text-4xl tracking-tight text-white select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">KaiDance</span>
-            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (Beta . 2026年 . 11月 . 第129次開發)">B.26.11.129</span>
+            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (Beta . 2026年 . 12月 . 第0次商業化升級)">B.26.12.0</span>
           </div>
           <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
         </div>
@@ -2016,7 +2016,7 @@
           </div>
           <div class="flex flex-col text-left leading-tight pr-0.5">
             <span id="home-vip-logo-title" class="text-[10px] sm:text-[11px] font-black text-slate-950 tracking-tight">VIP 訂閱通行證</span>
-            <span id="home-vip-status-text" class="text-[8px] sm:text-[9px] font-extrabold text-amber-950/90">🔒 免費體驗 (4首)</span>
+            <span id="home-vip-status-text" class="text-[8px] sm:text-[9px] font-extrabold text-amber-950/90">🎵 2首免費 + 38首試跳</span>
           </div>
         </button>
 
@@ -2339,7 +2339,7 @@
             <span class="text-xl shrink-0">👑</span>
             <div class="min-w-0">
               <div class="font-bold text-sm text-amber-300 truncate" id="settings-vip-status-title">VIP 訂閱通行證 · 免費體驗版</div>
-              <div class="text-[11px] text-slate-300 truncate" id="settings-vip-status-desc">目前僅開放每顆星球精選 1 首與每位小隊長各 1 首代表曲 · 點擊管理訂閱或輸入密碼</div>
+              <div class="text-[11px] text-slate-300 truncate" id="settings-vip-status-desc">目前免費開放 Kai & Jessie 各 1 首全曲 + 38 首 30 秒試跳 · 點擊開啟 7 天免費 VIP</div>
             </div>
           </div>
           <button type="button" onclick="closeParentSettingsModal(); openSubscriptionModal({ source: 'settings_modal' });" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow hover:opacity-95 transition active:scale-95 shrink-0 ml-2 cursor-pointer">
@@ -2366,7 +2366,7 @@
       <div class="pt-3 flex items-center justify-between border-t border-slate-800">
         <div class="flex items-center gap-2">
           <button onclick="resetParentSettingsDefault()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">恢復預設值</button>
-          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.11.129</span>
+          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.0</span>
         </div>
         <button onclick="closeParentSettingsModal()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition active:scale-95">確認並儲存</button>
       </div>
@@ -2374,39 +2374,47 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 👑 彈窗：KaiDance 星際通行證訂閱專頁 (Subscription Paywall)  -->
-  <!-- 支援：單顆星球訂閱 / 全宇宙年訂(主推) / 終身買斷 / 優惠碼與管理員全開 / 到期自動重新上鎖 -->
+  <!-- 👑 彈窗：KAIquest 統一三檔付費牆 (Unified 3-Tier Paywall · Behind Parental Gate) -->
+  <!-- 3 Clean Tiers: Single Monthly / Single Annual VIP / KAIquest Family Pass (Best Value) -->
+  <!-- 含 3-Step 透明 7 天試用時間軸、TWD/USD 切換、Coming Next: KaiDraw 🎨、活動優惠碼 -->
   <!-- ========================================================= -->
-  <div id="modal-subscription-paywall" class="hidden fixed inset-0 z-[120] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto allow-touch-scroll" onclick="handleSubscriptionBackdropClick(event)">
-    <div class="relative bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/75 rounded-3xl p-4 sm:p-6 max-w-3xl w-full shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_40px_rgba(251,191,36,0.28)] text-white my-auto max-h-[94dvh] overflow-y-auto allow-touch-scroll">
-      
-      <!-- 頂部標題與關閉 -->
+  <div id="modal-subscription-paywall" class="hidden fixed inset-0 z-[120] bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto allow-touch-scroll" onclick="handleSubscriptionBackdropClick(event)">
+    <div class="relative bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-4 sm:p-6 max-w-4xl w-full shadow-[0_25px_70px_rgba(0,0,0,0.92),0_0_45px_rgba(251,191,36,0.28)] text-white my-auto max-h-[94dvh] overflow-y-auto allow-touch-scroll">
+
+      <!-- 頂部標題、幣別切換 (TWD / USD) 與關閉 -->
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/15">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 min-w-0">
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-300 to-orange-500 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(251,191,36,0.6)] border border-white shrink-0">
             👑
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-base sm:text-xl font-black text-white tracking-wide">KaiDance 星際通行證 · 訂閱解鎖中心</h3>
+              <h3 id="sub-modal-headline" class="text-base sm:text-xl font-black text-white tracking-wide">給孩子一份每天都想玩的 AI 成長禮物</h3>
               <span id="sub-modal-current-badge" class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black bg-slate-800 text-amber-300 border border-amber-400/50">
-                🔒 目前為免費體驗版 (開放4首)
+                🎵 免費版 (2首全曲 + 38首 30s 試跳)
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-sky-200/90 font-bold mt-0.5">
-              免費體驗每顆星球精選 1 首、每位小隊長 1 首代表曲與主題曲 · 訂閱立即解鎖全宇宙 40 首曲目！
+            <p id="sub-modal-subheadline" class="text-[11px] sm:text-xs text-sky-200/90 font-bold mt-0.5">
+              開啟 7 天免費 VIP：解鎖全宇宙 40 首品格舞曲、5 人戰隊、動物頭飾與 2–6 人全家同屏派對！
             </p>
           </div>
         </div>
-        <button type="button" onclick="closeSubscriptionModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition active:scale-95 shrink-0 cursor-pointer" title="關閉">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- 幣別切換 TWD / USD -->
+          <div class="flex items-center bg-slate-950/90 p-0.5 rounded-full border border-white/20 text-[10px] sm:text-xs font-black">
+            <button type="button" id="btn-currency-twd" onclick="setPaywallCurrency('TWD')" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 transition cursor-pointer">🇹🇼 TWD</button>
+            <button type="button" id="btn-currency-usd" onclick="setPaywallCurrency('USD')" class="px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer">🇺🇸 USD</button>
+          </div>
+          <button type="button" onclick="closeSubscriptionModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition active:scale-95 shrink-0 cursor-pointer" title="關閉">✕</button>
+        </div>
       </div>
 
-      <!-- 動態攔截提示橫幅 (當點擊 🔒 鎖頭歌曲時顯示) -->
+      <!-- 動態情境提示橫幅 -->
       <div id="sub-modal-trigger-banner" class="mt-3 p-3 rounded-2xl bg-amber-500/15 border border-amber-300/60 flex items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
-          <span id="sub-modal-trigger-icon" class="text-lg shrink-0">🔒</span>
+          <span id="sub-modal-trigger-icon" class="text-lg shrink-0">✨</span>
           <span id="sub-modal-trigger-text" class="font-bold text-amber-200 leading-snug">
-            每顆星球開放 1 首精選歌曲、每位戰隊小隊長各開放 1 首代表曲免費播放；其餘進階舞曲需訂閱通行證解鎖（到期自動恢復上鎖）。
+            免費版包含 Kai & Jessie 各 1 首完整舞曲與 38 首 30 秒高潮試跳；開啟 7 天免費試用立即解鎖完整 40 首與全家 2–6 人共舞！
           </span>
         </div>
         <span id="sub-modal-countdown-badge" class="hidden px-2.5 py-1 rounded-xl bg-rose-500/90 text-white font-mono font-black text-[11px] shrink-0 animate-pulse"></span>
@@ -2414,136 +2422,176 @@
 
       <!-- 已套用折扣碼橫幅 -->
       <div id="sub-discount-applied-banner" class="hidden mt-2.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/70 flex items-center justify-between text-xs text-emerald-200 font-black">
-        <span id="sub-discount-applied-text">🎉 已套用行銷優惠碼！以下方案價格已自動折抵！</span>
+        <span id="sub-discount-applied-text">🎉 已套用活動優惠碼！以下方案價格已自動折抵！</span>
         <button type="button" onclick="clearAppliedPromoDiscount()" class="text-[11px] underline text-emerald-300 hover:text-white ml-2 cursor-pointer">取消折扣</button>
       </div>
 
-      <!-- 三層付費方案選擇卡片 (方案 A: 單顆星球 / 方案 B: 全宇宙年訂主推 / 方案 C: 終身買斷) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3.5">
-        
-        <!-- 🪐 方案 A：單顆星球通行證 -->
-        <div id="plan-card-single_planet" onclick="selectSubscriptionPlan('single_planet')"
-             class=" rounded-2xl p-3.5 border-2 border-white/15 bg-slate-900/75 hover:border-sky-400/60 transition-all cursor-pointer flex flex-col justify-between relative">
-          <div>
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/25 text-sky-300 border border-sky-400/40">🪐 單顆星球訂閱</span>
-              <span id="plan-check-single_planet" class="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[10px] text-transparent">✓</span>
-            </div>
-            <h4 class="font-black text-sm sm:text-base text-white">單一星球通行證</h4>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span id="plan-price-single_planet" class="text-xl sm:text-2xl font-black text-sky-300 font-mono">NT$ 120</span>
-              <span class="text-[11px] text-slate-400 font-bold">/ 月 (30天)</span>
-              <span id="plan-orig-single_planet" class="hidden text-xs text-slate-500 line-through font-mono">NT$ 120</span>
-            </div>
-            <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
-              任選 1 顆星球解鎖該星球全部 10 首歌曲，適合先練習單一主題；30 天到期自動關閉。
-            </p>
-            <!-- 選擇要解鎖哪一顆星球 -->
-            <div class="mt-2.5 pt-2 border-t border-white/10" onclick="event.stopPropagation()">
-              <div class="text-[10px] font-bold text-sky-200 mb-1.5">選擇要訂閱的星球：</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" id="sub-planet-btn-album_1" onclick="selectSubTargetPlanet('album_1')" class="px-2 py-1 rounded-lg text-[10px] font-black border border-amber-400 bg-amber-400/25 text-amber-200 flex items-center gap-1 cursor-pointer">☀️ 晨光星球</button>
-                <button type="button" id="sub-planet-btn-album_2" onclick="selectSubTargetPlanet('album_2')" class="px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1 cursor-pointer">🪐 派對星球</button>
-                <button type="button" id="sub-planet-btn-album_3" onclick="selectSubTargetPlanet('album_3')" class="px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1 cursor-pointer">🌸 櫻花星球</button>
-                <button type="button" id="sub-planet-btn-album_4" onclick="selectSubTargetPlanet('album_4')" class="px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1 cursor-pointer">🌅 日落星球</button>
-              </div>
+      <!-- 🗓️ 透明 3 步 7 天免費試用時間軸 (Anti-Anxiety Timeline) -->
+      <div id="sub-trial-timeline-box" class="mt-3 p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-400/35">
+        <div id="sub-trial-timeline-title" class="text-[11px] font-black text-cyan-300 mb-2 flex items-center gap-1.5">
+          <span>🛡️</span>
+          <span>透明 3 步安心試用保證 · 絕不偷扣款</span>
+        </div>
+        <div id="sub-trial-timeline-steps" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <div class="flex items-center gap-2.5 p-2 rounded-xl bg-emerald-500/12 border border-emerald-400/35">
+            <div class="w-7 h-7 rounded-full bg-emerald-400 text-slate-950 font-black flex items-center justify-center text-[11px] shrink-0">D0</div>
+            <div class="min-w-0">
+              <div id="timeline-day0-title" class="font-black text-emerald-300 text-[11px]">今天（Day 0）NT$0</div>
+              <div id="timeline-day0-desc" class="text-[10px] text-slate-300">立即免費解鎖全部 VIP 功能</div>
             </div>
           </div>
-          <div class="mt-3 pt-2 border-t border-white/10 text-[10px] text-sky-300/90 font-bold">
-            ✓ 解鎖所選星球第 2～10 首
+          <div class="flex items-center gap-2.5 p-2 rounded-xl bg-amber-500/12 border border-amber-400/35">
+            <div class="w-7 h-7 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-[11px] shrink-0">D5</div>
+            <div class="min-w-0">
+              <div id="timeline-day5-title" class="font-black text-amber-300 text-[11px]">第 5 天（Day 5）提醒</div>
+              <div id="timeline-day5-desc" class="text-[10px] text-slate-300">主動寄送成長週報與到期提醒</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2 rounded-xl bg-sky-500/12 border border-sky-400/35">
+            <div class="w-7 h-7 rounded-full bg-sky-400 text-slate-950 font-black flex items-center justify-center text-[11px] shrink-0">D7</div>
+            <div class="min-w-0">
+              <div id="timeline-day7-title" class="font-black text-sky-300 text-[11px]">第 7 天（Day 7）自由決定</div>
+              <div id="timeline-day7-desc" class="text-[10px] text-slate-300">喜歡再續約，或一鍵取消免付費</div>
+            </div>
+          </div>
+        </div>
+        <div id="sub-monthly-no-trial-notice" class="hidden text-xs font-bold text-slate-200 flex items-center gap-2 py-1">
+          <span>🗓️</span>
+          <span id="sub-monthly-no-trial-text">月費方案按月計費（無免費試用期），隨時可於 Apple ID / Google Play 設定一鍵取消。建議選擇年費或全家桶享 7 天免費試用！</span>
+        </div>
+      </div>
+
+      <!-- 統一三檔付費卡片 (僅放 3 檔：單品月費 Anchor / 單品年費 VIP / KAIquest Family Pass 主打) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3.5 items-stretch">
+
+        <!-- 1. 單品月費 VIP (Anchor - 無試用) -->
+        <div id="plan-card-single_monthly" onclick="selectSubscriptionPlan('single_monthly')"
+             class="rounded-2xl p-3.5 border-2 border-white/15 bg-slate-900/75 hover:border-slate-400/60 transition-all cursor-pointer flex flex-col justify-between relative opacity-85 hover:opacity-100">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-700/80 text-slate-200 border border-white/20">🗓️ 單品月費 VIP</span>
+              <span id="plan-check-single_monthly" class="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[10px] text-transparent">✓</span>
+            </div>
+            <h4 id="plan-title-single_monthly" class="font-black text-sm sm:text-base text-white">KaiDance 單品月費</h4>
+            <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+              <span id="plan-price-single_monthly" class="text-xl sm:text-2xl font-black text-slate-100 font-mono">NT$290</span>
+              <span id="plan-unit-single_monthly" class="text-[11px] text-slate-400 font-bold">/ 月</span>
+              <span id="plan-orig-single_monthly" class="hidden text-xs text-slate-500 line-through font-mono">NT$290</span>
+            </div>
+            <div id="plan-trial-single_monthly" class="text-[10px] font-bold text-slate-400 mt-0.5">無免費試用 · 按月彈性扣款</div>
+            <ul class="text-[11px] text-slate-300 mt-2.5 space-y-1">
+              <li>✅ 解鎖 KaiDance 全部 40 首品格舞曲</li>
+              <li>✅ 5 人戰隊 ＋ 野生／農場動物頭飾</li>
+              <li>✅ 2–6 人全家同屏派對 ＋ 黑膠完整播放</li>
+            </ul>
+          </div>
+          <div class="mt-3 pt-2 border-t border-white/10 text-[10px] text-slate-400 font-bold">
+            僅含 KaiDance 單款 · 隨時可取消
           </div>
         </div>
 
-        <!-- 👑 方案 B：全宇宙暢跳年訂 (主力推薦 Hero Plan) -->
-        <div id="plan-card-all_annual" onclick="selectSubscriptionPlan('all_annual')"
-             class="rounded-2xl p-3.5 border-2 border-amber-400 bg-gradient-to-b from-amber-500/20 via-slate-900/90 to-slate-900 shadow-[0_0_25px_rgba(251,191,36,0.3)] transition-all cursor-pointer flex flex-col justify-between relative">
+        <!-- 2. 單品年費 VIP (7 天免費試用) -->
+        <div id="plan-card-single_annual" onclick="selectSubscriptionPlan('single_annual')"
+             class="rounded-2xl p-3.5 border-2 border-white/15 bg-slate-900/75 hover:border-sky-400/60 transition-all cursor-pointer flex flex-col justify-between relative opacity-90 hover:opacity-100">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span id="plan-badge-single_annual" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/25 text-sky-300 border border-sky-400/40">🎯 單品省 65%</span>
+              <span id="plan-check-single_annual" class="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[10px] text-transparent">✓</span>
+            </div>
+            <h4 id="plan-title-single_annual" class="font-black text-sm sm:text-base text-sky-200">KaiDance 單品年費 VIP</h4>
+            <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+              <span id="plan-price-single_annual" class="text-xl sm:text-2xl font-black text-sky-300 font-mono">NT$1,190</span>
+              <span id="plan-unit-single_annual" class="text-[11px] text-slate-300 font-bold">/ 年</span>
+              <span id="plan-orig-single_annual" class="text-xs text-slate-500 line-through font-mono">NT$3,480</span>
+            </div>
+            <div id="plan-avg-single_annual" class="text-[11px] font-black text-emerald-300 mt-0.5">🎁 含 7 天免費試用 · 約 NT$99/月</div>
+            <ul class="text-[11px] text-slate-200 mt-2 space-y-1">
+              <li>✅ 全面解鎖 <b class="text-sky-300">4 大星球 40 首完整舞曲</b></li>
+              <li>✅ 解鎖 <b class="text-sky-300">5 人戰隊 ＋ 野生／農場動物頭飾</b></li>
+              <li>✅ 解鎖 <b class="text-sky-300">2–6 人全家同屏共舞</b> ＆ 黑膠完整播</li>
+              <li>✅ 較月費直接省下 65%</li>
+            </ul>
+          </div>
+          <div class="mt-3 pt-2 border-t border-white/10 text-[10px] text-sky-300/90 font-bold">
+            ✓ 7 天免費體驗 · 第 5 天主動提醒
+          </div>
+        </div>
+
+        <!-- 3. 🌟 KAIquest Family Pass 全家桶 (Highlighted Best Value · Default Selected) -->
+        <div id="plan-card-family_pass" onclick="selectSubscriptionPlan('family_pass')"
+             class="rounded-2xl p-3.5 border-2 border-amber-400 bg-gradient-to-b from-amber-500/25 via-slate-900/95 to-slate-900 shadow-[0_0_30px_rgba(251,191,36,0.45)] transition-all cursor-pointer flex flex-col justify-between relative scale-[1.02]">
           <div class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-300 via-yellow-300 to-orange-400 text-slate-950 shadow-md border border-white">
-            🔥 85% 家長首選 · 最划算
+            ⭐ 最超值推薦 · Best Value
           </div>
           <div>
             <div class="flex items-center justify-between gap-1 mb-1 mt-0.5">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/25 text-amber-300 border border-amber-300/50">👑 全宇宙暢跳年訂</span>
-              <span id="plan-check-all_annual" class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs shadow">✓</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/25 text-amber-300 border border-amber-300/50">🌟 KAIquest 全家桶</span>
+              <span id="plan-check-family_pass" class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs shadow">✓</span>
             </div>
-            <h4 class="font-black text-sm sm:text-base text-amber-200">全宇宙 4 顆星球年度通行證</h4>
+            <h4 id="plan-title-family_pass" class="font-black text-sm sm:text-base text-amber-200">KAIquest Family Pass 全家桶</h4>
             <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
-              <span id="plan-price-all_annual" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">NT$ 890</span>
-              <span class="text-[11px] text-amber-100/90 font-bold">/ 年 (365天)</span>
-              <span id="plan-orig-all_annual" class="text-xs text-slate-400 line-through font-mono">NT$ 1,440</span>
+              <span id="plan-price-family_pass" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">NT$1,690</span>
+              <span id="plan-unit-family_pass" class="text-[11px] text-amber-100/90 font-bold">/ 年</span>
+              <span id="plan-orig-family_pass" class="text-xs text-slate-400 line-through font-mono">NT$2,380</span>
             </div>
-            <div id="plan-avg-all_annual" class="text-[11px] font-black text-emerald-300 mt-0.5">
-              ✨ 平均每月僅 NT$ 74 · 陪伴孩子黃金律動期
+            <div id="plan-avg-family_pass" class="text-[11px] font-black text-emerald-300 mt-0.5">
+              🎁 含 7 天免費試用 · 不到 NT$5/天！
             </div>
-            <ul class="text-[11px] text-slate-200 mt-2 space-y-1 font-medium">
-              <li>✅ 全面解鎖 <b class="text-amber-300">4 顆星球全部 40 首</b> 歌曲與引導動畫</li>
-              <li>✅ 解鎖 <b class="text-amber-300">Kai 舞蹈戰隊 5 位小隊長</b> 全 40 首歌單</li>
-              <li>✅ 解鎖 <b class="text-amber-300">宇宙唱片機</b> 四張專輯 40 首連續播放</li>
-              <li>✅ 一年到期若孩子長大不續訂即自動關閉，無負擔！</li>
+            <ul class="text-[11px] text-slate-100 mt-2 space-y-1 font-medium">
+              <li>✅ 一次解鎖 <b class="text-amber-300">KaiDance + KaiSpeak</b> 全系列 VIP</li>
+              <li>✅ 免費自動解鎖 <b class="text-pink-300">Coming Next: KaiDraw 🎨</b></li>
+              <li>✅ 支援最多 <b class="text-amber-300">5 位孩子獨立檔案</b></li>
+              <li>✅ <b class="text-cyan-300">跨 iOS / Android 同步</b>（登入 KAIquest ID）</li>
             </ul>
           </div>
           <div class="mt-3 pt-2 border-t border-amber-400/30 text-[10px] text-amber-300 font-black">
-            ★ 主力推薦：比單訂 4 顆星球省下超過 40%！
-          </div>
-        </div>
-
-        <!-- 💎 方案 C：全宇宙終身買斷 VIP -->
-        <div id="plan-card-lifetime" onclick="selectSubscriptionPlan('lifetime')"
-             class="rounded-2xl p-3.5 border-2 border-white/15 bg-slate-900/75 hover:border-pink-400/60 transition-all cursor-pointer flex flex-col justify-between relative">
-          <div>
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-pink-500/25 text-pink-300 border border-pink-400/40">💎 終身買斷 VIP</span>
-              <span id="plan-check-lifetime" class="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[10px] text-transparent">✓</span>
-            </div>
-            <h4 class="font-black text-sm sm:text-base text-white">星際榮譽終身買斷</h4>
-            <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
-              <span id="plan-price-lifetime" class="text-xl sm:text-2xl font-black text-pink-300 font-mono">NT$ 1,790</span>
-              <span class="text-[11px] text-slate-400 font-bold">/ 一次買斷永久有效</span>
-              <span id="plan-orig-lifetime" class="hidden text-xs text-slate-500 line-through font-mono">NT$ 1,790</span>
-            </div>
-            <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
-              一次付費永久解鎖全宇宙 4 顆星球 40 首舞曲與未來所有新動畫更新，無到期日限制。
-            </p>
-            <ul class="text-[11px] text-slate-300 mt-2 space-y-1">
-              <li>✅ 永久解鎖全部 40 首舞曲，不會過期</li>
-              <li>✅ 適合家有二寶接力跳、幼兒園或才藝教室</li>
-              <li>✅ 支援 Apple ID 跨機恢復購買</li>
-            </ul>
-          </div>
-          <div class="mt-3 pt-2 border-t border-white/10 text-[10px] text-pink-300/90 font-bold">
-            ✓ 一次付費 · 永久無限暢跳
+            ★ 只比單品多一點，暢玩全宇宙 App 家族！
           </div>
         </div>
 
       </div>
 
-      <!-- 主購買行動按鈕 (支援多元支付說明) -->
-      <div class="mt-4 flex flex-col items-center gap-1.5">
+      <!-- 🎨 Coming Next: KaiDraw 動態價值錨點槽位 -->
+      <div id="sub-coming-next-banner" class="mt-3 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-500/15 via-indigo-500/15 to-amber-500/15 border border-fuchsia-400/45 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg shrink-0">🎨</span>
+          <span id="sub-coming-next-text" class="font-bold text-fuchsia-100 leading-snug">
+            <b class="text-amber-300">Coming Next: KaiDraw 🎨</b> — 拍照轉畫風＋AI 智慧繪圖工作室（KAIquest Family Pass 全家桶會員未來免加價直接解鎖！）
+          </span>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-300/40 text-[10px] font-black shrink-0">Wave 2</span>
+      </div>
+
+      <!-- 主購買行動按鈕 -->
+      <div class="mt-3.5 flex flex-col items-center gap-1.5">
         <button type="button" id="btn-sub-confirm-purchase" onclick="startSubscriptionPurchaseFlow()"
                 class="w-full py-3 px-6 rounded-2xl font-black text-sm sm:text-base bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-[0_0_30px_rgba(251,191,36,0.65)] transition-all active:scale-98 flex items-center justify-center gap-2 cursor-pointer">
           <span>👑</span>
-          <span id="btn-sub-confirm-label">立即訂閱【全宇宙暢跳年訂 · NT$ 890/年】解鎖全部關卡 ➜</span>
+          <span id="btn-sub-confirm-label">免費體驗 7 天（今日 NT$0，之後每年 NT$1,690）➜</span>
         </button>
-        <div class="text-[10px] sm:text-[11px] text-slate-400 text-center flex items-center justify-center gap-2 flex-wrap">
-          <span>💳 支援多元付款：Apple Pay · 信用卡 · LINE Pay · 電信帳單代收</span>
+        <div id="sub-reassurance-footer" class="text-[10px] sm:text-[11px] text-slate-400 text-center flex items-center justify-center gap-2 flex-wrap">
+          <span>🛡️ 100% 零廣告 · 端側保護兒童隱私</span>
           <span>·</span>
-          <span>🛡️ 內建家長防誤觸驗證</span>
+          <span>🔔 第 5 天主動提醒</span>
+          <span>·</span>
+          <span>💳 Apple StoreKit 2 / Google Play 隨時一鍵取消</span>
         </div>
       </div>
 
-      <!-- 🎟️ 行銷優惠碼 / 折扣碼 / 團購啟動碼 / 開發者管理員密碼兌換區 -->
-      <div class="mt-4 p-3.5 rounded-2xl bg-slate-900/90 border border-white/15">
+      <!-- 🎟️ 活動優惠碼 / KOL 代言碼兌換區 -->
+      <div class="mt-3.5 p-3.5 rounded-2xl bg-slate-900/90 border border-white/15">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="text-xs font-black text-amber-300 flex items-center gap-1.5">
               <span>🎟️</span>
-              <span>行銷優惠碼 / 折扣碼 / 管理員專屬兌換</span>
+              <span>活動優惠碼 / KOL 代言專屬碼兌換 (Offer Code)</span>
             </div>
             <div class="text-[10px] text-slate-400 mt-0.5">
-              輸入活動折扣碼可享訂閱或買斷打折優惠；輸入團購序號或管理員密碼可直接解鎖全曲目
+              輸入品牌創世碼或親子 KOL 代言碼，立即享有首年折扣或加贈試用天數
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <input type="text" id="sub-promo-code-input" placeholder="輸入優惠碼或管理員密碼..."
+            <input type="text" id="sub-promo-code-input" placeholder="例如 KAIFOUNDER / MAMAAMY"
                    class="px-3 py-1.5 rounded-xl bg-slate-950 border border-white/25 text-xs font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 w-44 sm:w-52 uppercase">
             <button type="button" onclick="applySubscriptionPromoOrAdminCode()"
                     class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition active:scale-95 shrink-0 cursor-pointer">
@@ -2553,39 +2601,122 @@
         </div>
         <div id="sub-promo-feedback" class="hidden mt-2 text-xs font-bold px-3 py-1.5 rounded-xl"></div>
 
-        <!-- 快捷測試與展示標籤 (方便直接點選測試各種優惠碼與管理員內部全開模式) -->
+        <!-- 快捷優惠碼測試標籤 -->
         <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap text-[10px]">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-slate-400 font-bold">快速填入測試碼：</span>
-            <button type="button" onclick="quickFillPromoCode('KAI80')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 font-mono cursor-pointer">KAI80 (8折優惠)</button>
-            <button type="button" onclick="quickFillPromoCode('EARLYBIRD')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-400/30 font-mono cursor-pointer">EARLYBIRD (早鳥7折)</button>
-            <button type="button" onclick="quickFillPromoCode('VIP30')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/30 font-mono cursor-pointer">VIP30 (免費開通30天)</button>
-            <button type="button" onclick="quickFillPromoCode('KAIDANCE888')" class="px-2 py-0.5 rounded-md bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 border border-amber-300/60 font-mono font-black cursor-pointer">🔑 KAIDANCE888 (管理員永久全開)</button>
+            <span class="text-slate-400 font-bold">活動碼體驗：</span>
+            <button type="button" onclick="quickFillPromoCode('KAIFOUNDER')" class="px-2 py-0.5 rounded-md bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 border border-amber-300/60 font-mono font-black cursor-pointer">KAIFOUNDER (首年7折)</button>
+            <button type="button" onclick="quickFillPromoCode('KAI48HR')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-400/35 font-mono cursor-pointer">KAI48HR (限時7折)</button>
+            <button type="button" onclick="quickFillPromoCode('MAMAAMY')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-pink-300 border border-pink-400/35 font-mono cursor-pointer">MAMAAMY (KOL 14天試用+7折)</button>
+            <button type="button" onclick="quickFillPromoCode('VIP30')" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/30 font-mono cursor-pointer">VIP30 (30天體驗)</button>
           </div>
         </div>
       </div>
 
-      <!-- 底部：App Store 恢復購買 ＋ 跨設備帳號同步 ＋ 到期自動關閉模擬測試器 -->
+      <!-- 底部：跨設備帳號同步 ＋ App Store 恢復購買 ＋ QA 測試 -->
       <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
         <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="closeSubscriptionModal(); openParentAccountModal();" class="px-3 py-1 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/45 text-indigo-200 border border-indigo-400/50 font-black transition cursor-pointer flex items-center gap-1">
-            <span>👨‍👩‍👧‍👦</span> <span>跨設備帳號同步 / 轉移 VIP</span>
+          <button type="button" onclick="closeSubscriptionModal(true); openParentAccountModal();" class="px-3 py-1 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/45 text-indigo-200 border border-indigo-400/50 font-black transition cursor-pointer flex items-center gap-1">
+            <span>👨‍👩‍👧‍👦</span> <span>KAIquest ID 跨設備同步</span>
           </button>
           <button type="button" onclick="restoreAppStorePurchases()" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold transition cursor-pointer">
-            🔄 恢復購買 (Restore Purchases)
+            🔄 恢復購買 (Restore)
           </button>
-          <button type="button" onclick="simulateShortExpirationDemo(15)" class="px-3 py-1 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 text-indigo-200 border border-indigo-400/40 font-bold transition cursor-pointer" title="模擬訂閱 15 秒後到期，測試時間到自動重新上鎖">
-            ⏱️ 測試「15秒後訂閱到期自動上鎖」
+          <button type="button" onclick="simulateShortExpirationDemo(15)" class="px-3 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/35 font-bold transition cursor-pointer" title="模擬訂閱 15 秒後到期，測試時間到自動恢復試跳模式">
+            ⏱️ 測試15秒到期
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.11.129</span>
+          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.0</span>
           <button type="button" onclick="resetSubscriptionToFreeLocked()" class="px-3 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/40 font-bold transition cursor-pointer">
-            🔒 重置為「未訂閱免費版」
+            🔒 重置為免費體驗版
           </button>
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ✨ 情境式 VIP 引導彈窗 (30秒試跳結束 / 2-6人派對 / 動物頭飾觸發) -->
+  <!-- 兒童層安全介面：零價格展示、零外部連結，點擊解鎖先經 Parental Gate -->
+  <!-- ========================================================= -->
+  <div id="modal-contextual-vip-prompt" class="hidden fixed inset-0 z-[122] bg-slate-950/82 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target && event.target.id==='modal-contextual-vip-prompt') closeContextualVipPrompt()">
+    <div class="relative bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 border-2 border-amber-400/85 rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(251,191,36,0.35)] text-center text-white space-y-4">
+      <div id="contextual-vip-icon" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-300 to-orange-500 flex items-center justify-center text-3xl mx-auto shadow-[0_0_25px_rgba(251,191,36,0.6)] border-2 border-white">
+        🌟
+      </div>
+      <div class="space-y-1.5">
+        <span id="contextual-vip-badge" class="inline-block px-3 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-300 border border-amber-300/50">
+          30 秒高潮試跳結束
+        </span>
+        <h4 id="contextual-vip-title" class="text-base sm:text-lg font-black text-white leading-snug">
+          跳得正開心！開啟 7 天免費 VIP 解鎖完整 40 首品格舞曲
+        </h4>
+        <p id="contextual-vip-desc" class="text-xs text-sky-200/90 leading-relaxed">
+          請爸爸媽媽幫忙開啟 7 天免費試用，馬上暢跳完整曲庫、解鎖動物頭飾與全家 2–6 人同屏派對！（需通過家長安全確認）
+        </p>
+      </div>
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" id="btn-contextual-vip-unlock" onclick="proceedFromContextualVipPrompt()"
+                class="w-full py-3 px-5 rounded-2xl font-black text-sm bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 shadow-[0_0_25px_rgba(251,191,36,0.55)] transition active:scale-95 cursor-pointer">
+          👑 請家長開啟 7 天免費 VIP ➜
+        </button>
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" id="btn-contextual-vip-replay" onclick="replayCurrent30sPreview()"
+                  class="hidden flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-cyan-400/40 text-xs font-bold transition cursor-pointer">
+            🔄 再跳一次 30 秒試跳
+          </button>
+          <button type="button" onclick="closeContextualVipPrompt()"
+                  class="flex-1 py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-bold transition cursor-pointer">
+            稍後再說
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 🎁 隱藏破冰挽留彈窗：單星球破冰包 NT$120 (主付費牆關閉第 3 次才觸發) -->
+  <!-- 7 天內升級 KAIquest Family Pass 全家桶可全額折抵 NT$120！ -->
+  <!-- ========================================================= -->
+  <div id="modal-downsell-single-planet" class="hidden fixed inset-0 z-[124] bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target && event.target.id==='modal-downsell-single-planet') closeDownsellModal()">
+    <div class="relative bg-gradient-to-b from-slate-900 via-sky-950/90 to-slate-950 border-2 border-sky-400/80 rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(56,189,248,0.35)] text-white space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-sky-500/25 border border-sky-300/60 flex items-center justify-center text-2xl shrink-0">🪐</div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/25 text-emerald-300 border border-emerald-400/50">🎁 家長專屬破冰禮遇</span>
+            <h4 class="text-base sm:text-lg font-black text-white mt-0.5">先試單顆星球？只要 <span id="downsell-price-label" class="text-sky-300 font-mono">NT$120</span></h4>
+          </div>
+        </div>
+        <button type="button" onclick="closeDownsellModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-200 leading-relaxed">
+        還不確定要不要直接訂年費？您可以先任選 <b class="text-sky-300">1 顆星球（解鎖該星球全部 10 首完整舞曲）</b>！<br>
+        <span class="text-amber-300 font-black">✨ 安心承諾：7 天內升級 KAIquest Family Pass 全家桶，可全額折抵 <span id="downsell-credit-label">NT$120</span>！</span>
+      </p>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-sky-200">選擇要破冰解鎖的星球：</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="downsell-planet-btn-album_1" onclick="selectSubTargetPlanet('album_1')" class="px-2.5 py-2 rounded-xl text-xs font-black border-2 border-sky-300 bg-sky-500/35 text-white flex items-center gap-1.5 cursor-pointer">☀️ 晨光星球 (10首)</button>
+          <button type="button" id="downsell-planet-btn-album_2" onclick="selectSubTargetPlanet('album_2')" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1.5 cursor-pointer">🪐 派對星球 (10首)</button>
+          <button type="button" id="downsell-planet-btn-album_3" onclick="selectSubTargetPlanet('album_3')" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1.5 cursor-pointer">🌸 櫻花星球 (10首)</button>
+          <button type="button" id="downsell-planet-btn-album_4" onclick="selectSubTargetPlanet('album_4')" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1.5 cursor-pointer">🌅 日落星球 (10首)</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" id="btn-downsell-confirm" onclick="executeDownsellSinglePlanetPurchase()"
+                class="w-full py-3 px-4 rounded-2xl font-black text-sm bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 hover:opacity-95 text-slate-950 shadow-lg transition active:scale-95 cursor-pointer">
+          🪐 立即破冰解鎖【晨光星球】· NT$120 ➜
+        </button>
+        <button type="button" onclick="closeDownsellModal()" class="text-xs font-bold text-slate-400 hover:text-white underline py-1 cursor-pointer">
+          不用了，繼續 30 秒免費試跳
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2598,9 +2729,9 @@
         🛡️
       </div>
       <div>
-        <h4 class="text-base sm:text-lg font-black text-amber-300">家長防誤觸安全確認</h4>
+        <h4 class="text-base sm:text-lg font-black text-amber-300">家長防誤觸安全確認 · Parental Gate</h4>
         <p class="text-xs text-slate-300 mt-1">
-          為避免小朋友誤觸購買，請家長回答以下簡單算術題以繼續完成訂閱解鎖：
+          依據 Apple 兒童安全規範，請爸爸媽媽回答以下算術題以進入家長訂閱與優惠碼專區：
         </p>
       </div>
       <div id="parental-gate-question" class="py-3 px-4 rounded-2xl bg-slate-950 border border-white/15 text-xl font-mono font-black text-white tracking-wider">
@@ -2689,7 +2820,7 @@
 
       <!-- 底部說明與關閉 -->
       <div class="mt-3 pt-2.5 border-t border-indigo-900/60 flex items-center justify-between shrink-0 flex-wrap gap-2">
-        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.11.129</span></span>
+        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.0</span></span>
         <button type="button" onclick="DanceLeaderboardEngine.closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
           返回跳舞
         </button>
@@ -2752,7 +2883,7 @@
       <div class="p-3 bg-slate-950/80 rounded-2xl border border-white/10 text-left space-y-1">
         <div class="flex items-center justify-between text-xs font-black text-amber-300">
           <span>💡 跨設備同步保障機制（與 KaiSpeak 相同架構）：</span>
-          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.11.129</span>
+          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.0</span>
         </div>
         <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
           <li><strong>一處購買，全家多設備通行</strong>：在平板購買或開通 VIP 後，新平板、手機或電腦登入同帳號（或掃描 QR Code）即自動開通 VIP。</li>
@@ -3096,16 +3227,16 @@
           <button id="theme-btn-human" onclick="setHeadTheme('human')" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black jelly-btn-gold transition" title="P1小男孩 · P2小女孩 · P3老爺爺">
             🧑 人物類
           </button>
-          <button id="theme-btn-wild" onclick="setHeadTheme('wild')" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition" title="P1獅子 · P2兔子 · P3猴子">
-            🦁 野生動物類
+          <button id="theme-btn-wild" onclick="setHeadTheme('wild')" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition" title="VIP 專屬：P1獅子 · P2兔子 · P3猴子">
+            🦁 野生動物類 <span class="vip-lock-crown text-[10px]">👑</span>
           </button>
-          <button id="theme-btn-farm" onclick="setHeadTheme('farm')" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition" title="P1小豬 · P2乳牛 · P3小馬">
-            🐷 農場動物類
+          <button id="theme-btn-farm" onclick="setHeadTheme('farm')" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition" title="VIP 專屬：P1小豬 · P2乳牛 · P3小馬">
+            🐷 農場動物類 <span class="vip-lock-crown text-[10px]">👑</span>
           </button>
         </div>
 
-        <!-- 人數模式切換 (1人 ~ 5人 智能自動感應與防跳鎖定) -->
-        <div class="header-pill-group flex items-center bg-slate-950/55 p-1 rounded-2xl border border-white/15 shadow-inner shrink-0" title="鏡頭會根據入鏡人數自動感應並鎖定 (1~5人)，亦可手動點擊鎖定">
+        <!-- 人數模式切換 (1人免費 / 2~6人全家派對 VIP) -->
+        <div class="header-pill-group flex items-center bg-slate-950/55 p-1 rounded-2xl border border-white/15 shadow-inner shrink-0" title="1人免費體驗；開啟 VIP 解鎖 2–6 人全家同屏共舞！">
           <span class="text-[10px] font-bold text-cyan-200/90 px-1.5 hidden lg:inline-flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>自動感應:
           </span>
@@ -3113,16 +3244,16 @@
             1人
           </button>
           <button id="player-btn-2" onclick="setPlayerCount(2)" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition">
-            2人
+            2人<span class="vip-lock-crown text-[9px] ml-0.5">👑</span>
           </button>
           <button id="player-btn-3" onclick="setPlayerCount(3)" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition">
-            3人
+            3人<span class="vip-lock-crown text-[9px] ml-0.5">👑</span>
           </button>
           <button id="player-btn-4" onclick="setPlayerCount(4)" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition">
-            4人
+            4人<span class="vip-lock-crown text-[9px] ml-0.5">👑</span>
           </button>
           <button id="player-btn-5" onclick="setPlayerCount(5)" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black text-slate-300 hover:text-white transition">
-            5人
+            5人<span class="vip-lock-crown text-[9px] ml-0.5">👑</span>
           </button>
         </div>
       </div>
@@ -3381,6 +3512,18 @@
         <div id="lyric-sub" class="text-xs md:text-sm font-extrabold text-sky-100/95 mt-0.5">
           ☀️ 早安陽光！雙手托起大太陽，照亮天空暖洋洋！
         </div>
+      </div>
+
+      <!-- 🎵 30 秒免費試跳橫幅 (僅對 38 首試跳曲顯示，完整免費/VIP 曲自動隱藏) -->
+      <div id="dance-preview-30s-bar" class="hidden px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-300/60 flex items-center justify-between gap-2 text-[11px]">
+        <span id="dance-preview-30s-text" class="font-black text-amber-200 flex items-center gap-1.5 truncate">
+          <span>🎵</span>
+          <span>免費試跳 30 秒 (30s Preview) · 剩餘 <strong id="dance-preview-30s-countdown" class="font-mono text-white">30s</strong></span>
+        </span>
+        <button type="button" onclick="openContextualVipPrompt({ type: 'preview_banner', song: songDatabase[currentSongKey], surface: 'dance' })"
+                class="px-2.5 py-0.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] shrink-0 transition active:scale-95 cursor-pointer">
+          👑 7 天免費 VIP 解鎖全曲
+        </button>
       </div>
 
       <!-- 播放控制行 -->
@@ -3666,10 +3809,13 @@
             </div>
           </div>
           <div class="shrink-0 flex flex-col items-end">
-            <span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+            <span id="turntable-quality-badge" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
               ✨ 高音質
             </span>
-            <span class="text-[10px] font-mono text-slate-400 mt-1">120 秒</span>
+            <span id="turntable-preview-30s-pill" onclick="openContextualVipPrompt({ type: 'preview_banner', song: songDatabase[turntableActiveSongId], surface: 'turntable' })" class="hidden mt-1 text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/60 cursor-pointer hover:bg-amber-400/35">
+              🎵 免費試聽 30s
+            </span>
+            <span id="turntable-duration-label" class="text-[10px] font-mono text-slate-400 mt-1">120 秒</span>
           </div>
         </div>
 
@@ -3861,44 +4007,212 @@
     let currentHeadTheme = 'human'; // 'human' (小男孩,小女孩,老爺爺), 'wild' (獅子,兔子,猴子), 'farm' (小豬,牛,馬)
 
     // ========================================================
-    // 2-B. 👑 KaiDance 星際通行證訂閱、權限控制與防誤觸安全系統 (StoreKit 2 / Paywall Engine)
-    // 核心規則：
-    // 1. 4 顆星球各開放 1 首精選免費曲（不限第 1 首：晨光 #01 a1_s01 Kai、派對 #01 a2_s01 Jessie、櫻花 #04 a3_s04 Tim、日落 #03 a4_s03 Mina）
-    // 2. Kai 舞蹈戰隊 5 位小朋友各開放 1 首自己領舞的免費代表曲（Kai: a1_s01、Jessie: a2_s01、Tim: a3_s04、Mina: a4_s03、MiMi: a1_s05）
-    // 3. 其餘進階歌曲需有效訂閱（單顆星球通行證、全宇宙年訂、終身買斷或管理員密碼）；到期自動恢復上鎖 🔒
+    // 2-A. 📊 KAIquest 統一隱私安全 CDP 事件層 (Apple Guideline 1.3 / COPPA / GDPR-K)
+    // 零 IDFA · 零 GAID · 零第三方廣告 SDK · 零兒童 PII，僅使用匿名輪換 anon_profile_id
     // ========================================================
-    const PLANET_FREE_SONG_IDS = new Set(['a1_s01', 'a2_s01', 'a3_s04', 'a4_s03', 'morning', 'shine']);
-    const DANCER_FREE_SONG_IDS = new Set(['a1_s01', 'a2_s01', 'a3_s04', 'a4_s03', 'a1_s05', 'morning', 'shine']);
-    const FREE_SONG_IDS = PLANET_FREE_SONG_IDS;
+    const KAIDANCE_APP_VERSION = 'B.26.12.0';
+
+    window.KAIquestCDP = (function createKAIquestCDP() {
+      const STORAGE_QUEUE_KEY = 'kaidance_cdp_events_queue';
+      const ANON_PROFILE_KEY = 'kaidance_cdp_anon_profile_id';
+      const FIRST_OPEN_KEY = 'kaidance_cdp_first_open_ts';
+      const MAX_EVENTS = 200;
+
+      function getOrCreateAnonProfileId() {
+        try {
+          let id = localStorage.getItem(ANON_PROFILE_KEY);
+          if (!id) {
+            id = 'prof_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            localStorage.setItem(ANON_PROFILE_KEY, id);
+          }
+          return id;
+        } catch (e) {
+          return 'prof_ephemeral';
+        }
+      }
+
+      const anonProfileId = getOrCreateAnonProfileId();
+      const sessionId = 'sess_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '_' + Math.random().toString(36).slice(2, 7);
+      const bootTimestampMs = Date.now();
+      let ahaRecordedThisSession = false;
+
+      let events = [];
+      try {
+        const saved = localStorage.getItem(STORAGE_QUEUE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) events = parsed.slice(-MAX_EVENTS);
+        }
+      } catch (e) {}
+
+      function resolveEntitlementTier() {
+        try {
+          if (typeof userSubscriptionState !== 'undefined' && userSubscriptionState && userSubscriptionState.isSubscribed) {
+            return userSubscriptionState.planType || 'kaidance_vip';
+          }
+        } catch (e) {}
+        return 'free';
+      }
+
+      function sanitizeProperties(props) {
+        // 兒童隱私守門：主動過濾任何可能含 PII / IDFA 的欄位名
+        const blocked = new Set(['email', 'parent_email', 'real_name', 'full_name', 'phone', 'idfa', 'gaid', 'gps', 'lat', 'lng', 'ip', 'face_image']);
+        const clean = {};
+        if (!props || typeof props !== 'object') return clean;
+        Object.keys(props).forEach(k => {
+          if (!blocked.has(k.toLowerCase()) && props[k] !== undefined) {
+            clean[k] = props[k];
+          }
+        });
+        return clean;
+      }
+
+      function track(eventName, properties = {}) {
+        if (!eventName) return null;
+        const envelope = {
+          event: String(eventName),
+          schema_version: '1.2.0',
+          app_id: 'kaidance',
+          app_version: KAIDANCE_APP_VERSION,
+          platform: 'web',
+          locale: (typeof currentPaywallCurrency !== 'undefined' && currentPaywallCurrency === 'USD') ? 'en-US' : 'zh-Hant-TW',
+          anon_profile_id: anonProfileId,
+          entitlement_tier: resolveEntitlementTier(),
+          session_id: sessionId,
+          timestamp: new Date().toISOString(),
+          privacy_flags: { zero_idfa: true, zero_pii: true, kids_safe: true },
+          properties: sanitizeProperties(properties)
+        };
+        events.push(envelope);
+        if (events.length > MAX_EVENTS) events = events.slice(-MAX_EVENTS);
+        try {
+          localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(events));
+        } catch (e) {}
+        return envelope;
+      }
+
+      function trackAhaOnce(ahaType, extraProps = {}) {
+        if (ahaRecordedThisSession) return null;
+        ahaRecordedThisSession = true;
+        const timeToAhaSec = Math.max(1, Math.round((Date.now() - bootTimestampMs) / 1000));
+        return track('aha_moment_reached', {
+          aha_type: ahaType,
+          time_to_aha_sec: timeToAhaSec,
+          ...extraProps
+        });
+      }
+
+      function trackAppFirstOpen() {
+        let isFirstEver = true;
+        try {
+          if (localStorage.getItem(FIRST_OPEN_KEY)) {
+            isFirstEver = false;
+          } else {
+            localStorage.setItem(FIRST_OPEN_KEY, String(Date.now()));
+          }
+        } catch (e) {}
+        return track('app_first_open', {
+          is_first_install_open: isFirstEver,
+          free_full_songs: ['a1_s01', 'a2_s01'],
+          preview_songs_count: 38,
+          preview_limit_sec: 30
+        });
+      }
+
+      return {
+        schemaVersion: '1.2.0',
+        appId: 'kaidance',
+        anonProfileId,
+        sessionId,
+        track,
+        trackAhaOnce,
+        trackAppFirstOpen,
+        getEvents(filterEvent) {
+          return filterEvent ? events.filter(e => e.event === filterEvent) : events.slice();
+        },
+        getLastEvent(filterEvent) {
+          const list = filterEvent ? events.filter(e => e.event === filterEvent) : events;
+          return list.length ? list[list.length - 1] : null;
+        },
+        clear() {
+          events = [];
+          try { localStorage.removeItem(STORAGE_QUEUE_KEY); } catch (e) {}
+        },
+        flush() {
+          // 預留對接 PostHog Kids-Safe / Supabase CDP 批次上報端點
+          return { queued: events.length, status: 'local_buffered_kids_safe' };
+        }
+      };
+    })();
+
+    // ========================================================
+    // 2-B. 👑 KaiDance 黃金獲利與統一全家桶訂閱引擎 (StoreKit 2 / RevenueCat Ready)
+    // 核心規則 (B.26.12.0)：
+    // 1. 免費版開放 2 首完整全曲：Kai 代表曲 (a1_s01 Morning Sunshine Hello) ＋ Jessie 代表曲 (a2_s01 Ready, Set, Shine!)
+    // 2. 其餘 38 首全部開放「30 秒高潮免費試跳/試聽」(30s Preview)，第 30 秒平滑暫停並彈出情境式 VIP 引導
+    // 3. 1P 單人火柴人 + 基礎人物頭飾免費；偵測第 2 位舞者 / 點擊 2–5P 派對或野生/農場動物頭飾觸發 VIP 引導
+    // 4. 所有付費牆、價格與優惠碼 100% 鎖於 Apple Guideline 1.3 家長門禁 (Parental Gate) 後方
+    // ========================================================
+    const FULL_FREE_SONG_IDS = new Set(['a1_s01', 'a2_s01', 'morning', 'shine']);
+    const PLANET_FREE_SONG_IDS = FULL_FREE_SONG_IDS;
+    const DANCER_FREE_SONG_IDS = FULL_FREE_SONG_IDS;
+    const FREE_SONG_IDS = FULL_FREE_SONG_IDS;
+    const PREVIEW_LIMIT_SECONDS = 30;
 
     function isFreeTrackForContext(songId, context = 'auto') {
       if (!songId) return false;
-      if (context === 'dancer') return DANCER_FREE_SONG_IDS.has(songId);
-      if (context === 'planet' || context === 'turntable') return PLANET_FREE_SONG_IDS.has(songId);
-      const inDancerContext = (typeof isDancerPlaylistMode !== 'undefined' && isDancerPlaylistMode) ||
-                              (typeof viewDancerSquad !== 'undefined' && viewDancerSquad && !viewDancerSquad.classList.contains('hidden'));
-      return inDancerContext ? DANCER_FREE_SONG_IDS.has(songId) : PLANET_FREE_SONG_IDS.has(songId);
+      return FULL_FREE_SONG_IDS.has(songId);
     }
+
     const ADMIN_MASTER_CODES = new Set(['KAIDANCE888', 'KAIDANCEVIP', 'ADMINVIP']);
     const PROMO_DISCOUNT_RULES = {
-      'KAI80': { type: 'percent', discount: 0.8, label: 'KAI80 專屬 8 折優惠' },
-      'EARLYBIRD': { type: 'percent', discount: 0.7, label: 'EARLYBIRD 早鳥 7 折優惠' },
-      'VIP30': { type: 'grant_days', days: 30, plan: 'all_annual', label: 'VIP30 免費開通全宇宙通行證 30 天' },
-      'TRIAL7': { type: 'grant_days', days: 7, plan: 'all_annual', label: 'TRIAL7 免費試跳體驗 7 天' }
+      'KAIFOUNDER': { type: 'percent', discount: 0.7, trialDays: 7, codeType: 'custom', label: 'KAIFOUNDER 創世首年 7 折優惠 (30% OFF)' },
+      'KAI48HR': { type: 'percent', discount: 0.7, trialDays: 7, codeType: 'promo', label: 'KAI48HR 48小時限時首年 7 折優惠 (30% OFF)' },
+      'MAMAAMY': { type: 'percent', discount: 0.7, trialDays: 14, codeType: 'custom', kolSeatId: 'MAMAAMY', label: 'MAMAAMY 親子 KOL 專屬：14 天免費試用＋首年 7 折' },
+      'KAIDANCE50': { type: 'percent', discount: 0.5, trialDays: 7, codeType: 'custom', label: 'KAIDANCE50 早鳥單品首年 5 折優惠' },
+      'KAIFAMILY40': { type: 'percent', discount: 0.6, trialDays: 7, codeType: 'promo', label: 'KAIFAMILY40 跨 App 升級全家桶 6 折優惠' },
+      'KAI80': { type: 'percent', discount: 0.8, trialDays: 7, codeType: 'custom', label: 'KAI80 專屬 8 折優惠' },
+      'EARLYBIRD': { type: 'percent', discount: 0.7, trialDays: 7, codeType: 'custom', label: 'EARLYBIRD 早鳥 7 折優惠' },
+      'VIP30': { type: 'grant_days', days: 30, plan: 'family_pass', codeType: 'one_time', label: 'VIP30 免費開通 KAIquest 全家桶 30 天' },
+      'TRIAL7': { type: 'grant_days', days: 7, plan: 'family_pass', codeType: 'one_time', label: 'TRIAL7 免費試跳體驗 7 天' }
     };
 
     let userSubscriptionState = {
       isSubscribed: false,       // 是否有任何有效付費權限
-      planType: 'none',          // 'none', 'single_planet', 'all_annual', 'lifetime', 'admin_master'
-      unlockedPlanets: [],       // ['album_1'], ['album_2'] 或 ['album_1', 'album_2', 'album_3', 'album_4']
-      expirationTimestamp: 0,    // 0 = 無或已過期，Infinity = 終身買斷 / 管理員
-      promoDiscountPercent: 1.0, // 1.0 = 原價, 0.8 = 8折
-      appliedPromoCode: ''
+      planType: 'none',          // 'none', 'single_monthly', 'single_annual', 'family_pass', 'single_planet', 'all_annual', 'lifetime', 'admin_master'
+      unlockedPlanets: [],       // ['album_1'] 或 ['album_1', 'album_2', 'album_3', 'album_4']
+      expirationTimestamp: 0,    // 0 = 無或已過期，Infinity = 永久 / 管理員
+      promoDiscountPercent: 1.0, // 1.0 = 原價, 0.7 = 7折
+      promoTrialDays: 7,         // 預設 7 天試用 (MAMAAMY 等 KOL 碼可升至 14 天)
+      appliedPromoCode: '',
+      creditableSinglePlanetUntil: 0 // 破冰包 NT$120 7 天內升級 Family Pass 全額折抵期限
     };
 
-    let activeSelectedSubPlan = 'all_annual'; // 'single_planet', 'all_annual', 'lifetime'
-    let activeSubTargetPlanet = 'album_1';     // 當選擇 single_planet 時目標星球
+    let currentPaywallCurrency = 'TWD'; // 'TWD' | 'USD'
+    let activeSelectedSubPlan = 'family_pass'; // 'single_monthly', 'single_annual', 'family_pass'
+    let activeSubTargetPlanet = 'album_1';     // 隱藏 NT$120 單星球破冰包之目標星球
     let pendingPurchaseResolve = null;
+    let pendingParentalGateMeta = { entryPoint: 'paywall_entry' };
+    let pendingContextualPromptContext = null;
+    let previewLimitTriggeredForCurrentSong = false;
+    let previewLimitTriggeredForTurntableSong = false;
+    let lastAuto2pPromptTimestamp = 0;
+
+    function getPaywallDismissCount() {
+      try {
+        return parseInt(localStorage.getItem('kaidance_paywall_dismiss_count') || '0', 10) || 0;
+      } catch (e) { return 0; }
+    }
+    function setPaywallDismissCount(val) {
+      try { localStorage.setItem('kaidance_paywall_dismiss_count', String(val)); } catch (e) {}
+    }
+
+    // 判斷是否擁有完整 VIP 權益（40首全曲 + 2–6人派對 + 野生/農場動物頭飾）
+    function hasFullVipAccess() {
+      checkSubscriptionExpiration();
+      if (!userSubscriptionState.isSubscribed) return false;
+      return ['family_pass', 'single_annual', 'single_monthly', 'all_annual', 'lifetime', 'admin_master'].includes(userSubscriptionState.planType);
+    }
 
     // 從本機讀取並驗證訂閱狀態（啟動時自動檢查是否到期）
     function loadUserSubscriptionState() {
@@ -3934,13 +4248,13 @@
       }
     }
 
-    // 檢查訂閱是否到期（時間到自動上鎖 🔒）
+    // 檢查訂閱是否到期（時間到自動恢復 2首免費 + 38首 30s 試跳模式）
     function checkSubscriptionExpiration() {
       if (!userSubscriptionState.isSubscribed) return false;
-      if (userSubscriptionState.expirationTimestamp === Infinity) return false; // 終身買斷或管理員
+      if (userSubscriptionState.expirationTimestamp === Infinity) return false;
       const now = Date.now();
       if (now >= userSubscriptionState.expirationTimestamp) {
-        console.log('⏰ 訂閱時間已到期，系統已自動為進階歌曲恢復上鎖 🔒');
+        console.log('⏰ 訂閱時間已到期，系統已自動恢復免費體驗版（2首全曲 + 38首 30秒試跳）');
         userSubscriptionState.isSubscribed = false;
         userSubscriptionState.planType = 'none';
         userSubscriptionState.unlockedPlanets = [];
@@ -3951,21 +4265,17 @@
       return false;
     }
 
-    // 判斷某首歌曲目前是否已解鎖可播放
+    // 判斷某首歌曲是否具備「完整全曲播放」權限（false = 進入 30 秒高潮免費試跳模式！）
     function isSongUnlocked(songId, context = 'auto') {
       if (!songId) return true;
-      // 1. 檢查是否為該模式下的免費開放歌曲（每顆星球各 1 首 / 每位小朋友各 1 首）
+      // 1. 免費完整全曲（Kai: a1_s01 Morning Sunshine Hello, Jessie: a2_s01 Ready, Set, Shine!）
       if (isFreeTrackForContext(songId, context)) return true;
       // 2. 檢查訂閱有效性
       checkSubscriptionExpiration();
       if (!userSubscriptionState.isSubscribed) return false;
-      // 3. 管理員全開、全宇宙年訂、終身買斷 ➔ 全開
-      if (userSubscriptionState.planType === 'all_annual' ||
-          userSubscriptionState.planType === 'lifetime' ||
-          userSubscriptionState.planType === 'admin_master') {
-        return true;
-      }
-      // 4. 單顆星球訂閱 ➔ 檢查是否屬於已解鎖星球
+      // 3. Family Pass / Single Annual / Single Monthly / Legacy Annual / Lifetime / Admin ➔ 全開 40 首
+      if (hasFullVipAccess()) return true;
+      // 4. 隱藏破冰包單星球訂閱 ➔ 檢查是否屬於已解鎖星球
       if (userSubscriptionState.planType === 'single_planet') {
         const song = songDatabase[songId];
         const aid = song?.albumId || (songId.startsWith('a1_') ? 'album_1' : songId.startsWith('a2_') ? 'album_2' : songId.startsWith('a3_') ? 'album_3' : 'album_4');
@@ -3974,7 +4284,12 @@
       return false;
     }
 
-    // 取得指定星球在當前訂閱狀態下的第一首可播放歌曲 ID
+    // 是否為 30 秒高潮免費試跳曲目
+    function isSongInPreviewMode(songId, context = 'auto') {
+      return !isSongUnlocked(songId, context);
+    }
+
+    // 取得指定星球的第一首優先歌曲（若有完整免費曲優先該曲，否則從第 1 首進入 30s 試跳）
     function getFirstUnlockedSongIdInAlbum(albumId, context = 'planet') {
       const album = window.KAI_ALBUM_DATABASE ? window.KAI_ALBUM_DATABASE[albumId] : null;
       if (!album || !album.songs || !album.songs.length) return 'a1_s01';
@@ -3982,26 +4297,53 @@
       return unlockedSong ? unlockedSong.id : album.songs[0].id;
     }
 
-    // 判斷某顆星球是否全解鎖（10 首歌全開）
+    // 判斷某顆星球是否全解鎖（10 首歌完整解鎖）
     function isAlbumFullyUnlocked(albumId) {
       checkSubscriptionExpiration();
       if (!userSubscriptionState.isSubscribed) return false;
-      if (userSubscriptionState.planType === 'all_annual' ||
-          userSubscriptionState.planType === 'lifetime' ||
-          userSubscriptionState.planType === 'admin_master') {
-        return true;
-      }
+      if (hasFullVipAccess()) return true;
       if (userSubscriptionState.planType === 'single_planet') {
         return userSubscriptionState.unlockedPlanets.includes(albumId);
       }
       return false;
     }
 
-    // 更新首頁 👑 Logo、關卡頁、戰隊與唱片機的訂閱狀態顯示
+    function getPlanDisplayName(planType) {
+      const map = {
+        family_pass: 'KAIquest Family Pass 全家桶',
+        single_annual: 'KaiDance 單品年費 VIP',
+        single_monthly: 'KaiDance 單品月費 VIP',
+        single_planet: '單星球破冰包',
+        all_annual: 'KaiDance 年度 VIP',
+        lifetime: '星際終身 VIP',
+        admin_master: '管理員全開模式'
+      };
+      return map[planType] || '免費體驗版';
+    }
+
+    // 更新首頁 👑 Logo、關卡頁、戰隊、唱片機與 2P/頭飾鎖頭狀態
     function updateAllSubscriptionUIs() {
       checkSubscriptionExpiration();
       const isSub = userSubscriptionState.isSubscribed;
       const plan = userSubscriptionState.planType;
+      const fullVip = hasFullVipAccess();
+
+      // 0. 隱藏或顯示 2–5人與動物頭飾按鈕上的皇冠標誌
+      document.querySelectorAll('.vip-lock-crown').forEach(el => {
+        if (fullVip) el.classList.add('hidden');
+        else el.classList.remove('hidden');
+      });
+
+      // 若非完整 VIP，確保舞室回到 1P + 基礎人物頭飾
+      if (!fullVip) {
+        if (playerCount > 1) {
+          playerCount = 1;
+          if (typeof updatePlayerCountUI === 'function') updatePlayerCountUI(1);
+        }
+        if (currentHeadTheme !== 'human') {
+          currentHeadTheme = 'human';
+        }
+      }
 
       // 1. 首頁 VIP Logo
       const homeVipIcon = document.getElementById('home-vip-logo-icon');
@@ -4010,27 +4352,32 @@
       if (homeVipStatus) {
         if (!isSub) {
           homeVipIcon.innerText = '👑';
-          homeVipTitle.innerText = 'VIP 訂閱通行證';
-          homeVipStatus.innerText = '🔒 免費體驗 (4首)';
+          homeVipTitle.innerText = '7天免費 VIP';
+          homeVipStatus.innerText = '🎵 2首免費 + 38首試跳';
+        } else if (plan === 'family_pass') {
+          const daysLeft = Math.max(1, Math.ceil((userSubscriptionState.expirationTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
+          homeVipIcon.innerText = '🌟';
+          homeVipTitle.innerText = 'Family Pass 全家桶';
+          homeVipStatus.innerText = `✨ 跨 App 全解鎖 (${daysLeft}天)`;
         } else if (plan === 'admin_master') {
           homeVipIcon.innerText = '🔑';
           homeVipTitle.innerText = '開發者終身全開';
-          homeVipStatus.innerText = '✨ 40首永久解鎖';
-        } else if (plan === 'lifetime') {
-          homeVipIcon.innerText = '💎';
-          homeVipTitle.innerText = '星際終身 VIP';
-          homeVipStatus.innerText = '✨ 永久有效全解鎖';
-        } else if (plan === 'all_annual') {
+          homeVipStatus.innerText = '✨ 40首 + 派對永久解鎖';
+        } else if (plan === 'single_annual' || plan === 'all_annual' || plan === 'single_monthly') {
           const daysLeft = Math.max(1, Math.ceil((userSubscriptionState.expirationTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
           homeVipIcon.innerText = '👑';
-          homeVipTitle.innerText = '全宇宙暢跳中';
-          homeVipStatus.innerText = `✨ 剩餘 ${daysLeft} 天全解鎖`;
+          homeVipTitle.innerText = plan === 'single_monthly' ? 'KaiDance 月費 VIP' : 'KaiDance 年度 VIP';
+          homeVipStatus.innerText = `✨ 40首全開 (剩${daysLeft}天)`;
         } else if (plan === 'single_planet') {
           const planetNames = { album_1: '晨光', album_2: '派對', album_3: '櫻花', album_4: '日落' };
           const pName = planetNames[userSubscriptionState.unlockedPlanets[0]] || '單星球';
           homeVipIcon.innerText = '🪐';
-          homeVipTitle.innerText = `${pName}星球通行證`;
-          homeVipStatus.innerText = '✨ 10首歌已解鎖';
+          homeVipTitle.innerText = `${pName}星球破冰包`;
+          homeVipStatus.innerText = '✨ 10首全曲已解鎖';
+        } else {
+          homeVipIcon.innerText = '💎';
+          homeVipTitle.innerText = '星際 VIP';
+          homeVipStatus.innerText = '✨ 40首完整解鎖';
         }
       }
 
@@ -4040,12 +4387,12 @@
       if (settingsVipTitle && settingsVipDesc) {
         if (!isSub) {
           settingsVipTitle.innerText = 'VIP 訂閱通行證 · 免費體驗版';
-          settingsVipDesc.innerText = '目前僅開放各星球第 1 首與主題曲 · 點擊管理訂閱或輸入密碼';
+          settingsVipDesc.innerText = '免費開放 Kai & Jessie 各 1 首全曲 + 38 首 30 秒試跳 · 點擊開啟 7 天免費試用';
         } else {
-          settingsVipTitle.innerText = `VIP 訂閱通行證 · ${plan === 'lifetime' ? '終身買斷 VIP' : plan === 'admin_master' ? '管理員全開模式' : '有效訂閱中'}`;
-          settingsVipDesc.innerText = userSubscriptionState.expirationTimestamp === Infinity 
-            ? '所有 4 顆星球 40 首曲目均已永久解鎖' 
-            : `訂閱有效至：${new Date(userSubscriptionState.expirationTimestamp).toLocaleDateString()} (到期自動關閉)`;
+          settingsVipTitle.innerText = `VIP 訂閱通行證 · ${getPlanDisplayName(plan)}`;
+          settingsVipDesc.innerText = userSubscriptionState.expirationTimestamp === Infinity
+            ? '所有 4 顆星球 40 首曲目、動物頭飾與 2–6 人派對已永久解鎖'
+            : `有效至：${new Date(userSubscriptionState.expirationTimestamp).toLocaleDateString()} (可隨時於系統設定取消)`;
         }
       }
 
@@ -4055,10 +4402,10 @@
       if (levelsVipBtn && levelsVipLabel) {
         const isCurrentAlbumUnlocked = isAlbumFullyUnlocked(currentAlbumId);
         if (isCurrentAlbumUnlocked) {
-          levelsVipLabel.innerText = '星球已解鎖暢跳';
+          levelsVipLabel.innerText = '本星球 10 首全曲暢跳';
           levelsVipBtn.className = 'px-3.5 py-2 rounded-full font-black text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/60 shadow transition flex items-center gap-1.5 cursor-pointer';
         } else {
-          levelsVipLabel.innerText = '訂閱解鎖本星球 (10首)';
+          levelsVipLabel.innerText = '7 天免費 VIP 解鎖完整 40 首';
           levelsVipBtn.className = 'px-3.5 py-2 rounded-full font-black text-xs bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/70 shadow-md transition flex items-center gap-1.5 active:scale-95 cursor-pointer';
         }
       }
@@ -4066,11 +4413,11 @@
       // 4. 戰隊與唱片機頂部標籤更新
       const dancerVipLabel = document.getElementById('dancer-vip-sub-label');
       if (dancerVipLabel) {
-        dancerVipLabel.innerText = isSub ? 'VIP 已啟用' : 'VIP 訂閱解鎖';
+        dancerVipLabel.innerText = fullVip ? 'VIP 全員暢跳' : '7 天免費 VIP';
       }
       const turntableVipLabel = document.getElementById('turntable-vip-sub-label');
       if (turntableVipLabel) {
-        turntableVipLabel.innerText = isSub ? 'VIP 全開' : '訂閱解鎖';
+        turntableVipLabel.innerText = fullVip ? 'VIP 全曲' : '解鎖全曲';
       }
 
       // 5. 訂閱視窗頂部狀態 Badge
@@ -4078,25 +4425,29 @@
       if (subModalBadge) {
         if (!isSub) {
           subModalBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black bg-slate-800 text-amber-300 border border-amber-400/50';
-          subModalBadge.innerText = '🔒 目前為免費體驗版 (開放4首)';
+          subModalBadge.innerText = '🎵 免費版 (2首全曲 + 38首 30s 試跳)';
         } else {
           subModalBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black bg-emerald-500/25 text-emerald-300 border border-emerald-400/60';
-          subModalBadge.innerText = `✨ 已開通：${plan === 'lifetime' ? '終身買斷 VIP' : plan === 'admin_master' ? '管理員全開' : plan === 'all_annual' ? '全宇宙年訂' : '單顆星球訂閱'}`;
+          subModalBadge.innerText = `✨ 已開通：${getPlanDisplayName(plan)}`;
         }
       }
 
-      // 重新渲染當前檢視卡片以同步 🔒 鎖頭顯示
-      if (viewAlbumLevels && !viewAlbumLevels.classList.contains('hidden')) {
+      // 6. 舞室與唱片機 30s 試跳提示條即時同步
+      if (typeof updateDancePreviewBarUI === 'function') updateDancePreviewBarUI();
+      if (typeof updateTurntablePreviewBadgeUI === 'function') updateTurntablePreviewBadgeUI();
+
+      // 重新渲染當前檢視卡片以同步 30s 試跳 / VIP 徽章顯示
+      if (typeof viewAlbumLevels !== 'undefined' && viewAlbumLevels && !viewAlbumLevels.classList.contains('hidden')) {
         renderLobbySongs(currentAlbumId);
       }
-      if (viewDancerSquad && !viewDancerSquad.classList.contains('hidden')) {
+      if (typeof viewDancerSquad !== 'undefined' && viewDancerSquad && !viewDancerSquad.classList.contains('hidden')) {
         const activeDancer = DANCER_SQUAD_DATA[currentDancerIndex] || DANCER_SQUAD_DATA[0];
         renderSelectedDancer4Songs(activeDancer);
       }
-      if (viewTurntable && !viewTurntable.classList.contains('hidden')) {
+      if (typeof viewTurntable !== 'undefined' && viewTurntable && !viewTurntable.classList.contains('hidden')) {
         renderTurntablePlaylist();
       }
-      if (isPlaylistDrawerOpen) {
+      if (typeof isPlaylistDrawerOpen !== 'undefined' && isPlaylistDrawerOpen) {
         renderPlaylistDrawer();
       }
     }
@@ -4114,17 +4465,40 @@
     } catch(e) {}
 
     // ========================================================
-    // 2-C. 👑 訂閱彈窗控制、方案計算、行銷優惠碼、Apple IAP 模擬與安全家長門檻
+    // 2-C. 👑 統一 3 檔付費牆、TWD/USD 切換、3步時間軸、隱藏破冰包與家長門禁引擎
     // ========================================================
     const BASE_PRICES = {
-      single_planet: 120,
-      all_annual: 890,
-      lifetime: 1790
+      TWD: {
+        single_monthly: 290,
+        single_annual: 1190,
+        family_pass: 1690,
+        single_planet: 120
+      },
+      USD: {
+        single_monthly: 9.99,
+        single_annual: 49.99,
+        family_pass: 69.99,
+        single_planet: 3.99
+      }
     };
+
+    const PLAN_SKU_MAP = {
+      single_monthly: { sku: 'com.kaiquest.kaidance.vip.monthly', entitlement: 'kaidance_vip', hasTrial: false },
+      single_annual: { sku: 'com.kaiquest.kaidance.vip.annual', entitlement: 'kaidance_vip', hasTrial: true },
+      family_pass: { sku: 'com.kaiquest.kaidance.family.annual', entitlement: 'family_pass', hasTrial: true },
+      single_planet: { sku: 'com.kaiquest.kaidance.tripwire.planet', entitlement: 'kaidance_single_planet', hasTrial: false }
+    };
+
+    function formatCurrencyPrice(amount, currency = currentPaywallCurrency) {
+      if (currency === 'USD') {
+        return `$${Number(amount).toFixed(2)}`;
+      }
+      return `NT$${Math.round(Number(amount)).toLocaleString('en-US')}`;
+    }
 
     let lastActiveViewBeforePaywall = 'view-lobby';
 
-    // 確保任何時刻關閉訂閱視窗後，底層必定有對應的活躍畫面可見（徹底杜絕任何單元關閉訂閱視窗後出現黑屏）
+    // 確保任何時刻關閉訂閱視窗後，底層必定有對應的活躍畫面可見（徹底杜絕黑屏）
     function ensureActiveViewVisible(fallbackSource = '') {
       const viewIds = ['view-dancer-squad', 'view-album-levels', 'view-dance', 'view-turntable', 'view-lobby'];
       const visibleView = viewIds.find(id => {
@@ -4143,25 +4517,116 @@
         }
       }
 
-      // 若單曲跳舞頁未開啟，確保載入遮罩 (#song-stage-loader) 必定隱藏，不遮擋畫面造成黑屏
       const danceEl = document.getElementById('view-dance');
       const stageLoaderEl = document.getElementById('song-stage-loader');
       if (stageLoaderEl && (!danceEl || danceEl.classList.contains('hidden'))) {
         stageLoaderEl.classList.add('hidden', 'opacity-0', 'pointer-events-none');
       }
 
-      // 若當前處於 Kai 舞蹈戰隊頁，確保 3D 舞台角色位置與圖層立即刷新重繪 (修復 iPad Safari WebKit 圖層重繪)
       const dancerEl = document.getElementById('view-dancer-squad');
       if (dancerEl && !dancerEl.classList.contains('hidden') && typeof updateDancer3DCarouselUI === 'function') {
         updateDancer3DCarouselUI();
       }
     }
 
-    function openSubscriptionModal(options = {}) {
-      const modal = document.getElementById('modal-subscription-paywall');
-      if (!modal) return;
+    // 兒童層安全情境 VIP 引導彈窗（零價格，點擊後進入 Parental Gate）
+    function openContextualVipPrompt(ctx = {}) {
+      const modal = document.getElementById('modal-contextual-vip-prompt');
+      if (!modal) {
+        openSubscriptionModal({ source: ctx.type || 'contextual_prompt', song: ctx.song });
+        return;
+      }
+      pendingContextualPromptContext = ctx;
 
-      // 紀錄開啟訂閱視窗前正在顯示的頁面 ID，供關閉時多重保護還原
+      const iconEl = document.getElementById('contextual-vip-icon');
+      const badgeEl = document.getElementById('contextual-vip-badge');
+      const titleEl = document.getElementById('contextual-vip-title');
+      const descEl = document.getElementById('contextual-vip-desc');
+      const replayBtn = document.getElementById('btn-contextual-vip-replay');
+
+      if (ctx.type === 'preview_30s_limit' || ctx.type === 'preview_banner') {
+        if (iconEl) iconEl.innerText = '🎵';
+        if (badgeEl) badgeEl.innerText = ctx.type === 'preview_30s_limit' ? '30 秒高潮試跳結束 · 30s Preview' : '免費試跳 30 秒模式';
+        if (titleEl) titleEl.innerText = '跳得正開心！開啟 7 天免費 VIP 解鎖完整 40 首品格舞曲';
+        if (descEl) {
+          const songName = ctx.song ? `《${ctx.song.title}》` : '本首舞曲';
+          descEl.innerText = `喜歡 ${songName} 嗎？請爸爸媽媽通過家長安全確認，免費開啟 7 天 VIP 暢跳全部 40 首完整品格舞曲與黑膠連播！`;
+        }
+        if (replayBtn) {
+          if (ctx.type === 'preview_30s_limit') replayBtn.classList.remove('hidden');
+          else replayBtn.classList.add('hidden');
+        }
+      } else if (ctx.type === 'multiplayer_party') {
+        if (iconEl) iconEl.innerText = '👨‍👩‍👧‍👦';
+        if (badgeEl) badgeEl.innerText = '2–6 人全家同屏派對 · Family Party VIP';
+        if (titleEl) titleEl.innerText = '偵測到第 2 位舞者！開啟 7 天免費 VIP 馬上全家 2–6 人同屏共舞';
+        if (descEl) descEl.innerText = '免費版支援 1 人火柴人體驗；請爸爸媽媽開啟 7 天免費 VIP，馬上解鎖 2–6 人全家同屏共舞、5 人戰隊與全套動物頭飾！';
+        if (replayBtn) replayBtn.classList.add('hidden');
+      } else if (ctx.type === 'animal_headpiece') {
+        if (iconEl) iconEl.innerText = ctx.theme === 'farm' ? '🐷' : '🦁';
+        if (badgeEl) badgeEl.innerText = '野生／農場動物頭飾 · VIP 專屬變身';
+        if (titleEl) titleEl.innerText = '解鎖野生／農場動物全頭飾！開啟 7 天免費 VIP 馬上全家 2–6 人同屏共舞';
+        if (descEl) descEl.innerText = '獅子、兔子、猴子、小豬、乳牛、小馬造型等你變身！請爸爸媽媽幫忙開啟 7 天免費 VIP，再送完整 40 首舞曲！';
+        if (replayBtn) replayBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeContextualVipPrompt() {
+      const modal = document.getElementById('modal-contextual-vip-prompt');
+      if (modal) modal.classList.add('hidden');
+      ensureActiveViewVisible();
+    }
+
+    function replayCurrent30sPreview() {
+      const ctx = pendingContextualPromptContext || {};
+      closeContextualVipPrompt();
+      if (ctx.surface === 'turntable' && audioTurntable) {
+        previewLimitTriggeredForTurntableSong = false;
+        audioTurntable.currentTime = 0;
+        audioTurntable.play().then(() => turntableSetPlayState(true)).catch(() => {});
+      } else {
+        previewLimitTriggeredForCurrentSong = false;
+        restartDance();
+        startDance();
+      }
+    }
+
+    function proceedFromContextualVipPrompt() {
+      const ctx = pendingContextualPromptContext || {};
+      closeContextualVipPrompt();
+      openSubscriptionModal({
+        song: ctx.song,
+        albumId: ctx.song?.albumId || currentAlbumId,
+        source: ctx.type || 'contextual_vip_prompt',
+        customBannerTitle: ctx.type === 'multiplayer_party'
+          ? '偵測到第 2 位舞者！開啟 7 天免費 VIP 馬上全家 2–6 人同屏共舞'
+          : (ctx.type === 'animal_headpiece'
+            ? '解鎖野生／農場動物全頭飾＋全家 2–6 人同屏派對'
+            : '跳得正開心！開啟 7 天免費 VIP 解鎖完整 40 首品格舞曲')
+      });
+    }
+
+    // 公開給自動偵測與測試呼叫的多人觸發入口
+    window.triggerMultiDancerVipPrompt = function(detectedCount = 2, isManual = false) {
+      if (hasFullVipAccess()) return false;
+      const now = Date.now();
+      if (!isManual && now - lastAuto2pPromptTimestamp < 45000) return false;
+      lastAuto2pPromptTimestamp = now;
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('locked_feature_tapped', {
+          trigger_feature: isManual ? `party_mode_${detectedCount}p` : 'multiplayer_2p_auto_detected',
+          detected_players: detectedCount,
+          free_quota_remaining: 0
+        });
+      }
+      openContextualVipPrompt({ type: 'multiplayer_party', detectedCount });
+      return true;
+    };
+
+    // Apple Kids Guideline 1.3：所有付費牆開啟一律先經 Parental Gate（除非剛通過門禁）
+    function openSubscriptionModal(options = {}) {
       const viewIds = ['view-dancer-squad', 'view-album-levels', 'view-dance', 'view-turntable', 'view-lobby'];
       const currentVisible = viewIds.find(id => {
         const el = document.getElementById(id);
@@ -4173,31 +4638,41 @@
         ensureActiveViewVisible(options.source || '');
       }
 
+      if (!options.bypassParentalGate) {
+        triggerParentalGate(() => {
+          _showSubscriptionPaywallModal(options);
+        }, options.source || 'paywall_entry');
+        return;
+      }
+      _showSubscriptionPaywallModal(options);
+    }
+
+    function _showSubscriptionPaywallModal(options = {}) {
+      const modal = document.getElementById('modal-subscription-paywall');
+      if (!modal) return;
+
       const triggerBanner = document.getElementById('sub-modal-trigger-banner');
       const triggerIcon = document.getElementById('sub-modal-trigger-icon');
       const triggerText = document.getElementById('sub-modal-trigger-text');
       const countdownBadge = document.getElementById('sub-modal-countdown-badge');
 
-      if (options.song) {
-        if (triggerBanner) triggerBanner.className = 'mt-3 p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-between gap-2 text-xs animate-pulse';
-        if (triggerIcon) triggerIcon.innerText = '🔒';
-        if (triggerText) {
-          triggerText.innerHTML = `<span class="text-amber-300 font-black">【${options.song.title}】為 VIP 進階律動曲目</span><br><span class="text-white/90">每顆星球開放 1 首、每位小隊長各開放 1 首免費暢跳；訂閱星際通行證即可解鎖本曲與全宇宙 40 首曲目！</span>`;
-        }
-      } else if (options.albumId && !isAlbumFullyUnlocked(options.albumId)) {
-        const aObj = window.KAI_ALBUM_DATABASE ? window.KAI_ALBUM_DATABASE[options.albumId] : null;
+      if (options.customBannerTitle) {
         if (triggerBanner) triggerBanner.className = 'mt-3 p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-between gap-2 text-xs';
-        if (triggerIcon) triggerIcon.innerText = '🔒';
+        if (triggerIcon) triggerIcon.innerText = '✨';
+        if (triggerText) triggerText.innerHTML = `<span class="text-amber-300 font-black">${options.customBannerTitle}</span>`;
+      } else if (options.song) {
+        if (triggerBanner) triggerBanner.className = 'mt-3 p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-between gap-2 text-xs';
+        if (triggerIcon) triggerIcon.innerText = '🎵';
         if (triggerText) {
-          triggerText.innerHTML = `<span class="text-amber-300 font-black">解鎖【${aObj?.zhTitle || '本星球'}】全部 10 關舞曲</span><br><span class="text-white/90">訂閱後立即開通本星球全部進階關卡與連播特權！</span>`;
+          triggerText.innerHTML = `<span class="text-amber-300 font-black">跳得正開心！開啟 7 天免費 VIP 解鎖【${options.song.title}】與完整 40 首品格舞曲</span>`;
         }
       } else {
         if (triggerBanner) triggerBanner.className = 'mt-3 p-3 rounded-2xl bg-slate-900/90 border border-white/15 flex items-center justify-between gap-2 text-xs';
-        if (triggerIcon) triggerIcon.innerText = userSubscriptionState.isSubscribed ? '👑' : '🪐';
+        if (triggerIcon) triggerIcon.innerText = userSubscriptionState.isSubscribed ? '👑' : '🌟';
         if (triggerText) {
           triggerText.innerText = userSubscriptionState.isSubscribed
-            ? `您目前已擁有【${userSubscriptionState.planType === 'lifetime' ? '星際終身 VIP' : userSubscriptionState.planType === 'admin_master' ? '管理員終身全開' : '有效訂閱'}】特權！隨時可在此管理或兌換新序號。`
-            : '每顆星球開放 1 首精選歌曲、每位小隊長各開放 1 首代表曲與首頁主題曲免費播放；其餘進階舞曲需訂閱通行證解鎖（到期自動恢復上鎖）。';
+            ? `✨ 您目前已啟用【${getPlanDisplayName(userSubscriptionState.planType)}】！隨時可在此管理方案或輸入活動優惠碼。`
+            : '免費版開放 Kai & Jessie 各 1 首完整全曲＋38 首 30 秒高潮試跳；立即開啟 7 天免費 VIP 解鎖 40 首全曲與全家 2–6 人共舞！';
         }
       }
 
@@ -4214,49 +4689,124 @@
       if (options.albumId && ['album_1', 'album_2', 'album_3', 'album_4'].includes(options.albumId)) {
         activeSubTargetPlanet = options.albumId;
       }
-      selectSubTargetPlanet(activeSubTargetPlanet);
 
-      // 預設選中主力方案 B (all_annual)
-      selectSubscriptionPlan(activeSelectedSubPlan || 'all_annual');
+      // 預設高亮推薦方案：KAIquest Family Pass 全家桶
+      if (!['single_monthly', 'single_annual', 'family_pass'].includes(activeSelectedSubPlan)) {
+        activeSelectedSubPlan = 'family_pass';
+      }
+      selectSubscriptionPlan(activeSelectedSubPlan);
       updatePlanPricesDisplay();
 
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
       const innerCard = modal.firstElementChild;
       if (innerCard) innerCard.scrollTop = 0;
+
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('paywall_viewed', {
+          paywall_id: 'kaidance_unified_3tier_v1',
+          trigger_feature: options.source || 'direct_open',
+          default_package: activeSelectedSubPlan,
+          coming_next_app: 'kaidraw',
+          currency: currentPaywallCurrency
+        });
+      }
     }
 
-    function closeSubscriptionModal() {
+    function closeSubscriptionModal(skipDownsellCheck = false) {
       const modal = document.getElementById('modal-subscription-paywall');
+      const wasOpen = modal && !modal.classList.contains('hidden');
       if (modal) modal.classList.add('hidden');
       ensureActiveViewVisible();
+
+      // 隱藏破冰挽留機制：未訂閱家長關閉主付費牆達第 3 次時，彈出 NT$120 單星球破冰包（7天內可折抵 Family Pass）
+      if (wasOpen && !skipDownsellCheck && !userSubscriptionState.isSubscribed) {
+        const nextCount = getPaywallDismissCount() + 1;
+        setPaywallDismissCount(nextCount);
+        if (nextCount === 3) {
+          openDownsellModal();
+        }
+      }
     }
 
     function handleSubscriptionBackdropClick(e) {
       if (e.target && e.target.id === 'modal-subscription-paywall') {
-        closeSubscriptionModal();
+        closeSubscriptionModal(false);
       }
     }
 
-    // 切換選取的方案 (single_planet, all_annual, lifetime)
+    // 隱藏 NT$120 單星球破冰包彈窗控制
+    function openDownsellModal() {
+      const modal = document.getElementById('modal-downsell-single-planet');
+      if (!modal) return;
+      const priceStr = formatCurrencyPrice(BASE_PRICES[currentPaywallCurrency].single_planet, currentPaywallCurrency);
+      const priceEl = document.getElementById('downsell-price-label');
+      const creditEl = document.getElementById('downsell-credit-label');
+      if (priceEl) priceEl.innerText = priceStr;
+      if (creditEl) creditEl.innerText = priceStr;
+      selectSubTargetPlanet(activeSubTargetPlanet || currentAlbumId || 'album_1');
+      modal.classList.remove('hidden');
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('paywall_viewed', {
+          paywall_id: 'kaidance_hidden_downsell_single_planet_v1',
+          trigger_feature: 'paywall_dismiss_3x',
+          default_package: 'single_planet',
+          coming_next_app: 'kaidraw',
+          currency: currentPaywallCurrency
+        });
+      }
+    }
+
+    function closeDownsellModal() {
+      const modal = document.getElementById('modal-downsell-single-planet');
+      if (modal) modal.classList.add('hidden');
+      ensureActiveViewVisible();
+    }
+
+    function executeDownsellSinglePlanetPurchase() {
+      closeDownsellModal();
+      executeSubscriptionPurchase('single_planet', activeSubTargetPlanet || 'album_1');
+    }
+
+    // 切換幣別 TWD / USD
+    function setPaywallCurrency(currency) {
+      currentPaywallCurrency = (currency === 'USD') ? 'USD' : 'TWD';
+      const btnTwd = document.getElementById('btn-currency-twd');
+      const btnUsd = document.getElementById('btn-currency-usd');
+      if (btnTwd && btnUsd) {
+        if (currentPaywallCurrency === 'TWD') {
+          btnTwd.className = 'px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 transition cursor-pointer';
+          btnUsd.className = 'px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer';
+        } else {
+          btnUsd.className = 'px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 transition cursor-pointer';
+          btnTwd.className = 'px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition cursor-pointer';
+        }
+      }
+      updatePlanPricesDisplay();
+    }
+
+    // 切換 3 檔主力方案 (single_monthly, single_annual, family_pass)
     function selectSubscriptionPlan(planId) {
+      if (!['single_monthly', 'single_annual', 'family_pass'].includes(planId)) {
+        planId = 'family_pass';
+      }
       activeSelectedSubPlan = planId;
-      ['single_planet', 'all_annual', 'lifetime'].forEach(p => {
+      ['single_monthly', 'single_annual', 'family_pass'].forEach(p => {
         const card = document.getElementById(`plan-card-${p}`);
         const check = document.getElementById(`plan-check-${p}`);
         if (!card || !check) return;
         if (p === planId) {
-          if (p === 'all_annual') {
+          if (p === 'family_pass') {
             card.className = "rounded-2xl p-3.5 border-2 border-amber-400 bg-gradient-to-b from-amber-500/25 via-slate-900/95 to-slate-900 shadow-[0_0_30px_rgba(251,191,36,0.45)] transition-all cursor-pointer flex flex-col justify-between relative scale-[1.02]";
             check.className = "w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs shadow";
             check.innerText = "✓";
-          } else if (p === 'single_planet') {
-            card.className = "rounded-2xl p-3.5 border-2 border-sky-400 bg-slate-900/90 shadow-[0_0_24px_rgba(56,189,248,0.35)] transition-all cursor-pointer flex flex-col justify-between relative scale-[1.02]";
+          } else if (p === 'single_annual') {
+            card.className = "rounded-2xl p-3.5 border-2 border-sky-400 bg-slate-900/95 shadow-[0_0_24px_rgba(56,189,248,0.35)] transition-all cursor-pointer flex flex-col justify-between relative scale-[1.01]";
             check.className = "w-5 h-5 rounded-full bg-sky-400 text-slate-950 font-black flex items-center justify-center text-xs shadow";
             check.innerText = "✓";
           } else {
-            card.className = "rounded-2xl p-3.5 border-2 border-pink-400 bg-slate-900/90 shadow-[0_0_24px_rgba(244,114,182,0.35)] transition-all cursor-pointer flex flex-col justify-between relative scale-[1.02]";
-            check.className = "w-5 h-5 rounded-full bg-pink-400 text-slate-950 font-black flex items-center justify-center text-xs shadow";
+            card.className = "rounded-2xl p-3.5 border-2 border-slate-300 bg-slate-900/95 shadow-[0_0_20px_rgba(226,232,240,0.25)] transition-all cursor-pointer flex flex-col justify-between relative scale-[1.01]";
+            check.className = "w-5 h-5 rounded-full bg-slate-200 text-slate-950 font-black flex items-center justify-center text-xs shadow";
             check.innerText = "✓";
           }
         } else {
@@ -4265,101 +4815,191 @@
           check.innerText = "";
         }
       });
+
+      // 月費無試用時自動切換時間軸文案，杜絕誤導
+      const stepsEl = document.getElementById('sub-trial-timeline-steps');
+      const monthlyNotice = document.getElementById('sub-monthly-no-trial-notice');
+      if (stepsEl && monthlyNotice) {
+        if (planId === 'single_monthly') {
+          stepsEl.classList.add('hidden');
+          monthlyNotice.classList.remove('hidden');
+        } else {
+          stepsEl.classList.remove('hidden');
+          monthlyNotice.classList.add('hidden');
+        }
+      }
       updatePurchaseConfirmButtonLabel();
     }
 
-    // 當選擇單顆星球方案時，切換欲解鎖的目標星球
+    // 隱藏 NT$120 單星球破冰包目標星球切換
     function selectSubTargetPlanet(albumId) {
       activeSubTargetPlanet = albumId;
       ['album_1', 'album_2', 'album_3', 'album_4'].forEach(id => {
-        const btn = document.getElementById(`sub-planet-btn-${id}`);
+        const btn = document.getElementById(`downsell-planet-btn-${id}`);
         if (!btn) return;
         if (id === albumId) {
-          btn.className = "px-2 py-1 rounded-lg text-[10px] font-black border-2 border-sky-300 bg-sky-500/35 text-white flex items-center gap-1 shadow-xs cursor-pointer";
+          btn.className = "px-2.5 py-2 rounded-xl text-xs font-black border-2 border-sky-300 bg-sky-500/35 text-white flex items-center gap-1.5 shadow-xs cursor-pointer";
         } else {
-          btn.className = "px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1 cursor-pointer";
+          btn.className = "px-2.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-800/80 text-slate-300 flex items-center gap-1.5 cursor-pointer";
         }
       });
-      updatePurchaseConfirmButtonLabel();
+      const confirmBtn = document.getElementById('btn-downsell-confirm');
+      if (confirmBtn) {
+        const pNames = { album_1: '晨光星球', album_2: '派對星球', album_3: '櫻花星球', album_4: '日落星球' };
+        const pPrice = formatCurrencyPrice(BASE_PRICES[currentPaywallCurrency].single_planet, currentPaywallCurrency);
+        confirmBtn.innerText = `🪐 立即破冰解鎖【${pNames[albumId] || '晨光星球'}】· ${pPrice} ➜`;
+      }
     }
 
-    // 計算打折後的價格並更新按鈕文字
-    function updatePlanPricesDisplay() {
+    function getDiscountedPlanPrice(planId, currency = currentPaywallCurrency) {
+      const base = BASE_PRICES[currency][planId];
       const discount = userSubscriptionState.promoDiscountPercent || 1.0;
+      // 活動優惠碼預設套用於首年年費 / 全家桶方案
+      const effectiveDiscount = (planId === 'single_monthly') ? 1.0 : discount;
+      if (currency === 'USD') {
+        return Number((base * effectiveDiscount).toFixed(2));
+      }
+      return Math.round(base * effectiveDiscount);
+    }
+
+    // 更新 3 檔方案定價、3 步時間軸幣別與折抵橫幅
+    function updatePlanPricesDisplay() {
+      const cur = currentPaywallCurrency;
+      const isUsd = cur === 'USD';
+      const discount = userSubscriptionState.promoDiscountPercent || 1.0;
+      const trialDays = userSubscriptionState.promoTrialDays || 7;
       const discountBanner = document.getElementById('sub-discount-applied-banner');
       const discountText = document.getElementById('sub-discount-applied-text');
 
       if (discount < 1.0) {
         if (discountBanner) discountBanner.classList.remove('hidden');
-        if (discountText) discountText.innerText = `🎉 已套用折扣碼【${userSubscriptionState.appliedPromoCode}】：全方案享 ${(discount * 10).toFixed(0)} 折優惠！`;
+        const pctOff = Math.round((1 - discount) * 100);
+        if (discountText) {
+          discountText.innerText = isUsd
+            ? `🎉 Offer code [${userSubscriptionState.appliedPromoCode}] applied: ${pctOff}% OFF first year${trialDays > 7 ? ` + ${trialDays}-Day Free Trial` : ''}!`
+            : `🎉 已套用活動優惠碼【${userSubscriptionState.appliedPromoCode}】：首年享 ${(discount * 10).toFixed(0)} 折優惠${trialDays > 7 ? ` ＋ 升級 ${trialDays} 天免費試用` : ''}！`;
+        }
       } else if (discountBanner) {
         discountBanner.classList.add('hidden');
       }
 
-      ['single_planet', 'all_annual', 'lifetime'].forEach(p => {
-        const base = BASE_PRICES[p];
-        const finalPrice = Math.round(base * discount);
-        const priceEl = document.getElementById(`plan-price-${p}`);
-        const origEl = document.getElementById(`plan-orig-${p}`);
-        if (priceEl) priceEl.innerText = `NT$ ${finalPrice}`;
-        if (origEl) {
-          if (discount < 1.0) {
-            origEl.innerText = `NT$ ${base}`;
-            origEl.classList.remove('hidden');
-          } else if (p === 'all_annual') {
-            origEl.innerText = 'NT$ 1,440';
-            origEl.classList.remove('hidden');
-          } else {
-            origEl.classList.add('hidden');
-          }
-        }
-      });
+      // 單品月費
+      const mPrice = getDiscountedPlanPrice('single_monthly', cur);
+      const mEl = document.getElementById('plan-price-single_monthly');
+      const mUnit = document.getElementById('plan-unit-single_monthly');
+      const mTrial = document.getElementById('plan-trial-single_monthly');
+      if (mEl) mEl.innerText = formatCurrencyPrice(mPrice, cur);
+      if (mUnit) mUnit.innerText = isUsd ? '/ mo' : '/ 月';
+      if (mTrial) mTrial.innerText = isUsd ? 'No free trial · Billed monthly' : '無免費試用 · 按月彈性扣款';
+
+      // 單品年費 VIP
+      const aBase = BASE_PRICES[cur].single_annual;
+      const aFinal = getDiscountedPlanPrice('single_annual', cur);
+      const aEl = document.getElementById('plan-price-single_annual');
+      const aUnit = document.getElementById('plan-unit-single_annual');
+      const aOrig = document.getElementById('plan-orig-single_annual');
+      const aAvg = document.getElementById('plan-avg-single_annual');
+      const aBadge = document.getElementById('plan-badge-single_annual');
+      if (aEl) aEl.innerText = formatCurrencyPrice(aFinal, cur);
+      if (aUnit) aUnit.innerText = isUsd ? '/ yr' : '/ 年';
+      if (aBadge) aBadge.innerText = isUsd ? '🎯 Save 58%' : '🎯 單品省 65%';
+      if (aOrig) {
+        aOrig.innerText = discount < 1.0 ? formatCurrencyPrice(aBase, cur) : (isUsd ? '$119.88' : 'NT$3,480');
+        aOrig.classList.remove('hidden');
+      }
+      if (aAvg) {
+        const monthlyEq = isUsd ? `$${(aFinal / 12).toFixed(2)}/mo` : `NT$${Math.round(aFinal / 12)}/月`;
+        aAvg.innerText = isUsd ? `🎁 ${trialDays}-Day Free Trial · ${monthlyEq}` : `🎁 含 ${trialDays} 天免費試用 · 約 ${monthlyEq}`;
+      }
+
+      // KAIquest Family Pass 全家桶
+      const fBase = BASE_PRICES[cur].family_pass;
+      const fFinal = getDiscountedPlanPrice('family_pass', cur);
+      const fEl = document.getElementById('plan-price-family_pass');
+      const fUnit = document.getElementById('plan-unit-family_pass');
+      const fOrig = document.getElementById('plan-orig-family_pass');
+      const fAvg = document.getElementById('plan-avg-family_pass');
+      if (fEl) fEl.innerText = formatCurrencyPrice(fFinal, cur);
+      if (fUnit) fUnit.innerText = isUsd ? '/ yr' : '/ 年';
+      if (fOrig) {
+        fOrig.innerText = discount < 1.0 ? formatCurrencyPrice(fBase, cur) : (isUsd ? '$99.98' : 'NT$2,380');
+        fOrig.classList.remove('hidden');
+      }
+      if (fAvg) {
+        fAvg.innerText = isUsd
+          ? `🎁 ${trialDays}-Day Free Trial · $${(fFinal / 12).toFixed(2)}/mo`
+          : `🎁 含 ${trialDays} 天免費試用 · 不到 NT$${Math.max(1, Math.ceil(fFinal / 365))}/天！`;
+      }
+
+      // 3-Step Transparent Trial Timeline 文案同步幣別與試用天數
+      const d0Title = document.getElementById('timeline-day0-title');
+      const d0Desc = document.getElementById('timeline-day0-desc');
+      const d5Title = document.getElementById('timeline-day5-title');
+      const d5Desc = document.getElementById('timeline-day5-desc');
+      const d7Title = document.getElementById('timeline-day7-title');
+      const d7Desc = document.getElementById('timeline-day7-desc');
+      const reminderDay = trialDays > 7 ? trialDays - 2 : 5;
+      if (d0Title) d0Title.innerText = isUsd ? `Today (Day 0): $0` : `今天（Day 0）NT$0`;
+      if (d0Desc) d0Desc.innerText = isUsd ? 'Unlock full VIP access immediately' : '立即免費解鎖全部 VIP 功能';
+      if (d5Title) d5Title.innerText = isUsd ? `Day ${reminderDay}: Friendly Reminder` : `第 ${reminderDay} 天（Day ${reminderDay}）提醒`;
+      if (d5Desc) d5Desc.innerText = isUsd ? 'Weekly progress report + trial heads-up' : '主動寄送成長週報與到期提醒';
+      if (d7Title) d7Title.innerText = isUsd ? `Day ${trialDays}: Continue or 1-Tap Cancel` : `第 ${trialDays} 天（Day ${trialDays}）自由決定`;
+      if (d7Desc) d7Desc.innerText = isUsd ? 'Keep dancing or cancel anytime in 1 tap' : '喜歡再續約，或一鍵取消免付費';
+
       updatePurchaseConfirmButtonLabel();
     }
 
     function updatePurchaseConfirmButtonLabel() {
       const confirmLabel = document.getElementById('btn-sub-confirm-label');
       if (!confirmLabel) return;
-      const discount = userSubscriptionState.promoDiscountPercent || 1.0;
-      const plan = activeSelectedSubPlan || 'all_annual';
-      const base = BASE_PRICES[plan];
-      const finalPrice = Math.round(base * discount);
+      const cur = currentPaywallCurrency;
+      const isUsd = cur === 'USD';
+      const plan = activeSelectedSubPlan || 'family_pass';
+      const finalPrice = getDiscountedPlanPrice(plan, cur);
+      const priceStr = formatCurrencyPrice(finalPrice, cur);
+      const trialDays = userSubscriptionState.promoTrialDays || 7;
 
-      if (plan === 'all_annual') {
-        confirmLabel.innerText = `立即訂閱【👑 全宇宙暢跳年訂 · NT$ ${finalPrice}/年】解鎖 4 顆星球 ➜`;
-      } else if (plan === 'single_planet') {
-        const pNames = { album_1: '晨光星球', album_2: '派對星球', album_3: '櫻花星球', album_4: '日落星球' };
-        confirmLabel.innerText = `立即開通【🪐 ${pNames[activeSubTargetPlanet] || '單星球'}通行證 · NT$ ${finalPrice}/月】➜`;
+      if (plan === 'family_pass') {
+        confirmLabel.innerText = isUsd
+          ? `Start ${trialDays}-Day Free Trial ($0 Today, Then ${priceStr}/yr) ➜`
+          : `免費體驗 ${trialDays} 天（今日 NT$0，之後每年 ${priceStr}）➜`;
+      } else if (plan === 'single_annual') {
+        confirmLabel.innerText = isUsd
+          ? `Start ${trialDays}-Day Free Trial ($0 Today, Then ${priceStr}/yr) ➜`
+          : `免費體驗 ${trialDays} 天（今日 NT$0，單品年費 ${priceStr}）➜`;
       } else {
-        confirmLabel.innerText = `立即購買【💎 星際終身買斷 VIP · NT$ ${finalPrice}】永久解鎖 ➜`;
+        confirmLabel.innerText = isUsd
+          ? `Subscribe Monthly (${priceStr}/mo · No Free Trial) ➜`
+          : `立即訂閱單品月費（${priceStr}/月 · 無試用期）➜`;
       }
     }
 
-    // 啟動購買流程：第一步觸發 Apple 規範之「家長防誤觸驗證 (Parental Gate)」
+    // 使用者已通過 Parental Gate 進入付費牆，可直接完成試用/訂閱
     function startSubscriptionPurchaseFlow() {
-      triggerParentalGate(() => {
-        executeSubscriptionPurchase(activeSelectedSubPlan, activeSubTargetPlanet);
-      });
+      executeSubscriptionPurchase(activeSelectedSubPlan, activeSubTargetPlanet);
     }
 
-    // 執行結帳流程（支援 Apple In-App Purchase 整合介面與 Web 端模擬沙盒結帳）
+    // 執行結帳/啟動試用流程 (StoreKit 2 / RevenueCat Ready)
     function executeSubscriptionPurchase(planType, targetPlanet = 'album_1') {
-      const discount = userSubscriptionState.promoDiscountPercent || 1.0;
-      const finalPrice = Math.round(BASE_PRICES[planType] * discount);
-      console.log(`[StoreKit 2 / IAP] 發起結帳: plan=${planType}, planet=${targetPlanet}, finalPrice=NT$ ${finalPrice}`);
+      const cur = currentPaywallCurrency;
+      const finalPrice = getDiscountedPlanPrice(planType, cur);
+      const skuInfo = PLAN_SKU_MAP[planType] || PLAN_SKU_MAP.family_pass;
+      const trialDays = skuInfo.hasTrial ? (userSubscriptionState.promoTrialDays || 7) : 0;
 
-      // 設定權限到期時間（單顆星球 30 天，全宇宙年訂 365 天，終身買斷 Infinity）
-      let expiration = Infinity;
-      let unlockedPlanets = ['album_1', 'album_2', 'album_3', 'album_4'];
+      console.log(`[StoreKit 2 / RevenueCat] plan=${planType}, sku=${skuInfo.sku}, price=${formatCurrencyPrice(finalPrice, cur)}, trialDays=${trialDays}`);
+
       const now = Date.now();
+      let expiration = now + (365 * 24 * 60 * 60 * 1000);
+      let unlockedPlanets = ['album_1', 'album_2', 'album_3', 'album_4'];
 
       if (planType === 'single_planet') {
-        expiration = now + (30 * 24 * 60 * 60 * 1000); // 30 天
+        expiration = now + (30 * 24 * 60 * 60 * 1000);
         unlockedPlanets = [targetPlanet];
-      } else if (planType === 'all_annual') {
-        expiration = now + (365 * 24 * 60 * 60 * 1000); // 365 天
-      } else if (planType === 'lifetime') {
-        expiration = Infinity;
+        userSubscriptionState.creditableSinglePlanetUntil = now + (7 * 24 * 60 * 60 * 1000);
+      } else if (planType === 'single_monthly') {
+        expiration = now + (30 * 24 * 60 * 60 * 1000);
+      } else {
+        expiration = now + ((365 + trialDays) * 24 * 60 * 60 * 1000);
       }
 
       userSubscriptionState.isSubscribed = true;
@@ -4368,10 +5008,21 @@
       userSubscriptionState.expirationTimestamp = expiration;
       saveUserSubscriptionState();
 
-      closeSubscriptionModal();
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('trial_started', {
+          plan_type: planType,
+          sku_id: skuInfo.sku,
+          entitlement_id: skuInfo.entitlement,
+          price_local: finalPrice,
+          currency: cur,
+          has_trial: skuInfo.hasTrial,
+          trial_days: trialDays,
+          offer_code: userSubscriptionState.appliedPromoCode || null
+        });
+      }
 
-      // 歡慶特效
-      showVipCelebrationAlert(planType);
+      closeSubscriptionModal(true);
+      showVipCelebrationAlert(planType, trialDays);
     }
 
     function showSubscriptionToast(title, subtitle = '') {
@@ -4397,20 +5048,25 @@
       }, 4200);
     }
 
-    function showVipCelebrationAlert(planType) {
+    function showVipCelebrationAlert(planType, trialDays = 7) {
       const titles = {
-        single_planet: '🎉 恭喜成功訂閱單顆星球通行證！',
-        all_annual: '🌟 太棒啦！已開通【全宇宙暢跳年度通行證】！',
-        lifetime: '💎 榮譽解鎖【星際終身 VIP】！永久有效！',
+        family_pass: `🌟 已開啟【KAIquest Family Pass 全家桶】${trialDays} 天免費體驗！`,
+        single_annual: `👑 已開啟【KaiDance 單品年費 VIP】${trialDays} 天免費體驗！`,
+        single_monthly: '🎉 已成功訂閱【KaiDance 單品月費 VIP】！',
+        single_planet: '🪐 已解鎖單星球破冰包（10 首全曲）！',
         admin_master: '🔑 開發者管理員終身全開模式已啟用！'
       };
+      const subtitles = {
+        family_pass: '已解鎖 KaiDance 40 首完整舞曲、動物頭飾、2–6 人全家派對、KaiSpeak 與 Coming Next: KaiDraw 🎨！',
+        single_planet: '所選星球 10 首完整舞曲已解鎖！7 天內升級 KAIquest Family Pass 可全額折抵 NT$120！'
+      };
       showSubscriptionToast(
-        titles[planType] || '🎉 恭喜訂閱成功！',
-        '已為您解鎖對應歌曲與引導動畫，現在即可盡情熱跳！（訂閱方案到期後將自動恢復上鎖）'
+        titles[planType] || '🎉 恭喜開啟 VIP 權限！',
+        subtitles[planType] || '已為您解鎖完整 40 首品格舞曲、動物頭飾與 2–6 人全家同屏共舞！'
       );
     }
 
-    // 行銷優惠碼與管理員密碼驗證引擎
+    // 活動優惠碼 / KOL 代言碼 / 管理員密碼驗證引擎
     function applySubscriptionPromoOrAdminCode() {
       const input = document.getElementById('sub-promo-code-input');
       const feedback = document.getElementById('sub-promo-feedback');
@@ -4420,12 +5076,12 @@
       feedback.classList.remove('hidden', 'bg-emerald-500/25', 'text-emerald-300', 'bg-rose-500/25', 'text-rose-300', 'bg-amber-500/25', 'text-amber-300');
 
       if (!code) {
-        feedback.innerText = '請先輸入優惠代碼或管理員密碼！';
+        feedback.innerText = '請先輸入活動優惠碼或 KOL 代言碼！';
         feedback.className = 'mt-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-500/25 text-rose-300 border border-rose-400/50';
         return;
       }
 
-      // 1. 管理員專屬全開密碼 (KAIDANCE888 等)
+      // 1. 管理員專屬全開密碼
       if (ADMIN_MASTER_CODES.has(code)) {
         userSubscriptionState.isSubscribed = true;
         userSubscriptionState.planType = 'admin_master';
@@ -4434,41 +5090,59 @@
         userSubscriptionState.appliedPromoCode = code;
         saveUserSubscriptionState();
 
-        feedback.innerHTML = `🔑 <b>開發者管理員驗證通過！</b> 已啟用終身全開模式，40 首歌曲與全功能已全部永久解鎖！`;
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('offer_code_entered', { offer_code: code, valid: true, code_type: 'admin_master', discount_pct: 100 });
+        }
+
+        feedback.innerHTML = `🔑 <b>開發者管理員驗證通過！</b> 已啟用全功能永久解鎖！`;
         feedback.className = 'mt-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/60';
         input.value = '';
-        setTimeout(() => closeSubscriptionModal(), 1800);
+        setTimeout(() => closeSubscriptionModal(true), 1600);
         return;
       }
 
-      // 2. 行銷折扣或免費贈送代碼 (KAI80, EARLYBIRD, VIP30, TRIAL7)
+      // 2. 品牌創世碼 / KOL 代言碼 / 體驗碼 (KAIFOUNDER, KAI48HR, MAMAAMY, KAIDANCE50, VIP30, etc.)
       if (PROMO_DISCOUNT_RULES[code]) {
         const rule = PROMO_DISCOUNT_RULES[code];
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('offer_code_entered', {
+            offer_code: code,
+            valid: true,
+            code_type: rule.codeType || 'custom',
+            kol_seat_id: rule.kolSeatId || null,
+            discount_pct: rule.type === 'percent' ? Math.round((1 - rule.discount) * 100) : 100,
+            trial_days: rule.trialDays || rule.days || 7
+          });
+        }
         if (rule.type === 'percent') {
           userSubscriptionState.promoDiscountPercent = rule.discount;
+          userSubscriptionState.promoTrialDays = rule.trialDays || 7;
           userSubscriptionState.appliedPromoCode = code;
           saveUserSubscriptionState();
-          feedback.innerHTML = `🎉 <b>${rule.label} 套用成功！</b> 方案價格已自動折抵！`;
+          feedback.innerHTML = `🎉 <b>${rule.label} 套用成功！</b> 首年價格已自動折抵！`;
           feedback.className = 'mt-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/60';
           updatePlanPricesDisplay();
         } else if (rule.type === 'grant_days') {
           const expiration = Date.now() + (rule.days * 24 * 60 * 60 * 1000);
           userSubscriptionState.isSubscribed = true;
-          userSubscriptionState.planType = 'all_annual';
+          userSubscriptionState.planType = rule.plan || 'family_pass';
           userSubscriptionState.unlockedPlanets = ['album_1', 'album_2', 'album_3', 'album_4'];
           userSubscriptionState.expirationTimestamp = expiration;
           userSubscriptionState.appliedPromoCode = code;
           saveUserSubscriptionState();
-          feedback.innerHTML = `🎁 <b>${rule.label} 兌換成功！</b> 全宇宙 40 首曲目已開通，有效至 ${new Date(expiration).toLocaleDateString()}！`;
+          feedback.innerHTML = `🎁 <b>${rule.label} 兌換成功！</b> 完整 40 首與全家派對已開通至 ${new Date(expiration).toLocaleDateString()}！`;
           feedback.className = 'mt-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/60';
           input.value = '';
-          setTimeout(() => closeSubscriptionModal(), 2000);
+          setTimeout(() => closeSubscriptionModal(true), 1800);
         }
         return;
       }
 
       // 無效代碼
-      feedback.innerText = `⚠️ 找不到代碼「${code}」，請確認英文字母與數字是否正確。`;
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('offer_code_entered', { offer_code: code, valid: false, code_type: 'invalid' });
+      }
+      feedback.innerText = `⚠️ 找不到優惠代碼「${code}」，請確認英文字母與數字是否正確。`;
       feedback.className = 'mt-2 text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-500/25 text-rose-300 border border-rose-400/50';
     }
 
@@ -4482,6 +5156,7 @@
 
     function clearAppliedPromoDiscount() {
       userSubscriptionState.promoDiscountPercent = 1.0;
+      userSubscriptionState.promoTrialDays = 7;
       userSubscriptionState.appliedPromoCode = '';
       saveUserSubscriptionState();
       updatePlanPricesDisplay();
@@ -4491,28 +5166,28 @@
     function restoreAppStorePurchases() {
       loadUserSubscriptionState();
       showSubscriptionToast(
-        '🔄 Apple App Store 購買憑證同步完成',
+        '🔄 Apple App Store / RevenueCat 購買憑證同步完成',
         userSubscriptionState.isSubscribed
-          ? '已成功驗證並恢復您的 VIP 通行證權限！'
-          : '目前尚未偵測到有效付費訂閱紀錄，維持免費體驗版（開放各星球第 1 首與主題曲）。'
+          ? `已成功恢復您的【${getPlanDisplayName(userSubscriptionState.planType)}】權限！`
+          : '目前尚未偵測到有效付費紀錄，維持免費體驗版（2 首完整全曲 + 38 首 30 秒免費試跳）。'
       );
     }
 
-    // 模擬短期到期自動重新上鎖測試（例如：15 秒後到期）
+    // 模擬短期到期自動恢復免費體驗（例如：15 秒後到期）
     function simulateShortExpirationDemo(seconds = 15) {
       userSubscriptionState.isSubscribed = true;
-      userSubscriptionState.planType = 'all_annual';
+      userSubscriptionState.planType = 'family_pass';
       userSubscriptionState.unlockedPlanets = ['album_1', 'album_2', 'album_3', 'album_4'];
       userSubscriptionState.expirationTimestamp = Date.now() + (seconds * 1000);
       saveUserSubscriptionState();
       showSubscriptionToast(
-        `⏱️ 已啟動模擬測試：【${seconds} 秒後】訂閱自動到期！`,
-        '現在可點播第 2～10 首歌曲；時間一到系統將自動恢復上鎖 🔒！'
+        `⏱️ 已啟動模擬測試：【${seconds} 秒後】VIP 自動到期！`,
+        '現在可暢跳全部 40 首與多人派對；時間到將自動恢復 30 秒試跳模式！'
       );
-      closeSubscriptionModal();
+      closeSubscriptionModal(true);
     }
 
-    // 重置為初始未訂閱免費體驗狀態（鎖住 2~10 首）
+    // 重置為初始未訂閱免費體驗狀態
     function resetSubscriptionToFreeLocked() {
       userSubscriptionState = {
         isSubscribed: false,
@@ -4520,19 +5195,23 @@
         unlockedPlanets: [],
         expirationTimestamp: 0,
         promoDiscountPercent: 1.0,
-        appliedPromoCode: ''
+        promoTrialDays: 7,
+        appliedPromoCode: '',
+        creditableSinglePlanetUntil: 0
       };
+      setPaywallDismissCount(0);
       saveUserSubscriptionState();
       showSubscriptionToast(
-        '🔒 已重置為「未訂閱免費體驗狀態」',
-        '現在僅每顆星球第 1 首與主題曲可免費播放，第 2～10 首均已加上鎖頭 🔒。'
+        '🔒 已重置為「免費體驗版」',
+        'Kai & Jessie 各 1 首完整免費，其餘 38 首支援 30 秒高潮免費試跳！'
       );
-      closeSubscriptionModal();
+      closeSubscriptionModal(true);
     }
 
-    // 🛡️ Apple 兒童向規範：家長安全門檻 (Parental Gate)
-    function triggerParentalGate(onSuccessCallback) {
+    // 🛡️ Apple 兒童向規範 (Guideline 1.3)：家長安全門檻 (Parental Gate)
+    function triggerParentalGate(onSuccessCallback, entryPoint = 'paywall_entry') {
       pendingPurchaseResolve = onSuccessCallback;
+      pendingParentalGateMeta = { entryPoint };
       const modal = document.getElementById('modal-parental-gate');
       const qEl = document.getElementById('parental-gate-question');
       const optsEl = document.getElementById('parental-gate-options');
@@ -4544,13 +5223,12 @@
 
       if (errEl) errEl.classList.add('hidden');
 
-      // 產生隨機九九乘法題目 (數字 4~9)
       const a = Math.floor(Math.random() * 6) + 4;
       const b = Math.floor(Math.random() * 6) + 4;
       const correct = a * b;
       qEl.innerText = `${a} × ${b} = ?`;
+      modal.setAttribute('data-expected-answer', String(correct));
 
-      // 產生 4 個選項（1 正確，3 干擾）
       const answers = new Set([correct]);
       while (answers.size < 4) {
         const offset = (Math.floor(Math.random() * 5) + 1) * (Math.random() < 0.5 ? 1 : -1);
@@ -4560,7 +5238,7 @@
       const shuffled = Array.from(answers).sort(() => Math.random() - 0.5);
 
       optsEl.innerHTML = shuffled.map(ans => `
-        <button type="button" onclick="verifyParentalGateAnswer(${ans}, ${correct})"
+        <button type="button" data-gate-option="${ans}" onclick="verifyParentalGateAnswer(${ans}, ${correct})"
                 class="py-2.5 px-4 rounded-xl text-base font-mono font-black bg-slate-800 hover:bg-amber-400 hover:text-slate-950 border border-white/20 transition active:scale-95 cursor-pointer">
           ${ans}
         </button>
@@ -4572,12 +5250,24 @@
     function verifyParentalGateAnswer(selected, correct) {
       const errEl = document.getElementById('parental-gate-error');
       if (selected === correct) {
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('parental_gate_passed', {
+            entry_point: pendingParentalGateMeta?.entryPoint || 'paywall_entry',
+            gate_type: 'math_multiplication'
+          });
+        }
+        const cb = pendingPurchaseResolve;
         closeParentalGateModal();
-        if (typeof pendingPurchaseResolve === 'function') {
-          pendingPurchaseResolve();
-          pendingPurchaseResolve = null;
+        if (typeof cb === 'function') {
+          cb();
         }
       } else {
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('parental_gate_failed', {
+            entry_point: pendingParentalGateMeta?.entryPoint || 'paywall_entry',
+            gate_type: 'math_multiplication'
+          });
+        }
         if (errEl) errEl.classList.remove('hidden');
       }
     }
@@ -4589,10 +5279,8 @@
     }
 
     // ========================================================
-    // 2-D. 🏷️ 官方版本編號系統 (B.26.11.129)
-    // 格式：[階段 B=Beta].[年份 26].[月份 11].[開發次數 129]
+    // 2-D. 🏷️ 官方版本編號系統 (B.26.12.0)
     // ========================================================
-    const KAIDANCE_APP_VERSION = 'B.26.11.129';
 
     // ========================================================
     // 2-E. 👨‍👩‍👧‍👦 家長雲端主帳號與跨設備 VIP / 積分無損同步系統 (比照 KaiSpeak 架構)
@@ -4848,10 +5536,10 @@
 
       if (vipBadge) {
         if (isSub) {
-          vipBadge.innerText = plan === 'lifetime' ? '💎 終身買斷 VIP' : plan === 'admin_master' ? '🔑 管理員全開' : '👑 VIP 有效訂閱中';
+          vipBadge.innerText = `👑 ${getPlanDisplayName(plan)}`;
           vipBadge.className = 'text-[10px] bg-emerald-500/25 text-emerald-300 border border-emerald-400/60 px-2 py-0.5 rounded-full font-black';
         } else {
-          vipBadge.innerText = '🔒 免費體驗版';
+          vipBadge.innerText = '🎵 免費體驗版';
           vipBadge.className = 'text-[10px] bg-slate-800 text-amber-300 border border-amber-400/50 px-2 py-0.5 rounded-full font-bold';
         }
       }
@@ -8154,17 +8842,17 @@
 
         const mediaBadge = unlocked
           ? (isFreeTrack 
-              ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500 text-white border border-emerald-300 shadow-xs">🎁 免費</span>'
+              ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500 text-white border border-emerald-300 shadow-xs">🎁 完整免費</span>'
               : (song.timeline && song.timeline.some(s => s.video)
                   ? '<span class="jelly-btn-gold text-[9px] font-black px-1.5 py-0.5 rounded-full">🎬 示範影片</span>'
                   : '<span class="jelly-btn-cyan text-[9px] font-black px-1.5 py-0.5 rounded-full">📸 動作寫真</span>'))
-          : '<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 border border-amber-300 font-mono shadow-xs">🔒 VIP</span>';
+          : '<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-400/90 text-slate-950 border border-amber-200 shadow-xs">🎵 免費試跳 30 秒</span>';
 
         return `
           <div onclick="handleDancerSongCardClick(${orderIdx})"
-               onmouseenter="if(window.prefetchSongVideos && isSongUnlocked('${songId}')) window.prefetchSongVideos(songDatabase['${songId}'])"
-               ontouchstart="if(window.prefetchSongVideos && isSongUnlocked('${songId}')) window.prefetchSongVideos(songDatabase['${songId}'])"
-               class="group relative ${cardClass} rounded-2xl p-3 sm:p-3.5 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden select-none ${!unlocked ? 'song-card-locked opacity-90' : ''}">
+               onmouseenter="if(window.prefetchSongVideos) window.prefetchSongVideos(songDatabase['${songId}'])"
+               ontouchstart="if(window.prefetchSongVideos) window.prefetchSongVideos(songDatabase['${songId}'])"
+               class="group relative ${cardClass} rounded-2xl p-3 sm:p-3.5 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden select-none">
             <div class="flex items-center justify-between gap-1 mb-1.5 relative z-20">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${planetBadgeClass} border shadow-xs">
                 順序 ${orderIdx + 1}/${songCount} · ${planetLabel}
@@ -8176,8 +8864,6 @@
                 </span>
               </div>
             </div>
-
-            ${!unlocked ? '<div class="lock-corner-medallion" style="bottom: 2.7rem; right: 0.5rem;">🔒</div>' : ''}
 
             <div>
               ${renderSongThemeEmblem(song, 'card')}
@@ -8191,8 +8877,8 @@
 
             <div class="mt-2.5 pt-2 border-t ${borderClass} flex items-center justify-between relative z-20">
               <span class="text-[10px] font-bold ${coachColorClass}">🎤 領舞: ${dancer.name}</span>
-              <button class="${unlocked ? 'jelly-btn-gold' : 'jelly-btn-indigo'} text-[11px] font-black px-3 py-1 rounded-xl flex items-center gap-1">
-                ${unlocked ? `<span>▶</span> 開跳 (${orderIdx + 1}/${songCount})` : '<span>🔒</span> 點擊解鎖'}
+              <button class="${unlocked ? 'jelly-btn-gold' : 'jelly-btn-cyan'} text-[11px] font-black px-3 py-1 rounded-xl flex items-center gap-1">
+                ${unlocked ? `<span>▶</span> 完整開跳 (${orderIdx + 1}/${songCount})` : '<span>▶</span> 試跳 30s'}
               </button>
             </div>
           </div>
@@ -8251,19 +8937,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 戰隊專屬歌單單曲點選攔截器
+    // 戰隊專屬歌單單曲點選：完整曲直接跳，其餘 38 首進入 30 秒高潮免費試跳！
     function handleDancerSongCardClick(orderIdx) {
-      const dancer = DANCER_SQUAD_DATA[currentDancerIndex] || DANCER_SQUAD_DATA[0];
-      const targetSongId = dancer.songs[orderIdx] || dancer.songs[0];
-      if (isSongUnlocked(targetSongId, 'dancer')) {
-        playDancerSongAtIndex(orderIdx);
-      } else {
-        const song = songDatabase[targetSongId];
-        openSubscriptionModal({ song: song, albumId: song?.albumId, source: 'dancer_song_locked' });
-      }
+      playDancerSongAtIndex(orderIdx);
     }
 
-    // 啟動該小朋友的 8 首歌專屬連播模式 (從第 1 首開始連播 8 首)
+    // 啟動該小朋友的 8 首歌專屬連播模式 (若有完整免費曲優先從該曲起跳，否則從第 1 首進入 30 秒試跳)
     function playSelectedDancerAllSongs() {
       const dancer = DANCER_SQUAD_DATA[currentDancerIndex] || DANCER_SQUAD_DATA[0];
       const firstUnlockedIdx = dancer.songs.findIndex(id => isSongUnlocked(id, 'dancer'));
@@ -8274,16 +8953,10 @@
       }
     }
 
-    // 從該小朋友的 8 首歌單中點選第 orderIdx 首開始連播
+    // 從該小朋友的 8 首歌單中點選第 orderIdx 首開跳（支援完整全曲或 30 秒高潮試跳）
     function playDancerSongAtIndex(orderIdx) {
       const dancer = DANCER_SQUAD_DATA[currentDancerIndex] || DANCER_SQUAD_DATA[0];
       const targetSongId = dancer.songs[orderIdx] || dancer.songs[0];
-      // 🔒 核心防黑屏保護：未解鎖曲目直接彈出訂閱視窗，絕不隱藏 viewDancerSquad！
-      if (!isSongUnlocked(targetSongId, 'dancer')) {
-        const song = songDatabase[targetSongId];
-        openSubscriptionModal({ song: song, albumId: song?.albumId, source: 'dancer_song_locked' });
-        return;
-      }
       stopAllKidPreviewVoices();
       stopHomeBgm(0);
       isDancerPlaylistMode = true;
@@ -8482,6 +9155,13 @@
     // 從每一首跳舞教室直接返回最前面的雙星球首頁
     function directBackToLobby() {
       currentSongEntryToken++;
+      if (currentTime > 5) {
+        if (typeof DanceLeaderboardEngine !== 'undefined') {
+          const curSong = songDatabase[currentSongKey];
+          DanceLeaderboardEngine.recordDanceSession(curSong ? curSong.title : '星際舞曲', score, combo, stickmanGameMode);
+        }
+        emitDanceSessionCompletedCDP('exit_to_home');
+      }
       pauseDance();
       stopRealCamera();
       backToPlanetHub();
@@ -8534,8 +9214,8 @@
         const unlocked = isSongUnlocked(song.id, 'planet');
         const isFreeTrack = isFreeTrackForContext(song.id, 'planet');
 
-        let cardThemeClass = `jelly-song-card-p1 ${isCurrentActive ? 'ring-2 ring-amber-500/80 border-amber-500' : ''} ${!unlocked ? 'song-card-locked opacity-90' : ''}`;
-        let btnClass = unlocked ? 'jelly-btn-gold' : 'jelly-btn-indigo';
+        let cardThemeClass = `jelly-song-card-p1 ${isCurrentActive ? 'ring-2 ring-amber-500/80 border-amber-500' : ''}`;
+        let btnClass = unlocked ? 'jelly-btn-gold' : 'jelly-btn-cyan';
         let numberBadge = 'bg-amber-400 text-slate-950 border-amber-200';
         let titleColorClass = 'text-amber-950 group-hover:text-orange-600';
         let zhColorClass = 'text-amber-700';
@@ -8545,8 +9225,8 @@
         let metaColorClass = 'text-amber-900/85';
 
         if (albumId === 'album_2') {
-          cardThemeClass = `jelly-song-card-p2 ${isCurrentActive ? 'ring-2 ring-fuchsia-400/70 border-fuchsia-300' : ''} ${!unlocked ? 'song-card-locked opacity-90' : ''}`;
-          btnClass = unlocked ? 'jelly-btn-cyan' : 'jelly-btn-indigo';
+          cardThemeClass = `jelly-song-card-p2 ${isCurrentActive ? 'ring-2 ring-fuchsia-400/70 border-fuchsia-300' : ''}`;
+          btnClass = unlocked ? 'jelly-btn-cyan' : 'jelly-btn-gold';
           numberBadge = 'bg-fuchsia-500/90 text-white border-fuchsia-300';
           titleColorClass = 'text-white group-hover:text-amber-300';
           zhColorClass = 'text-fuchsia-300';
@@ -8555,8 +9235,8 @@
           footerBorderClass = 'border-white/15';
           metaColorClass = 'text-sky-200/80';
         } else if (albumId === 'album_3') {
-          cardThemeClass = `jelly-song-card-p1 ${isCurrentActive ? 'ring-2 ring-rose-500/80 border-rose-400' : ''} ${!unlocked ? 'song-card-locked opacity-90' : ''}`;
-          btnClass = unlocked ? 'jelly-btn-gold' : 'jelly-btn-indigo';
+          cardThemeClass = `jelly-song-card-p1 ${isCurrentActive ? 'ring-2 ring-rose-500/80 border-rose-400' : ''}`;
+          btnClass = unlocked ? 'jelly-btn-gold' : 'jelly-btn-cyan';
           numberBadge = 'bg-rose-500 text-white border-rose-300';
           titleColorClass = 'text-rose-950 group-hover:text-pink-600';
           zhColorClass = 'text-rose-600';
@@ -8565,8 +9245,8 @@
           footerBorderClass = 'border-rose-400/25';
           metaColorClass = 'text-rose-900/85';
         } else if (albumId === 'album_4') {
-          cardThemeClass = `jelly-song-card-p2 ${isCurrentActive ? 'ring-2 ring-orange-500/80 border-orange-400' : ''} ${!unlocked ? 'song-card-locked opacity-90' : ''}`;
-          btnClass = unlocked ? 'jelly-btn-cyan' : 'jelly-btn-indigo';
+          cardThemeClass = `jelly-song-card-p2 ${isCurrentActive ? 'ring-2 ring-orange-500/80 border-orange-400' : ''}`;
+          btnClass = unlocked ? 'jelly-btn-cyan' : 'jelly-btn-gold';
           numberBadge = 'bg-orange-500 text-slate-950 border-amber-300';
           titleColorClass = 'text-white group-hover:text-amber-300';
           zhColorClass = 'text-amber-400';
@@ -8578,16 +9258,16 @@
 
         const statusBadge = unlocked
           ? (isFreeTrack 
-              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white border border-emerald-300 shadow-xs">🎁 免費試跳</span>'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white border border-emerald-300 shadow-xs">🎁 完整免費全曲</span>'
               : (song.timeline && song.timeline.some(s => s.video) 
                   ? '<span class="jelly-btn-gold text-[10px] font-black px-2 py-0.5 rounded-full">🎬 3D 示範影片</span>'
                   : '<span class="jelly-btn-cyan text-[10px] font-black px-2 py-0.5 rounded-full">📸 動作引導寫真</span>'))
-          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-slate-950 border border-amber-200 shadow-md flex items-center gap-1 font-mono">🔒 VIP 解鎖</span>';
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/95 text-slate-950 border border-amber-100 shadow-md flex items-center gap-1">🎵 免費試跳 30 秒</span>';
 
         return `
           <div onclick="handleSongCardClick('${song.id}')" 
-               onmouseenter="if(window.prefetchSongVideos && isSongUnlocked('${song.id}')) window.prefetchSongVideos(songDatabase['${song.id}'])"
-               ontouchstart="if(window.prefetchSongVideos && isSongUnlocked('${song.id}')) window.prefetchSongVideos(songDatabase['${song.id}'])"
+               onmouseenter="if(window.prefetchSongVideos) window.prefetchSongVideos(songDatabase['${song.id}'])"
+               ontouchstart="if(window.prefetchSongVideos) window.prefetchSongVideos(songDatabase['${song.id}'])"
                class="group relative ${cardThemeClass} rounded-2xl p-3.5 sm:p-4 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden select-none">
             
             <div class="absolute top-2.5 left-2.5 ${numberBadge} backdrop-blur text-[10px] font-black px-2 py-0.5 rounded-full shadow-md z-20 border">
@@ -8597,8 +9277,6 @@
             <div class="absolute top-2.5 right-2.5 z-20">
               ${statusBadge}
             </div>
-
-            ${!unlocked ? '<div class="lock-corner-medallion" title="需訂閱解鎖">🔒</div>' : ''}
 
             <div>
               ${renderSongThemeEmblem(song, 'card')}
@@ -8614,9 +9292,9 @@
             </div>
 
             <div class="mt-3 pt-2.5 border-t ${footerBorderClass} flex items-center justify-between relative z-20">
-              <span class="text-[11px] ${metaColorClass} font-bold">${unlocked ? (isFreeTrack ? '🌟 永久免費' : '⏱ 2:00') : '🔒 需通行證'}</span>
+              <span class="text-[11px] ${metaColorClass} font-bold">${unlocked ? (isFreeTrack ? '🌟 永久免費全曲' : '⏱ 2:00 全曲') : '🎵 30s Preview'}</span>
               <button class="${btnClass} text-xs font-black px-3.5 py-1.5 rounded-xl transition-all active:scale-95 flex items-center gap-1">
-                ${unlocked ? '<span>▶</span> 開始跳' : '<span>🔒</span> 點擊訂閱'}
+                ${unlocked ? '<span>▶</span> 開始跳' : '<span>▶</span> 免費試跳 30s'}
               </button>
             </div>
           </div>
@@ -8624,15 +9302,10 @@
       }).join('');
     }
 
-    // 歌曲卡片點擊統一攔截器：若已解鎖進入播放；若未解鎖彈出訂閱專頁
+    // 歌曲卡片點擊：完整全曲或 38 首 30 秒高潮免費試跳全部可點選開跳！
     function handleSongCardClick(songId) {
-      if (isSongUnlocked(songId, 'planet')) {
-        isDancerPlaylistMode = false;
-        selectSong(songId);
-      } else {
-        const song = songDatabase[songId];
-        openSubscriptionModal({ song: song, albumId: song?.albumId || currentAlbumId, source: 'song_card_locked' });
-      }
+      isDancerPlaylistMode = false;
+      selectSong(songId);
     }
 
     // 一鍵全專輯連續循環播放 (從該星球免費曲或第 1 首開始連播；播完進入未解鎖曲時由 nextSong 自動攔截提示)
@@ -8680,9 +9353,9 @@
         const randIdx = Math.floor(Math.random() * availableSongs.length);
         selectSong(availableSongs[randIdx].id);
       } else {
-        const globalFreeSongs = ['a1_s01', 'a2_s01', 'a3_s04', 'a4_s03'].filter(id => songDatabase[id]);
+        const globalFreeSongs = ['a1_s01', 'a2_s01'].filter(id => songDatabase[id]);
         const randIdx = Math.floor(Math.random() * globalFreeSongs.length);
-        selectSong(globalFreeSongs[randIdx]);
+        selectSong(globalFreeSongs[randIdx] || album.songs[0].id);
       }
     }
 
@@ -8764,8 +9437,8 @@
 
         return `
           <div onclick="handleDrawerSongClick('${song.id}')" 
-               onmouseenter="if(window.prefetchSongVideos && isSongUnlocked('${song.id}')) window.prefetchSongVideos(songDatabase['${song.id}'])"
-               class="p-3 rounded-2xl flex items-center justify-between transition-all cursor-pointer border ${rowClass} ${!unlocked ? 'opacity-85' : ''}">
+               onmouseenter="if(window.prefetchSongVideos) window.prefetchSongVideos(songDatabase['${song.id}'])"
+               class="p-3 rounded-2xl flex items-center justify-between transition-all cursor-pointer border ${rowClass}">
             <div class="flex items-center gap-3 min-w-0">
               ${renderSongThemeEmblem(song, 'drawer')}
               <div class="min-w-0">
@@ -8773,11 +9446,10 @@
                   <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md ${isCurrent ? 'bg-amber-400 text-slate-950' : (isP1 ? 'bg-amber-100 text-amber-900' : 'bg-white/10 text-sky-200')}">${badgeText}</span>
                   <h4 class="text-xs md:text-sm font-black ${titleClass} truncate flex items-center gap-1">
                     <span>${song.title}</span>
-                    ${!unlocked ? '<span class="text-xs font-normal">🔒</span>' : ''}
                   </h4>
                 </div>
                 <p class="text-[11px] ${subClass} font-bold mt-0.5 truncate">
-                  ${song.zhTitle} · ${song.tag} ${!unlocked ? '· <span class="text-amber-300 font-black">需通行證</span>' : (isFreeTrack ? '· <span class="text-emerald-400 font-bold">免費</span>' : '')}
+                  ${song.zhTitle} · ${song.tag} ${!unlocked ? '· <span class="text-amber-300 font-black">免費試跳 30 秒</span>' : (isFreeTrack ? '· <span class="text-emerald-400 font-bold">完整免費</span>' : '')}
                 </p>
               </div>
             </div>
@@ -8792,7 +9464,7 @@
                 <span class="text-[11px] ${isP1 ? 'text-amber-800/70' : 'text-sky-200/60'} font-mono">2:00</span>
                 <span class="w-7 h-7 rounded-xl jelly-btn-gold flex items-center justify-center text-xs font-black">▶</span>
               ` : `
-                <span class="px-2 py-1 rounded-xl bg-amber-500/25 border border-amber-300/50 text-[10px] font-black text-amber-300">🔒 解鎖</span>
+                <span class="px-2 py-1 rounded-xl bg-amber-400/25 border border-amber-300/60 text-[10px] font-black text-amber-200">▶ 試跳30s</span>
               `)}
             </div>
           </div>
@@ -8801,12 +9473,7 @@
     }
 
     function handleDrawerSongClick(songId) {
-      if (isSongUnlocked(songId)) {
-        selectSong(songId);
-      } else {
-        const song = songDatabase[songId];
-        openSubscriptionModal({ song: song, albumId: song?.albumId || currentAlbumId, source: 'drawer_locked' });
-      }
+      selectSong(songId);
     }
 
     // 切換全專輯循環 / 單曲循環
@@ -8847,87 +9514,56 @@
       }
     }
 
-    // 上一首 (若處於小朋友專屬 8 首歌單模式，則在該小朋友的 8 首歌之間循環；遇到未解鎖曲目則攔截提示訂閱)
+    // 上一首 (所有曲目皆可完整暢跳或 30 秒高潮免費試跳)
     function prevSong() {
       if (isDancerPlaylistMode) {
         const dancer = DANCER_SQUAD_DATA[activeDancerIndexForPlay] || DANCER_SQUAD_DATA[0];
         const list = dancer.songs;
         const curIdx = list.indexOf(currentSongKey);
         const prevIdx = ((curIdx >= 0 ? curIdx : 0) - 1 + list.length) % list.length;
-        const prevKey = list[prevIdx];
-        if (isSongUnlocked(prevKey)) {
-          selectSong(prevKey);
-        } else {
-          pauseDance();
-          const s = songDatabase[prevKey];
-          openSubscriptionModal({ song: s, albumId: s?.albumId, source: 'prev_song_locked' });
-        }
+        selectSong(list[prevIdx]);
         return;
       }
       const album = window.KAI_ALBUM_DATABASE[currentAlbumId] || window.KAI_ALBUM_DATABASE['album_1'];
       if (!album || !album.songs.length) return;
       const curIdx = album.songs.findIndex(s => s.id === currentSongKey);
       const prevIdx = (curIdx - 1 + album.songs.length) % album.songs.length;
-      const prevSongObj = album.songs[prevIdx];
-      if (isSongUnlocked(prevSongObj.id)) {
-        selectSong(prevSongObj.id);
-      } else {
-        pauseDance();
-        openSubscriptionModal({ song: prevSongObj, albumId: currentAlbumId, source: 'prev_song_locked' });
-      }
+      selectSong(album.songs[prevIdx].id);
     }
 
-    // 下一首 (若處於小朋友專屬 8 首歌單模式，則依該小朋友的 8 首歌順序播放；遇到未解鎖曲目則攔截提示訂閱)
+    // 下一首 (所有曲目皆可完整暢跳或 30 秒高潮免費試跳)
     function nextSong() {
       if (isDancerPlaylistMode) {
         const dancer = DANCER_SQUAD_DATA[activeDancerIndexForPlay] || DANCER_SQUAD_DATA[0];
         const list = dancer.songs;
         const curIdx = list.indexOf(currentSongKey);
         const nextIdx = ((curIdx >= 0 ? curIdx : -1) + 1) % list.length;
-        const nextKey = list[nextIdx];
-        if (isSongUnlocked(nextKey)) {
-          selectSong(nextKey);
-        } else {
-          pauseDance();
-          const s = songDatabase[nextKey];
-          openSubscriptionModal({ song: s, albumId: s?.albumId, source: 'next_song_locked' });
-        }
+        selectSong(list[nextIdx]);
         return;
       }
       const album = window.KAI_ALBUM_DATABASE[currentAlbumId] || window.KAI_ALBUM_DATABASE['album_1'];
       if (!album || !album.songs.length) return;
       const curIdx = album.songs.findIndex(s => s.id === currentSongKey);
       const nextIdx = (curIdx + 1) % album.songs.length;
-      const nextSongObj = album.songs[nextIdx];
-      if (isSongUnlocked(nextSongObj.id)) {
-        selectSong(nextSongObj.id);
-      } else {
-        pauseDance();
-        openSubscriptionModal({ song: nextSongObj, albumId: currentAlbumId, source: 'next_song_locked' });
-      }
+      selectSong(album.songs[nextIdx].id);
     }
 
-    // 單曲進入世代令牌：確保畫面已切入且攝影機開啟/關閉確認完成後，才啟動音樂播放
+    // 單曲進入世代令牌：支援 2 首完整免費全曲 + 38 首 30 秒高潮免費試跳（不鎖死變灰）
     async function selectSong(key) {
-      // 🔒 核心邊界防線：若嘗試呼叫未解鎖的歌曲，強制攔截彈出訂閱頁，絕不播放
-      if (!isSongUnlocked(key)) {
-        console.warn(`[Paywall Intercept] 攔截未解鎖歌曲播放請求: ${key}`);
-        const blockedSong = songDatabase[key];
-        openSubscriptionModal({ song: blockedSong, albumId: blockedSong?.albumId || currentAlbumId, source: 'select_song_gate' });
-        return;
-      }
-
       const entryToken = ++currentSongEntryToken;
       currentSongKey = key;
+      previewLimitTriggeredForCurrentSong = false;
       const song = songDatabase[key];
       if (!song) {
         console.warn("Song not found:", key);
         return;
       }
       challengeHitsThisSong = 0;
+      if (typeof resetChallengeHitBreakdown === 'function') resetChallengeHitBreakdown();
       challengeFallingBars = [];
       challengeParticles = [];
       challengeFloatingPopups = [];
+      if (typeof updateDancePreviewBarUI === 'function') updateDancePreviewBarUI();
 
       // 0. 顯示專屬單曲 Loading 暖機進度畫面 (真實預載保證零延遲秒播)
       function updateStageLoader(pct, statusText, detailText) {
@@ -9216,11 +9852,50 @@
       startDance();
     }
 
+    function getCurrentSquadCaptainName() {
+      if (isDancerPlaylistMode && typeof DANCER_SQUAD_DATA !== 'undefined') {
+        const d = DANCER_SQUAD_DATA[activeDancerIndexForPlay];
+        if (d && d.name) return d.name.toLowerCase();
+      }
+      if (typeof DANCER_SQUAD_DATA !== 'undefined' && currentSongKey) {
+        const matched = DANCER_SQUAD_DATA.find(d => Array.isArray(d.songs) && d.songs.includes(currentSongKey));
+        if (matched && matched.name) return matched.name.toLowerCase();
+      }
+      return 'kai';
+    }
+
+    function emitDanceSessionCompletedCDP(reason = 'completed') {
+      if (!window.KAIquestCDP) return;
+      const curSong = songDatabase[currentSongKey];
+      window.KAIquestCDP.track('dance_session_completed', {
+        squad_captain: getCurrentSquadCaptainName(),
+        album_id: curSong?.albumId || currentAlbumId || 'album_1',
+        song_id: currentSongKey,
+        mode: stickmanGameMode === 'challenge' ? 'challenge' : 'guide',
+        player_count: playerCount,
+        score: score,
+        max_combo: combo,
+        headpiece_theme: currentHeadTheme,
+        is_preview: isSongInPreviewMode(currentSongKey),
+        duration_played_sec: Math.round(currentTime || 0),
+        challenge_hits_summary: {
+          head: challengeHitBreakdown.head,
+          hand: challengeHitBreakdown.hand,
+          foot: challengeHitBreakdown.foot,
+          total: challengeHitsThisSong
+        },
+        completion_reason: reason
+      });
+    }
+
     function backToLobby() {
       currentSongEntryToken++;
-      if (typeof DanceLeaderboardEngine !== 'undefined' && currentTime > 5) {
-        const curSong = songDatabase[currentSongKey];
-        DanceLeaderboardEngine.recordDanceSession(curSong ? curSong.title : '星際舞曲', score, combo, stickmanGameMode);
+      if (currentTime > 5) {
+        if (typeof DanceLeaderboardEngine !== 'undefined') {
+          const curSong = songDatabase[currentSongKey];
+          DanceLeaderboardEngine.recordDanceSession(curSong ? curSong.title : '星際舞曲', score, combo, stickmanGameMode);
+        }
+        emitDanceSessionCompletedCDP('exit_to_lobby');
       }
       pauseDance();
       // 離開跳舞教室，關閉實體攝影機並隱藏載入器
@@ -9277,6 +9952,12 @@
       if (countMatching >= 28 && target !== playerCount) {
         if (now - lastAutoSwitchTime > 5000) {
           lastAutoSwitchTime = now;
+          if (target >= 2 && !hasFullVipAccess()) {
+            console.log(`[Auto-Detect VIP Trigger] 偵測到第 ${target} 位舞者，觸發 2–6 人全家派對 VIP 提示`);
+            window.triggerMultiDancerVipPrompt(target, false);
+            autoDetectBuffer = [];
+            return;
+          }
           console.log(`[Auto-Detect] 🎯 畫面人數高置信度平穩自適應：${playerCount}人 ➜ ${target}人`);
           setPlayerCount(target, false);
           autoDetectBuffer = []; // 切換後清空緩衝區，防止二次波動
@@ -9285,7 +9966,18 @@
     }
 
     function setPlayerCount(num, isManual = true) {
-      playerCount = Math.max(1, Math.min(5, num));
+      const requested = Math.max(1, Math.min(5, num));
+      // 1P 免費 / 2–6P 全家同屏派對 VIP 邊界
+      if (requested >= 2 && !hasFullVipAccess()) {
+        playerCount = 1;
+        updatePlayerCountUI(1);
+        if (stickmanStatusBadge) {
+          stickmanStatusBadge.innerText = '👑 偵測到多人模式！開啟 7 天免費 VIP 馬上全家 2–6 人同屏共舞';
+        }
+        window.triggerMultiDancerVipPrompt(requested, isManual);
+        return;
+      }
+      playerCount = requested;
       updatePlayerCountUI(playerCount);
       if (isManual) {
         manualPlayerCountOverrideUntil = performance.now() + 25000; // 手動切換模式鎖定 25 秒，充分保證專注跳舞不隨意跳變
@@ -9307,6 +9999,17 @@
     }
 
     function setHeadTheme(theme) {
+      // 基礎人物頭飾免費；野生 / 農場動物頭飾為 VIP 專屬
+      if ((theme === 'wild' || theme === 'farm') && !hasFullVipAccess()) {
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('locked_feature_tapped', {
+            trigger_feature: `headpiece_${theme}`,
+            free_quota_remaining: 0
+          });
+        }
+        openContextualVipPrompt({ type: 'animal_headpiece', theme });
+        return;
+      }
       currentHeadTheme = theme;
       ['human', 'wild', 'farm'].forEach(t => {
         const btn = document.getElementById(`theme-btn-${t}`);
@@ -10663,6 +11366,11 @@
     let currentFrameStickmanHitPoints = [];
     let lastChallengeBarSpawnTime = 0;
     let challengeHitsThisSong = 0;
+    let challengeHitBreakdown = { head: 0, hand: 0, foot: 0 };
+
+    function resetChallengeHitBreakdown() {
+      challengeHitBreakdown = { head: 0, hand: 0, foot: 0 };
+    }
 
     const CHALLENGE_BAR_COLORS = [
       { main: '#38bdf8', glow: 'rgba(56, 189, 248, 0.9)', badge: '💠 霓虹天藍' },
@@ -11009,11 +11717,26 @@
         }
 
         if (hitResult) {
-          // 🎉 碰撞成功！觸發爆星粒子、音效與加分
+          // 🎉 碰撞成功！觸發爆星粒子、音效、加分與隱私安全 CDP 記錄 (head / hand / foot)
           challengeHitsThisSong++;
-          const bonus = hitResult.part === 'head' ? 80 : hitResult.part === 'foot' ? 65 : 50;
-          const partLabel = hitResult.part === 'head' ? '👑 頭頂跳躍' : hitResult.part === 'foot' ? '🦶 腳部踢擊' : '✋ 手部揮擊';
-          playChallengeBarHitSFX(hitResult.part);
+          const hitPart = (hitResult.part === 'head' || hitResult.part === 'foot') ? hitResult.part : 'hand';
+          challengeHitBreakdown[hitPart] = (challengeHitBreakdown[hitPart] || 0) + 1;
+          const bonus = hitPart === 'head' ? 80 : hitPart === 'foot' ? 65 : 50;
+          const partLabel = hitPart === 'head' ? '👑 頭頂跳躍' : hitPart === 'foot' ? '🦶 腳部踢擊' : '✋ 手部揮擊';
+          playChallengeBarHitSFX(hitPart);
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('challenge_line_hit', {
+              part: hitPart,
+              bonus: bonus,
+              song_id: currentSongKey,
+              album_id: songDatabase[currentSongKey]?.albumId || currentAlbumId,
+              head_hits: challengeHitBreakdown.head,
+              hand_hits: challengeHitBreakdown.hand,
+              foot_hits: challengeHitBreakdown.foot,
+              total_hits: challengeHitsThisSong
+            });
+            window.KAIquestCDP.trackAhaOnce('challenge_line_hit', { song_id: currentSongKey, part: hitPart });
+          }
 
           // 產生彩色爆星粒子
           const midX = Math.max(bar.x1, Math.min(bar.x2, hitResult.x));
@@ -12030,16 +12753,59 @@
       }
     }
 
+    // 🎵 30 秒高潮免費試跳 UI 與到點平滑暫停處理
+    function updateDancePreviewBarUI() {
+      const bar = document.getElementById('dance-preview-30s-bar');
+      const countdownEl = document.getElementById('dance-preview-30s-countdown');
+      if (!bar) return;
+      if (isSongInPreviewMode(currentSongKey)) {
+        bar.classList.remove('hidden');
+        const remain = Math.max(0, Math.ceil(PREVIEW_LIMIT_SECONDS - (currentTime || 0)));
+        if (countdownEl) countdownEl.innerText = `${remain}s`;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function handleDance30sPreviewLimitReached() {
+      if (previewLimitTriggeredForCurrentSong) return;
+      previewLimitTriggeredForCurrentSong = true;
+      currentTime = PREVIEW_LIMIT_SECONDS;
+      pauseDance();
+      updateDancePreviewBarUI();
+      const curSong = songDatabase[currentSongKey];
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('preview_30s_limit_reached', {
+          song_id: currentSongKey,
+          album_id: curSong?.albumId || currentAlbumId,
+          surface: 'dance',
+          mode: stickmanGameMode,
+          preview_limit_sec: PREVIEW_LIMIT_SECONDS
+        });
+      }
+      openContextualVipPrompt({
+        type: 'preview_30s_limit',
+        song: curSong,
+        surface: 'dance'
+      });
+    }
+
     // 監聽原生音訊播放進度，毫秒級精準對齊歌詞與動作！
     audioBgm.addEventListener('timeupdate', () => {
       if (isPlaying && !audioBgm.paused) {
         currentTime = audioBgm.currentTime;
+        updateDancePreviewBarUI();
+        if (isSongInPreviewMode(currentSongKey) && currentTime >= PREVIEW_LIMIT_SECONDS) {
+          handleDance30sPreviewLimitReached();
+          return;
+        }
         updatePlaybackUI();
       }
     });
 
     audioBgm.addEventListener('ended', () => {
       challengeFallingBars = [];
+      emitDanceSessionCompletedCDP('song_ended');
       if (isAlbumContinuousPlay) {
         nextSong();
       } else {
@@ -12086,6 +12852,14 @@
       }
 
       isPlaying = true;
+      updateDancePreviewBarUI();
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.trackAhaOnce('dance_started', {
+          song_id: currentSongKey,
+          mode: stickmanGameMode,
+          is_preview: isSongInPreviewMode(currentSongKey)
+        });
+      }
       playIcon.innerText = "⏸";
       playLabel.innerText = "暫停舞曲";
       btnPlay.classList.remove('jelly-btn-gold');
@@ -12154,8 +12928,14 @@
         } else {
           currentTime += 0.1 * playSpeed;
         }
+        updateDancePreviewBarUI();
+        if (isSongInPreviewMode(currentSongKey) && currentTime >= PREVIEW_LIMIT_SECONDS) {
+          handleDance30sPreviewLimitReached();
+          return;
+        }
         const maxDur = (songDatabase[currentSongKey] && songDatabase[currentSongKey].duration) || 120;
         if (currentTime >= maxDur) {
+          emitDanceSessionCompletedCDP('duration_reached');
           if (isAlbumContinuousPlay) {
             nextSong();
           } else {
@@ -12186,21 +12966,30 @@
 
     function restartDance() {
       pauseDance();
+      previewLimitTriggeredForCurrentSong = false;
       currentTime = 0;
       lastSpokenSegment = -1;
       combo = 0;
       score = 0;
       challengeHitsThisSong = 0;
+      resetChallengeHitBreakdown();
       challengeFallingBars = [];
       audioBgm.currentTime = 0;
+      updateDancePreviewBarUI();
       updatePlaybackUI();
     }
 
     function seekTime(val) {
-      currentTime = parseFloat(val);
+      const targetSec = parseFloat(val);
+      if (isSongInPreviewMode(currentSongKey) && targetSec >= PREVIEW_LIMIT_SECONDS) {
+        handleDance30sPreviewLimitReached();
+        return;
+      }
+      currentTime = targetSec;
       if (audioBgm && !isNaN(currentTime)) {
         try { audioBgm.currentTime = currentTime; } catch(e) {}
       }
+      updateDancePreviewBarUI();
       updatePlaybackUI();
     }
 
@@ -12593,7 +13382,7 @@
                   <div class="text-xs sm:text-sm font-bold truncate flex items-center gap-1.5 leading-tight">
                     <span class="${isCurrent ? 'text-amber-200 font-black' : ''}">${song.title}</span>
                     ${isCurrent && turntableIsPlaying ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>' : ''}
-                    ${!unlocked ? '<span class="text-[10px] text-amber-300/90 font-mono">🔒 VIP</span>' : ''}
+                    ${!unlocked ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/50 font-black">30s 試聽</span>' : ''}
                   </div>
                   <div class="text-[10px] sm:text-[11px] text-slate-300/90 truncate mt-0.5 leading-none flex items-center gap-1.5">
                     <span class="text-[9px] px-1 rounded bg-slate-800/80 ${cfg.planetBadgeColor}">${cfg.name.split('·')[0].trim()}</span>
@@ -12602,9 +13391,9 @@
                 </div>
               </div>
               <div class="shrink-0 flex items-center gap-2 ml-2">
-                <span class="text-[10px] font-mono text-slate-400">${unlocked ? (isFreeTrack ? '免費' : '2:00') : '🔒'}</span>
-                <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-slate-500 opacity-60 group-hover:opacity-100'}">
-                  ${unlocked ? (isCurrent && turntableIsPlaying ? '▶' : '♪') : '🔒'}
+                <span class="text-[10px] font-mono text-slate-300">${unlocked ? (isFreeTrack ? '完整免費' : '2:00') : '0:30'}</span>
+                <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-amber-300/75 group-hover:opacity-100'}">
+                  ${isCurrent && turntableIsPlaying ? '▶' : '♪'}
                 </span>
               </div>
             </div>
@@ -12648,15 +13437,15 @@
                   <div class="text-xs sm:text-sm font-bold truncate flex items-center gap-1.5 leading-tight">
                     <span class="${isCurrent ? 'text-amber-200 font-black' : ''}">${song.title}</span>
                     ${isCurrent && turntableIsPlaying ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>' : ''}
-                    ${!unlocked ? '<span class="text-[10px] text-amber-300/90 font-mono">🔒 VIP</span>' : ''}
+                    ${!unlocked ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/50 font-black">30s 試聽</span>' : ''}
                   </div>
                   <div class="text-[10px] sm:text-[11px] text-slate-300/90 truncate mt-0.5 leading-none">${song.zhTitle || song.desc || ''}</div>
                 </div>
               </div>
               <div class="shrink-0 flex items-center gap-2 ml-2">
-                <span class="text-[10px] font-mono text-slate-400">${unlocked ? (isFreeTrack ? '免費' : '2:00') : '🔒'}</span>
-                <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-slate-500 opacity-60 group-hover:opacity-100'}">
-                  ${unlocked ? (isCurrent && turntableIsPlaying ? '▶' : '♪') : '🔒'}
+                <span class="text-[10px] font-mono text-slate-300">${unlocked ? (isFreeTrack ? '完整免費' : '2:00') : '0:30'}</span>
+                <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-amber-300/75 group-hover:opacity-100'}">
+                  ${isCurrent && turntableIsPlaying ? '▶' : '♪'}
                 </span>
               </div>
             </div>
@@ -12674,12 +13463,45 @@
     }
 
     function handleTurntableTrackClick(songId) {
-      if (isSongUnlocked(songId, 'turntable')) {
-        turntablePlaySong(songId, true);
+      turntablePlaySong(songId, true);
+    }
+
+    function updateTurntablePreviewBadgeUI() {
+      const pill = document.getElementById('turntable-preview-30s-pill');
+      const durLabel = document.getElementById('turntable-duration-label');
+      if (!pill) return;
+      const inPreview = isSongInPreviewMode(turntableActiveSongId, 'turntable');
+      if (inPreview) {
+        pill.classList.remove('hidden');
+        if (durLabel) durLabel.innerText = '30s 試聽';
       } else {
-        const song = songDatabase[songId];
-        openSubscriptionModal({ song: song, albumId: song?.albumId || turntableActiveAlbum, source: 'turntable_track_locked' });
+        pill.classList.add('hidden');
+        if (durLabel) durLabel.innerText = '120 秒';
       }
+    }
+
+    function handleTurntable30sPreviewLimitReached() {
+      if (previewLimitTriggeredForTurntableSong) return;
+      previewLimitTriggeredForTurntableSong = true;
+      if (audioTurntable) {
+        audioTurntable.pause();
+        try { audioTurntable.currentTime = PREVIEW_LIMIT_SECONDS; } catch(e) {}
+      }
+      turntableSetPlayState(false);
+      const song = songDatabase[turntableActiveSongId];
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('preview_30s_limit_reached', {
+          song_id: turntableActiveSongId,
+          album_id: song?.albumId || turntableActiveAlbum,
+          surface: 'turntable',
+          preview_limit_sec: PREVIEW_LIMIT_SECONDS
+        });
+      }
+      openContextualVipPrompt({
+        type: 'preview_30s_limit',
+        song: song,
+        surface: 'turntable'
+      });
     }
 
     // 🎶 畫面下方的歌詞再往下移到畫面的中間：動態雙語同步歌詞更新 (英文字型較大，中文歌詞為輔)
@@ -12780,13 +13602,9 @@
     function turntablePlaySong(songId, autoPlay = true) {
       const song = songDatabase[songId];
       if (!song) return;
-      if (!isSongUnlocked(songId, 'turntable')) {
-        if (audioTurntable) audioTurntable.pause();
-        turntableSetPlayState(false);
-        openSubscriptionModal({ song, albumId: song.albumId || turntableActiveAlbum, source: 'turntable_play_gate' });
-        return;
-      }
       turntableActiveSongId = songId;
+      previewLimitTriggeredForTurntableSong = false;
+      updateTurntablePreviewBadgeUI();
 
       if (song.albumId && song.albumId !== turntableActiveAlbum) {
         turntableActiveAlbum = song.albumId;
@@ -12835,6 +13653,15 @@
       if (autoPlay && audioTurntable) {
         audioTurntable.play().then(() => {
           turntableSetPlayState(true);
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('turntable_audio_played', {
+              song_id: song.id,
+              album_id: song.albumId || turntableActiveAlbum,
+              is_preview: isSongInPreviewMode(song.id, 'turntable'),
+              playback_rate: turntableSpeed
+            });
+            window.KAIquestCDP.trackAhaOnce('turntable_audio_played', { song_id: song.id });
+          }
         }).catch(err => {
           console.warn("Turntable autoplay prevented:", err);
           turntableSetPlayState(false);
@@ -12879,7 +13706,7 @@
       updateTurntableAlbumTabs();
       updateTurntableLoopUI();
 
-      const targetSongId = (songId && isSongUnlocked(songId, 'turntable'))
+      const targetSongId = (songId && songDatabase[songId])
         ? songId
         : getFirstUnlockedSongIdInAlbum(turntableActiveAlbum, 'turntable');
       turntablePlaySong(targetSongId, true);
@@ -12903,14 +13730,13 @@
         : (window.KAI_ALBUM_DATABASE[turntableActiveAlbum]?.songs || []);
 
       if (turntableIsShuffle) {
-        // 過濾出目前已解鎖可播的清單（未訂閱僅播放解鎖曲）
-        const unlockedPool = allSongs.filter(s => isSongUnlocked(s.id));
-        if (unlockedPool.length > 0) {
+        const pool = hasFullVipAccess() ? allSongs : allSongs;
+        if (pool.length > 0) {
           let randIdx;
           do {
-            randIdx = Math.floor(Math.random() * unlockedPool.length);
-          } while (unlockedPool[randIdx].id === turntableActiveSongId && unlockedPool.length > 1);
-          turntablePlaySong(unlockedPool[randIdx].id, true);
+            randIdx = Math.floor(Math.random() * pool.length);
+          } while (pool[randIdx].id === turntableActiveSongId && pool.length > 1);
+          turntablePlaySong(pool[randIdx].id, true);
           return;
         }
       }
@@ -12919,13 +13745,7 @@
       const nextIdx = (curIdx + 1) % allSongs.length;
       const nextSong = allSongs[nextIdx];
       if (nextSong) {
-        if (isSongUnlocked(nextSong.id)) {
-          turntablePlaySong(nextSong.id, true);
-        } else {
-          if (audioTurntable) audioTurntable.pause();
-          turntableSetPlayState(false);
-          openSubscriptionModal({ song: nextSong, albumId: nextSong.albumId || turntableActiveAlbum, source: 'turntable_next_locked' });
-        }
+        turntablePlaySong(nextSong.id, true);
       }
     }
 
@@ -12954,8 +13774,21 @@
         return;
       }
       if (audioTurntable.paused) {
+        if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (audioTurntable.currentTime || 0) >= PREVIEW_LIMIT_SECONDS) {
+          handleTurntable30sPreviewLimitReached();
+          return;
+        }
         audioTurntable.play().then(() => {
           turntableSetPlayState(true);
+          if (window.KAIquestCDP) {
+            const curSong = songDatabase[turntableActiveSongId];
+            window.KAIquestCDP.track('turntable_audio_played', {
+              song_id: turntableActiveSongId,
+              album_id: curSong?.albumId || turntableActiveAlbum,
+              is_preview: isSongInPreviewMode(turntableActiveSongId, 'turntable'),
+              playback_rate: turntableSpeed
+            });
+          }
         }).catch(err => {
           console.warn("Turntable play failed:", err);
         });
@@ -12969,7 +13802,12 @@
       if (!audioTurntable) return;
       const cur = audioTurntable.currentTime || 0;
       const dur = audioTurntable.duration || 120;
-      audioTurntable.currentTime = Math.max(0, Math.min(dur, cur + delta));
+      const nextTime = Math.max(0, Math.min(dur, cur + delta));
+      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && nextTime >= PREVIEW_LIMIT_SECONDS) {
+        handleTurntable30sPreviewLimitReached();
+        return;
+      }
+      audioTurntable.currentTime = nextTime;
     }
 
     function turntableCycleLoop() {
@@ -13014,6 +13852,11 @@
 
     function turntableOnSliderChange(val) {
       const numVal = parseFloat(val);
+      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && numVal >= PREVIEW_LIMIT_SECONDS) {
+        isTurntableSeeking = false;
+        handleTurntable30sPreviewLimitReached();
+        return;
+      }
       if (audioTurntable) {
         audioTurntable.currentTime = numVal;
       }
@@ -13063,6 +13906,10 @@
       audioTurntable.addEventListener('timeupdate', () => {
         if (isTurntableSeeking) return;
         const cur = audioTurntable.currentTime || 0;
+        if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && cur >= PREVIEW_LIMIT_SECONDS) {
+          handleTurntable30sPreviewLimitReached();
+          return;
+        }
         const dur = audioTurntable.duration || 120;
         const slider = document.getElementById('turntable-slider');
         const curEl = document.getElementById('turntable-time-cur');
@@ -13107,6 +13954,7 @@
     }
 
     try { loadUserSubscriptionState(); } catch(e) { console.warn('loadUserSubscriptionState error:', e); }
+    try { if (window.KAIquestCDP) window.KAIquestCDP.trackAppFirstOpen(); } catch(e) {}
     try { loadParentSettings(); } catch(e) { console.warn('loadParentSettings error:', e); }
     try { updateHomeCdUI(); } catch(e) { console.warn('updateHomeCdUI error:', e); }
     try { renderThemeSongLyricsDOM(); } catch(e) { console.warn('renderThemeSongLyricsDOM error:', e); }
