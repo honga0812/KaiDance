@@ -1831,6 +1831,17 @@
       animation: pedestal-shockwave 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
+
+  <!-- KAI_APPSTORE_PROD_LOCKDOWN_CSS -->
+  <style id="kai-appstore-lockdown-css">
+    [onclick*="simulateShortExpirationDemo"],
+    [onclick*="resetSubscriptionToFreeLocked"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased w-full min-h-screen flex flex-col items-center justify-start font-sans select-none overflow-x-hidden overflow-y-auto p-1 sm:p-2 md:p-3">
 
@@ -1955,7 +1966,7 @@
         <div class="flex flex-col text-left">
           <div class="flex items-center gap-2">
             <span class="font-black text-2xl md:text-3xl lg:text-4xl tracking-tight text-white select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">KaiDance</span>
-            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.14.01)">B.26.12.14.01</span>
+            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (A.26.12.14.01)">A.26.12.14.01</span>
           </div>
           <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
         </div>
@@ -2366,7 +2377,7 @@
       <div class="pt-3 flex items-center justify-between border-t border-slate-800">
         <div class="flex items-center gap-2">
           <button onclick="resetParentSettingsDefault()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">恢復預設值</button>
-          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.14.01</span>
+          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver A.26.12.14.01</span>
         </div>
         <button onclick="closeParentSettingsModal()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition active:scale-95">確認並儲存</button>
       </div>
@@ -2627,7 +2638,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.14.01</span>
+          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver A.26.12.14.01</span>
           <button type="button" onclick="resetSubscriptionToFreeLocked()" class="px-3 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/40 font-bold transition cursor-pointer">
             🔒 重置為免費體驗版
           </button>
@@ -2820,7 +2831,7 @@
 
       <!-- 底部說明與關閉 -->
       <div class="mt-3 pt-2.5 border-t border-indigo-900/60 flex items-center justify-between shrink-0 flex-wrap gap-2">
-        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.14.01</span></span>
+        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver A.26.12.14.01</span></span>
         <button type="button" onclick="DanceLeaderboardEngine.closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
           返回跳舞
         </button>
@@ -2883,7 +2894,7 @@
       <div class="p-3 bg-slate-950/80 rounded-2xl border border-white/10 text-left space-y-1">
         <div class="flex items-center justify-between text-xs font-black text-amber-300">
           <span>💡 跨設備同步保障機制（與 KaiSpeak 相同架構）：</span>
-          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.14.01</span>
+          <span class="font-mono text-[10px] text-cyan-300">Ver A.26.12.14.01</span>
         </div>
         <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
           <li><strong>一處購買，全家多設備通行</strong>：在平板購買或開通 VIP 後，新平板、手機或電腦登入同帳號（或掃描 QR Code）即自動開通 VIP。</li>
@@ -4010,8 +4021,8 @@
     // 2-A. 📊 KAIquest 統一隱私安全 CDP 事件層 (Apple Guideline 1.3 / COPPA / GDPR-K)
     // 零 IDFA · 零 GAID · 零第三方廣告 SDK · 零兒童 PII，僅使用匿名輪換 anon_profile_id
     // ========================================================
-    const KAI_BUILD_CHANNEL = 'BETA';
-    const KAIDANCE_APP_VERSION = 'B.26.12.14.01';
+    const KAI_BUILD_CHANNEL = 'APPSTORE_PROD';
+    const KAIDANCE_APP_VERSION = 'A.26.12.14.01';
 
     window.KAIquestCDP = (function createKAIquestCDP() {
       const STORAGE_QUEUE_KEY = 'kaidance_cdp_events_queue';
@@ -5083,7 +5094,7 @@
       }
 
       // 1. 管理員專屬全開密碼
-      if (ADMIN_MASTER_CODES.has(code)) {
+      if ((typeof KAI_BUILD_CHANNEL !== 'undefined' && KAI_BUILD_CHANNEL === 'BETA') && (ADMIN_MASTER_CODES.has(code))) {
         userSubscriptionState.isSubscribed = true;
         userSubscriptionState.planType = 'admin_master';
         userSubscriptionState.unlockedPlanets = ['album_1', 'album_2', 'album_3', 'album_4'];
@@ -13983,5 +13994,30 @@
       setTimeout(tryInitMediaPipe, 1200);
     });
   </script>
+
+  <!-- KAI_APPSTORE_PROD_LOCKDOWN_JS -->
+  <script id="kai-appstore-lockdown-js">
+    (function () {
+      if (typeof window === 'undefined') return;
+      window.KAI_BUILD_CHANNEL = 'APPSTORE_PROD';
+      var noop = function () { return false; };
+      function lockAllDevHooks() {
+        try {
+          document.querySelectorAll('[onclick*="simulateShortExpirationDemo"], [onclick*="resetSubscriptionToFreeLocked"]').forEach(function (el) {
+            el.remove();
+          });
+        } catch (e) {}
+        window.simulateShortExpirationDemo = noop;
+        window.resetSubscriptionToFreeLocked = noop;
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', lockAllDevHooks);
+      } else {
+        lockAllDevHooks();
+      }
+      window.addEventListener('load', lockAllDevHooks);
+    })();
+  </script>
+
 </body>
 </html>
