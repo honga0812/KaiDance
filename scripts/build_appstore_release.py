@@ -2,7 +2,8 @@
 """
 KaiDance B -> A App Store Release Packager
 Converts verified Beta build (B.YY.MM.DD.NN) into Apple App Store Production build (A.YY.MM.DD.NN),
-stripping/locking test expiration buttons, subscription reset buttons, and admin_master IAP bypass codes.
+stripping/locking test expiration buttons, subscription reset buttons, promo-code test pills,
+VIP30 instant free VIP code, and admin_master IAP bypass codes.
 """
 import re
 import sys
@@ -17,7 +18,9 @@ LOCKDOWN_CSS = """
   <!-- KAI_APPSTORE_PROD_LOCKDOWN_CSS -->
   <style id="kai-appstore-lockdown-css">
     [onclick*="simulateShortExpirationDemo"],
-    [onclick*="resetSubscriptionToFreeLocked"] {
+    [onclick*="resetSubscriptionToFreeLocked"],
+    [onclick*="quickFillPromoCode"],
+    #sub-promo-test-pills {
       display: none !important;
       visibility: hidden !important;
       pointer-events: none !important;
@@ -34,12 +37,18 @@ LOCKDOWN_JS = """
       var noop = function () { return false; };
       function lockAllDevHooks() {
         try {
-          document.querySelectorAll('[onclick*="simulateShortExpirationDemo"], [onclick*="resetSubscriptionToFreeLocked"]').forEach(function (el) {
+          document.querySelectorAll(
+            '[onclick*="simulateShortExpirationDemo"], [onclick*="resetSubscriptionToFreeLocked"], [onclick*="quickFillPromoCode"], #sub-promo-test-pills'
+          ).forEach(function (el) {
             el.remove();
           });
+          if (typeof PROMO_CODE_REGISTRY !== 'undefined' && PROMO_CODE_REGISTRY && PROMO_CODE_REGISTRY.VIP30) {
+            delete PROMO_CODE_REGISTRY.VIP30;
+          }
         } catch (e) {}
         window.simulateShortExpirationDemo = noop;
         window.resetSubscriptionToFreeLocked = noop;
+        window.quickFillPromoCode = noop;
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', lockAllDevHooks);
@@ -72,7 +81,6 @@ def main():
         out,
         count=1,
     )
-    # Close the extra paren right before the opening brace of that if block
     out = re.sub(
         r"(\(typeof KAI_BUILD_CHANNEL !== 'undefined' && KAI_BUILD_CHANNEL === 'BETA'\) && \([^\n]+)\)\s*\{",
         r"\1)) {",
@@ -89,13 +97,14 @@ def main():
     assert "const KAI_BUILD_CHANNEL = 'APPSTORE_PROD';" in out, "Channel flag not flipped"
     assert prod_ver in out and beta_ver not in out, "Version replacement incomplete"
     assert "KAI_BUILD_CHANNEL === 'BETA'" in out, "admin_master guard not injected"
-    assert "kai-appstore-lockdown-js" in out, "Lockdown script missing"
+    for token in ["kai-appstore-lockdown-js", "sub-promo-test-pills", "quickFillPromoCode", "VIP30"]:
+        assert token in out, f"Lockdown verification missing token: {token}"
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"[OK] KaiDance App Store Release built: {beta_ver} -> {prod_ver}")
     print(f"     Output: {OUT} ({OUT.stat().st_size:,} bytes)")
-    print("     Locked: simulateShortExpirationDemo(15), resetSubscriptionToFreeLocked(), admin_master bypass code")
+    print("     Locked: simulateShortExpirationDemo(15), resetSubscriptionToFreeLocked(), #sub-promo-test-pills, VIP30, admin_master")
 
 
 if __name__ == "__main__":

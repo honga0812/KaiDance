@@ -1955,9 +1955,11 @@
         <div class="flex flex-col text-left">
           <div class="flex items-center gap-2">
             <span class="font-black text-2xl md:text-3xl lg:text-4xl tracking-tight text-white select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">KaiDance</span>
-            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.14.01)">B.26.12.14.01</span>
           </div>
-          <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
+          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+            <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
+            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.15.01)">B.26.12.15.01</span>
+          </div>
         </div>
       </div>
 
@@ -2366,7 +2368,7 @@
       <div class="pt-3 flex items-center justify-between border-t border-slate-800">
         <div class="flex items-center gap-2">
           <button onclick="resetParentSettingsDefault()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">恢復預設值</button>
-          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.14.01</span>
+          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.15.01</span>
         </div>
         <button onclick="closeParentSettingsModal()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition active:scale-95">確認並儲存</button>
       </div>
@@ -2378,8 +2380,8 @@
   <!-- 3 Clean Tiers: Single Monthly / Single Annual VIP / KAIquest Family Pass (Best Value) -->
   <!-- 含 3-Step 透明 7 天試用時間軸、TWD/USD 切換、Coming Next: KaiDraw 🎨、活動優惠碼 -->
   <!-- ========================================================= -->
-  <div id="modal-subscription-paywall" class="hidden fixed inset-0 z-[120] bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto allow-touch-scroll" onclick="handleSubscriptionBackdropClick(event)">
-    <div class="relative bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-4 sm:p-6 max-w-4xl w-full shadow-[0_25px_70px_rgba(0,0,0,0.92),0_0_45px_rgba(251,191,36,0.28)] text-white my-auto max-h-[94dvh] overflow-y-auto allow-touch-scroll">
+  <div id="modal-subscription-paywall" class="hidden fixed inset-0 z-[120] bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-2 sm:p-3.5 overflow-y-auto allow-touch-scroll" onclick="handleSubscriptionBackdropClick(event)">
+    <div class="relative bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-3.5 sm:p-5 max-w-5xl xl:max-w-6xl w-full shadow-[0_25px_70px_rgba(0,0,0,0.92),0_0_45px_rgba(251,191,36,0.28)] text-white my-auto max-h-[94dvh] overflow-y-auto allow-touch-scroll">
 
       <!-- 頂部標題、幣別切換 (TWD / USD) 與關閉 -->
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/15">
@@ -2461,8 +2463,8 @@
         </div>
       </div>
 
-      <!-- 統一三檔付費卡片 (僅放 3 檔：單品月費 Anchor / 單品年費 VIP / KAIquest Family Pass 主打) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3.5 items-stretch">
+      <!-- 統一三檔付費卡片 (橫式平板 3 欄並排：單品月費 Anchor / 單品年費 VIP / KaiQuest Family Pass 主打) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-2.5 items-stretch">
 
         <!-- 1. 單品月費 VIP (Anchor - 無試用) -->
         <div id="plan-card-single_monthly" onclick="selectSubscriptionPlan('single_monthly')"
@@ -2539,9 +2541,9 @@
             </div>
             <ul class="text-[11px] text-slate-100 mt-2 space-y-1 font-medium">
               <li>✅ 一次解鎖 <b class="text-amber-300">KaiDance + KaiSpeak</b> 全系列 VIP</li>
-              <li>✅ 免費自動解鎖 <b class="text-pink-300">Coming Next: KaiDraw 🎨</b></li>
-              <li>✅ 支援最多 <b class="text-amber-300">5 位孩子獨立檔案</b></li>
-              <li>✅ <b class="text-cyan-300">跨 iOS / Android 同步</b>（登入 KAIquest ID）</li>
+              <li>✅ 未來免加價解鎖 <b class="text-pink-300">KaiDraw 🎨、KaiPiano 🎹</b> 等共 6 款宇宙</li>
+              <li>✅ <b class="text-amber-300">家長帳號跨設備同步</b> · 全球天梯排行榜競爭紀錄</li>
+              <li>✅ 🔒 <b class="text-cyan-300">Wave 1 創始續約鎖價</b>（原價 NT$3,290/年）</li>
             </ul>
           </div>
           <div class="mt-3 pt-2 border-t border-amber-400/30 text-[10px] text-amber-300 font-black">
@@ -2556,7 +2558,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-lg shrink-0">🎨</span>
           <span id="sub-coming-next-text" class="font-bold text-fuchsia-100 leading-snug">
-            <b class="text-amber-300">Coming Next: KaiDraw 🎨</b> — 拍照轉畫風＋AI 智慧繪圖工作室（KAIquest Family Pass 全家桶會員未來免加價直接解鎖！）
+            <b class="text-amber-300">Coming Next: KaiDraw 🎨</b> — 拍照秒轉著色線圖＋多款擬真畫筆＋AI 2 秒動畫（KaiQuest Family Pass 會員未來免加價直接解鎖！）
           </span>
         </div>
         <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-300/40 text-[10px] font-black shrink-0">Wave 2</span>
@@ -2601,8 +2603,8 @@
         </div>
         <div id="sub-promo-feedback" class="hidden mt-2 text-xs font-bold px-3 py-1.5 rounded-xl"></div>
 
-        <!-- 快捷優惠碼測試標籤 -->
-        <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap text-[10px]">
+        <!-- 快捷優惠碼測試標籤 (Beta 專用，Alpha 正式版自動移除) -->
+        <div id="sub-promo-test-pills" class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap text-[10px]">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-slate-400 font-bold">活動碼體驗：</span>
             <button type="button" onclick="quickFillPromoCode('KAIFOUNDER')" class="px-2 py-0.5 rounded-md bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 border border-amber-300/60 font-mono font-black cursor-pointer">KAIFOUNDER (首年7折)</button>
@@ -2627,7 +2629,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.14.01</span>
+          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.15.01</span>
           <button type="button" onclick="resetSubscriptionToFreeLocked()" class="px-3 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/40 font-bold transition cursor-pointer">
             🔒 重置為免費體驗版
           </button>
@@ -2820,7 +2822,7 @@
 
       <!-- 底部說明與關閉 -->
       <div class="mt-3 pt-2.5 border-t border-indigo-900/60 flex items-center justify-between shrink-0 flex-wrap gap-2">
-        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.14.01</span></span>
+        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.15.01</span></span>
         <button type="button" onclick="DanceLeaderboardEngine.closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
           返回跳舞
         </button>
@@ -2883,7 +2885,7 @@
       <div class="p-3 bg-slate-950/80 rounded-2xl border border-white/10 text-left space-y-1">
         <div class="flex items-center justify-between text-xs font-black text-amber-300">
           <span>💡 跨設備同步保障機制（與 KaiSpeak 相同架構）：</span>
-          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.14.01</span>
+          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.15.01</span>
         </div>
         <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
           <li><strong>一處購買，全家多設備通行</strong>：在平板購買或開通 VIP 後，新平板、手機或電腦登入同帳號（或掃描 QR Code）即自動開通 VIP。</li>
@@ -4011,7 +4013,7 @@
     // 零 IDFA · 零 GAID · 零第三方廣告 SDK · 零兒童 PII，僅使用匿名輪換 anon_profile_id
     // ========================================================
     const KAI_BUILD_CHANNEL = 'BETA';
-    const KAIDANCE_APP_VERSION = 'B.26.12.14.01';
+    const KAIDANCE_APP_VERSION = 'B.26.12.15.01';
 
     window.KAIquestCDP = (function createKAIquestCDP() {
       const STORAGE_QUEUE_KEY = 'kaidance_cdp_events_queue';
