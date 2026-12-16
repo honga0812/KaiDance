@@ -1308,6 +1308,7 @@
     }
     #view-dance.is-camera-fs > header,
     #view-dance.is-camera-fs > footer,
+    #view-dance.is-camera-fs #dance-preview-30s-bar,
     #view-dance.is-camera-fs .planet-watermark-300-overlay,
     #view-dance.is-camera-fs .planet-backdrop-300-wrap,
     #view-dance.is-camera-fs .jelly-card-coach {
@@ -1368,10 +1369,19 @@
       pointer-events: none !important;
       z-index: 45 !important;
     }
-    .camera-fullscreen-active #btn-camera-exit-fs {
+    .camera-fullscreen-active #camera-fs-controls {
+      position: fixed !important;
       top: max(16px, env(safe-area-inset-top, 16px)) !important;
       right: max(16px, env(safe-area-inset-right, 16px)) !important;
-      z-index: 60 !important;
+      z-index: 10050 !important;
+      transform: translate3d(0, 0, 0) !important;
+      -webkit-transform: translate3d(0, 0, 0) !important;
+      isolation: isolate !important;
+      pointer-events: auto !important;
+    }
+    .camera-fullscreen-active #camera-fs-controls > button {
+      position: relative !important;
+      z-index: 10051 !important;
     }
 
     /* 🖥️ 桌面端瀏覽器單曲播放固定比例舞台縮放 (.desktop-fixed-stage) */
@@ -1452,6 +1462,26 @@
       touch-action: pan-y !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* 唱片機與歌單高對比細緻捲軸 (確保平板與電腦可清楚辨識並拖曳捲動) */
+    .custom-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(251, 191, 36, 0.7) rgba(15, 23, 42, 0.55);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.65);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(251, 191, 36, 0.9);
     }
 
     /* 允許水平滑動的區域 (跳舞教室頂欄火柴人與人數選單) */
@@ -1958,7 +1988,7 @@
           </div>
           <div class="flex flex-col items-start gap-1 mt-0.5">
             <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
-            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.16.03)">B.26.12.16.03</span>
+            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.16.04)">B.26.12.16.04</span>
           </div>
         </div>
       </div>
@@ -2368,7 +2398,7 @@
       <div class="pt-3 flex items-center justify-between border-t border-slate-800">
         <div class="flex items-center gap-2">
           <button onclick="resetParentSettingsDefault()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">恢復預設值</button>
-          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.16.03</span>
+          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.16.04</span>
         </div>
         <button onclick="closeParentSettingsModal()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition active:scale-95">確認並儲存</button>
       </div>
@@ -2629,7 +2659,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.16.03</span>
+          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.16.04</span>
           <button type="button" onclick="resetSubscriptionToFreeLocked()" class="px-3 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/40 font-bold transition cursor-pointer">
             🔒 重置為免費體驗版
           </button>
@@ -2888,7 +2918,7 @@
 
       <!-- 底部說明與關閉 -->
       <div class="mt-3 pt-2.5 border-t border-indigo-900/60 flex items-center justify-between shrink-0 flex-wrap gap-2">
-        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.16.03</span></span>
+        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.16.04</span></span>
         <button type="button" onclick="DanceLeaderboardEngine.closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
           返回跳舞
         </button>
@@ -2951,7 +2981,7 @@
       <div class="p-3 bg-slate-950/80 rounded-2xl border border-white/10 text-left space-y-1">
         <div class="flex items-center justify-between text-xs font-black text-amber-300">
           <span>💡 跨設備同步保障機制（與 KaiSpeak 相同架構）：</span>
-          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.16.03</span>
+          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.16.04</span>
         </div>
         <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
           <li><strong>一處購買，全家多設備通行</strong>：在平板購買或開通 VIP 後，新平板、手機或電腦登入同帳號（或掃描 QR Code）即自動開通 VIP。</li>
@@ -3500,13 +3530,13 @@
 
         <!-- 畫面主體：真實攝像頭 Video (底層) + 舞台動態聲控激光/燈光 Canvas (中層) + 萌趣發光火柴人 Canvas (頂層) -->
         <div id="camera-container" class="flex-1 relative flex items-center justify-center bg-slate-950 overflow-hidden min-h-0 w-full">
-          <video id="webcam-video" autoplay playsinline webkit-playsinline="true" muted class="absolute inset-0 w-full h-full object-contain sm:object-cover transform -scale-x-100 opacity-90"></video>
+          <video id="webcam-video" autoplay playsinline webkit-playsinline="true" muted class="absolute inset-0 w-full h-full object-contain sm:object-cover transform -scale-x-100 opacity-90 z-0"></video>
           <!-- 💡 舞台聲控動態激光與光線畫布 (Stage Laser & Audio-Reactive Lights) -->
-          <canvas id="stage-laser-canvas" class="absolute inset-0 w-full h-full object-contain sm:object-cover z-20 pointer-events-none"></canvas>
-          <canvas id="camera-canvas" width="640" height="480" class="absolute inset-0 w-full h-full object-contain sm:object-cover z-25 pointer-events-none"></canvas>
+          <canvas id="stage-laser-canvas" class="absolute inset-0 w-full h-full object-contain sm:object-cover z-10 pointer-events-none"></canvas>
+          <canvas id="camera-canvas" width="640" height="480" class="absolute inset-0 w-full h-full object-contain sm:object-cover z-20 pointer-events-none"></canvas>
 
           <!-- 全螢幕控制懸浮按鈕組 (全螢幕時置頂最右側，便於隨時一鍵返回雙屏教室、切換引導/挑戰模式與燈效) -->
-          <div id="camera-fs-controls" class="hidden absolute top-4 right-4 z-40 flex items-center gap-2 flex-wrap">
+          <div id="camera-fs-controls" class="hidden absolute top-4 right-4 z-[80] flex items-center justify-end gap-2 flex-wrap">
             <button id="btn-camera-fs-mode" onclick="toggleStickmanGameMode()" class="px-3 py-1.5 rounded-2xl bg-black/75 hover:bg-black/90 text-amber-300 border border-amber-300/50 backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition active:scale-95 shadow-xl cursor-pointer">
               <span id="fs-mode-icon">🎓</span>
               <span id="fs-mode-text">引導模式</span>
@@ -3693,7 +3723,7 @@
   <!-- ======================================================== -->
   <!-- 🪐 Kai 宇宙星空黑膠唱片機 (全 4 張專輯純音樂欣賞廳) -->
   <!-- ======================================================== -->
-  <div id="view-turntable" class="hidden flex-1 flex flex-col p-2.5 sm:p-3 md:p-4 max-w-6xl mx-auto w-full min-h-0 h-auto max-h-none overflow-y-auto overflow-x-hidden lg:h-[calc(100vh-0.75rem)] lg:max-h-[900px] lg:overflow-hidden rounded-3xl border border-slate-700/80 shadow-[0_25px_70px_-12px_rgba(0,0,0,0.9)] my-0.5 select-none relative" style="background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #151132 45%, #0e0a22 80%, #0a0718 100%);">
+  <div id="view-turntable" class="hidden flex-1 lg:flex-none flex flex-col p-2.5 sm:p-3 md:p-4 max-w-6xl mx-auto w-full min-h-0 h-auto max-h-none overflow-y-auto overflow-x-hidden lg:h-[calc(100vh-1rem)] lg:max-h-[820px] lg:overflow-hidden rounded-3xl border border-slate-700/80 shadow-[0_25px_70px_-12px_rgba(0,0,0,0.9)] my-0.5 select-none relative" style="background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #151132 45%, #0e0a22 80%, #0a0718 100%);">
     
     <!-- 深空星光背景裝飾 -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -3753,10 +3783,10 @@
     </header>
 
     <!-- 中間核心舞台：左側黑膠唱盤機 (旋轉黑膠CD+機械唱臂) + 右側當前歌曲與 10 首歌單 -->
-    <main class="relative z-10 flex-1 flex flex-col md:flex-row items-stretch gap-3 md:gap-4 py-1 min-h-0 w-full overflow-hidden">
+    <main class="relative z-10 flex-1 flex flex-col md:flex-row items-stretch gap-3 md:gap-4 py-1 min-h-0 w-full overflow-visible lg:overflow-hidden">
       
       <!-- 左側：3D 黑膠唱盤機本體 + 大幅放大律動音波 + 畫面下方的歌詞再往下移到畫面的中間 -->
-      <section class="flex-1 w-full md:w-5/12 lg:w-5/12 flex flex-col items-center justify-between p-1 sm:p-2 relative h-full min-h-0 overflow-hidden">
+      <section class="flex-1 w-full md:w-5/12 lg:w-5/12 flex flex-col items-center justify-between p-1 sm:p-2 relative h-auto lg:h-full min-h-0 overflow-visible lg:overflow-hidden">
         
         <!-- 唱機底座機身 (Brushed Metallic Turntable Base - 大幅放大尺寸) -->
         <div class="relative w-[260px] sm:w-[285px] md:w-[315px] lg:w-[335px] h-[260px] sm:h-[285px] md:h-[315px] lg:h-[335px] rounded-3xl p-2.5 flex items-center justify-center border-2 border-slate-700/80 shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_2px_8px_rgba(255,255,255,0.15)] shrink-0" style="background: radial-gradient(circle at 40% 30%, #201a35 0%, #120e24 60%, #080612 100%);">
@@ -3854,7 +3884,7 @@
       </section>
 
       <!-- 右側：當前歌曲資訊 + 10 首專屬黑膠音軌點播清單 (剛好跟版面一樣大：比例飽滿，清晰呈現全部 10 首歌) -->
-      <section class="flex-1 w-full md:w-7/12 lg:w-7/12 flex flex-col justify-start p-1 sm:p-1.5 h-full min-h-0 overflow-hidden">
+      <section class="flex-1 w-full md:w-7/12 lg:w-7/12 flex flex-col justify-start p-1 sm:p-1.5 h-auto lg:h-full min-h-0 overflow-visible lg:overflow-hidden">
         
         <!-- 當前正在播放的歌曲卡片 -->
         <div class="relative bg-slate-900/85 backdrop-blur-md rounded-2xl px-3.5 py-2 border border-amber-300/40 shadow-md flex items-center justify-between gap-2.5 mb-2 shrink-0">
@@ -3918,8 +3948,8 @@
           </div>
         </div>
 
-        <!-- 10 首或 40 首曲目播放清單 (版面比例飽滿大方：剛好跟版面一樣大，完整呈現所有歌曲) -->
-        <div class="flex-1 overflow-y-auto space-y-1.5 pr-1 pb-2 min-h-0 allow-touch-scroll touch-scroll-y custom-scroll" id="turntable-playlist-container">
+        <!-- 10 首或 40 首曲目播放清單 (版面比例飽滿大方：雙欄排版一次完整呈現 10 首歌，全專 40 首附星球快速跳轉列與捲軸) -->
+        <div class="flex-1 overflow-y-auto pr-1.5 pb-3 min-h-[280px] max-h-[55vh] lg:min-h-0 lg:max-h-none allow-touch-scroll touch-scroll-y custom-scroll" id="turntable-playlist-container">
           <!-- Dynamically populated via JS -->
         </div>
 
@@ -4079,7 +4109,7 @@
     // 零 IDFA · 零 GAID · 零第三方廣告 SDK · 零兒童 PII，僅使用匿名輪換 anon_profile_id
     // ========================================================
     const KAI_BUILD_CHANNEL = 'BETA';
-    const KAIDANCE_APP_VERSION = 'B.26.12.16.03';
+    const KAIDANCE_APP_VERSION = 'B.26.12.16.04';
 
     window.KAIquestCDP = (function createKAIquestCDP() {
       const STORAGE_QUEUE_KEY = 'kaidance_cdp_events_queue';
@@ -13501,6 +13531,18 @@
       renderTurntablePlaylist();
     }
 
+    function scrollTurntablePlaylistToAlbum(aid) {
+      const container = document.getElementById('turntable-playlist-container');
+      const target = document.getElementById(`turntable-group-${aid}`);
+      if (!container || !target) return;
+      if (container.scrollHeight > container.clientHeight + 2) {
+        const offsetTop = Math.max(0, target.offsetTop - 44);
+        container.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function renderTurntablePlaylist() {
       const container = document.getElementById('turntable-playlist-container');
       if (!container) return;
@@ -13508,6 +13550,49 @@
       const labelEl = document.getElementById('turntable-playlist-label');
       const toggleIcon = document.getElementById('turntable-view-toggle-icon');
       const toggleText = document.getElementById('turntable-view-toggle-text');
+
+      const renderTrackCard = (song, trackNo, showPlanetTag = false) => {
+        const isCurrent = song.id === turntableActiveSongId;
+        const aid = song.albumId || 'album_1';
+        const cfg = TURNTABLE_ALBUM_CONFIGS[aid] || TURNTABLE_ALBUM_CONFIGS['album_1'];
+        const unlocked = isSongUnlocked(song.id, 'turntable');
+        const isFreeTrack = isFreeTrackForContext(song.id, 'turntable');
+        return `
+          <div onclick="handleTurntableTrackClick('${song.id}')" 
+               data-song-id="${song.id}"
+               class="group flex items-center justify-between py-1.5 px-2.5 rounded-xl border transition-all cursor-pointer min-w-0 ${
+                 isCurrent 
+                   ? 'bg-amber-400/25 border-amber-300/80 shadow-[0_0_12px_rgba(251,191,36,0.28)] text-white is-active-track' 
+                   : (unlocked 
+                       ? 'bg-slate-950/50 hover:bg-slate-800/65 border-white/10 hover:border-white/25 text-slate-300 hover:text-white'
+                       : 'bg-slate-950/75 border-white/5 opacity-85 hover:opacity-100 text-slate-400')
+               }">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[11px] font-mono font-black ${isCurrent ? 'text-amber-300' : 'text-slate-400'} shrink-0">${trackNo}</span>
+              <div class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 flex items-center justify-center">
+                ${renderSongThemeEmblem(song, 'mini')}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate flex items-center gap-1 leading-tight">
+                  <span class="${isCurrent ? 'text-amber-200 font-black' : ''} truncate">${song.title}</span>
+                  ${isCurrent && turntableIsPlaying ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>' : ''}
+                  ${!unlocked ? '<span class="text-[9px] px-1 py-0.2 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/50 font-black shrink-0">30s</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-300/85 truncate mt-0.5 leading-none flex items-center gap-1">
+                  ${showPlanetTag ? `<span class="text-[9px] px-1 rounded bg-slate-800/80 ${cfg.planetBadgeColor} shrink-0">${cfg.name.split('·')[0].trim()}</span>` : ''}
+                  <span class="truncate">${song.zhTitle || song.desc || ''}</span>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-1.5 ml-1.5">
+              <span class="text-[10px] font-mono text-slate-300">${unlocked ? (isFreeTrack ? '免費' : '2:00') : '0:30'}</span>
+              <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-amber-300/75 group-hover:opacity-100'}">
+                ${isCurrent && turntableIsPlaying ? '▶' : '♪'}
+              </span>
+            </div>
+          </div>
+        `;
+      };
 
       if (turntablePlaylistView === 'all') {
         if (labelEl) labelEl.innerText = '全宇宙 40 首黑膠曲目';
@@ -13520,74 +13605,56 @@
           return;
         }
 
-        let html = '';
-        let lastAlbumId = null;
-        allSongs.forEach((song, idx) => {
-          const isCurrent = song.id === turntableActiveSongId;
-          const aid = song.albumId || 'album_1';
+        const jumpPills = [
+          { id: 'album_1', label: '☀️ 晨光 1-10' },
+          { id: 'album_2', label: '🎉 派對 11-20' },
+          { id: 'album_3', label: '🌸 櫻花 21-30' },
+          { id: 'album_4', label: '🌇 日落 31-40' }
+        ].map(p => `
+          <button type="button" onclick="scrollTurntablePlaylistToAlbum('${p.id}')" data-jump-album="${p.id}"
+                  class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-slate-800/90 hover:bg-amber-400/25 text-amber-200 border border-white/15 hover:border-amber-300/60 transition cursor-pointer shrink-0">
+            ${p.label}
+          </button>
+        `).join('');
+
+        let html = `
+          <div id="turntable-all40-jump-bar" class="sticky top-0 z-20 flex items-center gap-1.5 flex-wrap px-2 py-1.5 mb-2 rounded-xl bg-slate-950/95 backdrop-blur-md border border-amber-300/35 shadow-lg">
+            <span class="text-[10px] font-black text-amber-300 shrink-0">快速跳轉：</span>
+            ${jumpPills}
+          </div>
+        `;
+
+        let globalIdx = 0;
+        TURNTABLE_ALBUM_LIST.forEach((aid) => {
+          const albumObj = window.KAI_ALBUM_DATABASE ? window.KAI_ALBUM_DATABASE[aid] : null;
+          if (!albumObj || !albumObj.songs || !albumObj.songs.length) return;
           const cfg = TURNTABLE_ALBUM_CONFIGS[aid] || TURNTABLE_ALBUM_CONFIGS['album_1'];
-          const trackNo = `#${String(idx + 1).padStart(2, '0')}`;
-          const unlocked = isSongUnlocked(song.id, 'turntable');
-          const isFreeTrack = isFreeTrackForContext(song.id, 'turntable');
-
-          if (aid !== lastAlbumId) {
-            lastAlbumId = aid;
-            const albumObj = window.KAI_ALBUM_DATABASE ? window.KAI_ALBUM_DATABASE[aid] : null;
-            html += `
-              <div class="sticky top-0 z-10 px-2.5 py-1.5 rounded-xl bg-slate-900/95 backdrop-blur-md border border-white/10 flex items-center justify-between mt-2 mb-1 shadow-md">
-                <div class="flex items-center gap-2">
-                  <img src="${cfg.planetImg}" class="w-4 h-4 object-contain inline-block">
-                  <span class="text-xs font-black ${cfg.planetBadgeColor}">${cfg.name}</span>
-                  <span class="text-[10px] text-slate-400 font-bold">(${albumObj?.songs?.length || 10} 首)</span>
-                </div>
-                <button onclick="switchTurntableAlbum('${aid}')" class="text-[10px] text-sky-300 hover:text-white px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer">
-                  切換此星球
-                </button>
-              </div>
-            `;
-          }
-
           html += `
-            <div onclick="handleTurntableTrackClick('${song.id}')" 
-                 class="group flex items-center justify-between py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border transition-all cursor-pointer ${
-                   isCurrent 
-                     ? 'bg-amber-400/25 border-amber-300/80 shadow-[0_0_12px_rgba(251,191,36,0.28)] text-white is-active-track' 
-                     : (unlocked 
-                         ? 'bg-slate-950/45 hover:bg-slate-800/60 border-white/10 hover:border-white/25 text-slate-300 hover:text-white'
-                         : 'bg-slate-950/70 border-white/5 opacity-80 hover:opacity-100 text-slate-400')
-                 }">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-xs font-mono font-black ${isCurrent ? 'text-amber-300' : 'text-slate-400'} shrink-0">${trackNo}</span>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center">
-                  ${renderSongThemeEmblem(song, 'mini')}
-                </div>
-                <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-bold truncate flex items-center gap-1.5 leading-tight">
-                    <span class="${isCurrent ? 'text-amber-200 font-black' : ''}">${song.title}</span>
-                    ${isCurrent && turntableIsPlaying ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>' : ''}
-                    ${!unlocked ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/50 font-black">30s 試聽</span>' : ''}
-                  </div>
-                  <div class="text-[10px] sm:text-[11px] text-slate-300/90 truncate mt-0.5 leading-none flex items-center gap-1.5">
-                    <span class="text-[9px] px-1 rounded bg-slate-800/80 ${cfg.planetBadgeColor}">${cfg.name.split('·')[0].trim()}</span>
-                    <span>${song.zhTitle || song.desc || ''}</span>
-                  </div>
-                </div>
+            <div id="turntable-group-${aid}" class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-white/10 flex items-center justify-between mt-1.5 mb-1.5 shadow-sm">
+              <div class="flex items-center gap-2">
+                <img src="${cfg.planetImg}" class="w-4 h-4 object-contain inline-block">
+                <span class="text-xs font-black ${cfg.planetBadgeColor}">${cfg.name}</span>
+                <span class="text-[10px] text-slate-400 font-bold">(${albumObj.songs.length} 首)</span>
               </div>
-              <div class="shrink-0 flex items-center gap-2 ml-2">
-                <span class="text-[10px] font-mono text-slate-300">${unlocked ? (isFreeTrack ? '完整免費' : '2:00') : '0:30'}</span>
-                <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-amber-300/75 group-hover:opacity-100'}">
-                  ${isCurrent && turntableIsPlaying ? '▶' : '♪'}
-                </span>
-              </div>
+              <button onclick="switchTurntableAlbum('${aid}')" class="text-[10px] text-sky-300 hover:text-white px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer">
+                只看此星球 10 首
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2.5">
+              ${albumObj.songs.map((song) => {
+                globalIdx += 1;
+                if (!song.albumId) song.albumId = aid;
+                return renderTrackCard(song, `#${String(globalIdx).padStart(2, '0')}`, false);
+              }).join('')}
             </div>
           `;
         });
         container.innerHTML = html + '<div class="h-2 w-full shrink-0 pointer-events-none"></div>';
       } else {
-        // album view
+        // album view (雙欄排版：10 首歌 5 列 × 2 欄一次完整呈現)
         const album = window.KAI_ALBUM_DATABASE ? window.KAI_ALBUM_DATABASE[turntableActiveAlbum] : null;
         const cfg = TURNTABLE_ALBUM_CONFIGS[turntableActiveAlbum] || TURNTABLE_ALBUM_CONFIGS['album_1'];
-        if (labelEl) labelEl.innerText = `${cfg.name}曲目 (10首)`;
+        if (labelEl) labelEl.innerText = `${cfg.name}曲目 (${album?.songs?.length || 10}首)`;
         if (toggleIcon) toggleIcon.innerText = '🌐';
         if (toggleText) toggleText.innerText = '全專40首';
 
@@ -13596,51 +13663,24 @@
           return;
         }
 
-        container.innerHTML = album.songs.map((song, idx) => {
-          const isCurrent = song.id === turntableActiveSongId;
-          const trackNo = `#${String(idx + 1).padStart(2, '0')}`;
-          const unlocked = isSongUnlocked(song.id, 'turntable');
-          const isFreeTrack = isFreeTrackForContext(song.id, 'turntable');
-
-          return `
-            <div onclick="handleTurntableTrackClick('${song.id}')" 
-                 class="group flex items-center justify-between py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl border transition-all cursor-pointer ${
-                   isCurrent 
-                     ? 'bg-amber-400/25 border-amber-300/80 shadow-[0_0_12px_rgba(251,191,36,0.28)] text-white is-active-track' 
-                     : (unlocked 
-                         ? 'bg-slate-950/45 hover:bg-slate-800/60 border-white/10 hover:border-white/25 text-slate-300 hover:text-white'
-                         : 'bg-slate-950/70 border-white/5 opacity-80 hover:opacity-100 text-slate-400')
-                 }">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-xs font-mono font-black ${isCurrent ? 'text-amber-300' : 'text-slate-400'} shrink-0">${trackNo}</span>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center">
-                  ${renderSongThemeEmblem(song, 'mini')}
-                </div>
-                <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-bold truncate flex items-center gap-1.5 leading-tight">
-                    <span class="${isCurrent ? 'text-amber-200 font-black' : ''}">${song.title}</span>
-                    ${isCurrent && turntableIsPlaying ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>' : ''}
-                    ${!unlocked ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/50 font-black">30s 試聽</span>' : ''}
-                  </div>
-                  <div class="text-[10px] sm:text-[11px] text-slate-300/90 truncate mt-0.5 leading-none">${song.zhTitle || song.desc || ''}</div>
-                </div>
-              </div>
-              <div class="shrink-0 flex items-center gap-2 ml-2">
-                <span class="text-[10px] font-mono text-slate-300">${unlocked ? (isFreeTrack ? '完整免費' : '2:00') : '0:30'}</span>
-                <span class="text-xs ${isCurrent && turntableIsPlaying ? 'text-amber-300 scale-110' : 'text-amber-300/75 group-hover:opacity-100'}">
-                  ${isCurrent && turntableIsPlaying ? '▶' : '♪'}
-                </span>
-              </div>
-            </div>
-          `;
-        }).join('') + '<div class="h-1 w-full shrink-0 pointer-events-none"></div>';
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pb-2">
+            ${album.songs.map((song, idx) => renderTrackCard(song, `#${String(idx + 1).padStart(2, '0')}`, false)).join('')}
+          </div>
+        `;
       }
 
-      // 確保當前曲目在歌單中清晰可見
+      // 確保當前曲目在歌單容器內清晰可見（僅捲動歌單容器本身，不影響外層頁面）
       const activeEl = container.querySelector('.is-active-track');
       if (activeEl) {
         setTimeout(() => {
-          activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          const cTop = container.scrollTop;
+          const cHeight = container.clientHeight;
+          const eTop = activeEl.offsetTop;
+          const eHeight = activeEl.offsetHeight;
+          if (eTop < cTop || eTop + eHeight > cTop + cHeight) {
+            container.scrollTo({ top: Math.max(0, eTop - 52), behavior: 'smooth' });
+          }
         }, 50);
       }
     }
