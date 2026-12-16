@@ -42,6 +42,10 @@ LOCKDOWN_JS = """
           ).forEach(function (el) {
             el.remove();
           });
+          if (typeof PROMO_DISCOUNT_RULES !== 'undefined' && PROMO_DISCOUNT_RULES) {
+            delete PROMO_DISCOUNT_RULES.VIP30;
+            delete PROMO_DISCOUNT_RULES.TRIAL7;
+          }
           if (typeof PROMO_CODE_REGISTRY !== 'undefined' && PROMO_CODE_REGISTRY && PROMO_CODE_REGISTRY.VIP30) {
             delete PROMO_CODE_REGISTRY.VIP30;
           }
@@ -97,14 +101,14 @@ def main():
     assert "const KAI_BUILD_CHANNEL = 'APPSTORE_PROD';" in out, "Channel flag not flipped"
     assert prod_ver in out and beta_ver not in out, "Version replacement incomplete"
     assert "KAI_BUILD_CHANNEL === 'BETA'" in out, "admin_master guard not injected"
-    for token in ["kai-appstore-lockdown-js", "sub-promo-test-pills", "quickFillPromoCode", "VIP30"]:
+    for token in ["kai-appstore-lockdown-js", "sub-promo-test-pills", "quickFillPromoCode", "PROMO_DISCOUNT_RULES", "VIP30", "TRIAL7"]:
         assert token in out, f"Lockdown verification missing token: {token}"
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"[OK] KaiDance App Store Release built: {beta_ver} -> {prod_ver}")
     print(f"     Output: {OUT} ({OUT.stat().st_size:,} bytes)")
-    print("     Locked: simulateShortExpirationDemo(15), resetSubscriptionToFreeLocked(), #sub-promo-test-pills, VIP30, admin_master")
+    print("     Locked: simulateShortExpirationDemo(15), resetSubscriptionToFreeLocked(), #sub-promo-test-pills, VIP30, TRIAL7, admin_master")
 
 
 if __name__ == "__main__":
