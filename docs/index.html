@@ -1971,7 +1971,7 @@
           </div>
           <div class="flex items-center gap-2 mt-0.5 flex-wrap">
             <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
-            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (A.26.12.16.01)">A.26.12.16.01</span>
+            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (A.26.12.16.02)">A.26.12.16.02</span>
           </div>
         </div>
       </div>
@@ -2381,7 +2381,7 @@
       <div class="pt-3 flex items-center justify-between border-t border-slate-800">
         <div class="flex items-center gap-2">
           <button onclick="resetParentSettingsDefault()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">恢復預設值</button>
-          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver A.26.12.16.01</span>
+          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver A.26.12.16.02</span>
         </div>
         <button onclick="closeParentSettingsModal()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition active:scale-95">確認並儲存</button>
       </div>
@@ -2642,7 +2642,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver A.26.12.16.01</span>
+          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver A.26.12.16.02</span>
           <button type="button" onclick="resetSubscriptionToFreeLocked()" class="px-3 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/40 font-bold transition cursor-pointer">
             🔒 重置為免費體驗版
           </button>
@@ -2901,7 +2901,7 @@
 
       <!-- 底部說明與關閉 -->
       <div class="mt-3 pt-2.5 border-t border-indigo-900/60 flex items-center justify-between shrink-0 flex-wrap gap-2">
-        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver A.26.12.16.01</span></span>
+        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver A.26.12.16.02</span></span>
         <button type="button" onclick="DanceLeaderboardEngine.closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
           返回跳舞
         </button>
@@ -2964,7 +2964,7 @@
       <div class="p-3 bg-slate-950/80 rounded-2xl border border-white/10 text-left space-y-1">
         <div class="flex items-center justify-between text-xs font-black text-amber-300">
           <span>💡 跨設備同步保障機制（與 KaiSpeak 相同架構）：</span>
-          <span class="font-mono text-[10px] text-cyan-300">Ver A.26.12.16.01</span>
+          <span class="font-mono text-[10px] text-cyan-300">Ver A.26.12.16.02</span>
         </div>
         <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
           <li><strong>一處購買，全家多設備通行</strong>：在平板購買或開通 VIP 後，新平板、手機或電腦登入同帳號（或掃描 QR Code）即自動開通 VIP。</li>
@@ -4092,7 +4092,7 @@
     // 零 IDFA · 零 GAID · 零第三方廣告 SDK · 零兒童 PII，僅使用匿名輪換 anon_profile_id
     // ========================================================
     const KAI_BUILD_CHANNEL = 'APPSTORE_PROD';
-    const KAIDANCE_APP_VERSION = 'A.26.12.16.01';
+    const KAIDANCE_APP_VERSION = 'A.26.12.16.02';
 
     window.KAIquestCDP = (function createKAIquestCDP() {
       const STORAGE_QUEUE_KEY = 'kaidance_cdp_events_queue';
@@ -4278,6 +4278,9 @@
     let pendingContextualPromptContext = null;
     let previewLimitTriggeredForCurrentSong = false;
     let previewLimitTriggeredForTurntableSong = false;
+    const expiredPreviewSongIds = new Set();
+    let lastDancePreviewPromptTs = 0;
+    let lastTurntablePreviewPromptTs = 0;
     let lastAuto2pPromptTimestamp = 0;
 
     function getPaywallDismissCount() {
@@ -4514,6 +4517,12 @@
         }
       }
 
+      if (isSub || hasFullVipAccess()) {
+        expiredPreviewSongIds.clear();
+        previewLimitTriggeredForCurrentSong = false;
+        previewLimitTriggeredForTurntableSong = false;
+      }
+
       // 6. 舞室與唱片機 30s 試跳提示條即時同步
       if (typeof updateDancePreviewBarUI === 'function') updateDancePreviewBarUI();
       if (typeof updateTurntablePreviewBadgeUI === 'function') updateTurntablePreviewBadgeUI();
@@ -4665,10 +4674,12 @@
       const ctx = pendingContextualPromptContext || {};
       closeContextualVipPrompt();
       if (ctx.surface === 'turntable' && audioTurntable) {
+        if (turntableActiveSongId) expiredPreviewSongIds.delete(turntableActiveSongId);
         previewLimitTriggeredForTurntableSong = false;
         audioTurntable.currentTime = 0;
         audioTurntable.play().then(() => turntableSetPlayState(true)).catch(() => {});
       } else {
+        if (currentSongKey) expiredPreviewSongIds.delete(currentSongKey);
         previewLimitTriggeredForCurrentSong = false;
         restartDance();
         startDance();
@@ -9621,45 +9632,77 @@
       }
     }
 
-    // 上一首 (所有曲目皆可完整暢跳或 30 秒高潮免費試跳)
+    // 上一首 (所有曲目皆可完整暢跳或 30 秒高潮免費試跳；30s 試跳到期後切歌需先解鎖 VIP)
     function prevSong() {
+      let targetSongId = null;
       if (isDancerPlaylistMode) {
         const dancer = DANCER_SQUAD_DATA[activeDancerIndexForPlay] || DANCER_SQUAD_DATA[0];
         const list = dancer.songs;
         const curIdx = list.indexOf(currentSongKey);
         const prevIdx = ((curIdx >= 0 ? curIdx : 0) - 1 + list.length) % list.length;
-        selectSong(list[prevIdx]);
+        targetSongId = list[prevIdx];
+      } else {
+        const album = window.KAI_ALBUM_DATABASE[currentAlbumId] || window.KAI_ALBUM_DATABASE['album_1'];
+        if (!album || !album.songs.length) return;
+        const curIdx = album.songs.findIndex(s => s.id === currentSongKey);
+        const prevIdx = (curIdx - 1 + album.songs.length) % album.songs.length;
+        targetSongId = album.songs[prevIdx].id;
+      }
+      if (!targetSongId) return;
+      if (isSongInPreviewMode(targetSongId) && (
+        previewLimitTriggeredForCurrentSong ||
+        expiredPreviewSongIds.has(currentSongKey) ||
+        expiredPreviewSongIds.has(targetSongId)
+      )) {
+        pauseDance();
+        openContextualVipPrompt({
+          type: 'preview_30s_limit',
+          song: songDatabase[targetSongId] || songDatabase[currentSongKey],
+          surface: 'dance'
+        });
         return;
       }
-      const album = window.KAI_ALBUM_DATABASE[currentAlbumId] || window.KAI_ALBUM_DATABASE['album_1'];
-      if (!album || !album.songs.length) return;
-      const curIdx = album.songs.findIndex(s => s.id === currentSongKey);
-      const prevIdx = (curIdx - 1 + album.songs.length) % album.songs.length;
-      selectSong(album.songs[prevIdx].id);
+      selectSong(targetSongId);
     }
 
-    // 下一首 (所有曲目皆可完整暢跳或 30 秒高潮免費試跳)
+    // 下一首 (所有曲目皆可完整暢跳或 30 秒高潮免費試跳；30s 試跳到期後切歌需先解鎖 VIP)
     function nextSong() {
+      let targetSongId = null;
       if (isDancerPlaylistMode) {
         const dancer = DANCER_SQUAD_DATA[activeDancerIndexForPlay] || DANCER_SQUAD_DATA[0];
         const list = dancer.songs;
         const curIdx = list.indexOf(currentSongKey);
         const nextIdx = ((curIdx >= 0 ? curIdx : -1) + 1) % list.length;
-        selectSong(list[nextIdx]);
+        targetSongId = list[nextIdx];
+      } else {
+        const album = window.KAI_ALBUM_DATABASE[currentAlbumId] || window.KAI_ALBUM_DATABASE['album_1'];
+        if (!album || !album.songs.length) return;
+        const curIdx = album.songs.findIndex(s => s.id === currentSongKey);
+        const nextIdx = (curIdx + 1) % album.songs.length;
+        targetSongId = album.songs[nextIdx].id;
+      }
+      if (!targetSongId) return;
+      if (isSongInPreviewMode(targetSongId) && (
+        previewLimitTriggeredForCurrentSong ||
+        expiredPreviewSongIds.has(currentSongKey) ||
+        expiredPreviewSongIds.has(targetSongId)
+      )) {
+        pauseDance();
+        openContextualVipPrompt({
+          type: 'preview_30s_limit',
+          song: songDatabase[targetSongId] || songDatabase[currentSongKey],
+          surface: 'dance'
+        });
         return;
       }
-      const album = window.KAI_ALBUM_DATABASE[currentAlbumId] || window.KAI_ALBUM_DATABASE['album_1'];
-      if (!album || !album.songs.length) return;
-      const curIdx = album.songs.findIndex(s => s.id === currentSongKey);
-      const nextIdx = (curIdx + 1) % album.songs.length;
-      selectSong(album.songs[nextIdx].id);
+      selectSong(targetSongId);
     }
 
     // 單曲進入世代令牌：支援 2 首完整免費全曲 + 38 首 30 秒高潮免費試跳（不鎖死變灰）
     async function selectSong(key) {
       const entryToken = ++currentSongEntryToken;
       currentSongKey = key;
-      previewLimitTriggeredForCurrentSong = false;
+      previewLimitTriggeredForCurrentSong = isSongInPreviewMode(key) && expiredPreviewSongIds.has(key);
       const song = songDatabase[key];
       if (!song) {
         console.warn("Song not found:", key);
@@ -12874,14 +12917,20 @@
       }
     }
 
-    function handleDance30sPreviewLimitReached() {
-      if (previewLimitTriggeredForCurrentSong) return;
+    function handleDance30sPreviewLimitReached(forceReopen = false) {
+      const wasAlreadyTriggered = previewLimitTriggeredForCurrentSong;
       previewLimitTriggeredForCurrentSong = true;
+      if (currentSongKey) expiredPreviewSongIds.add(currentSongKey);
       currentTime = PREVIEW_LIMIT_SECONDS;
+      if (audioBgm) {
+        try { audioBgm.pause(); } catch(e) {}
+        try { audioBgm.currentTime = PREVIEW_LIMIT_SECONDS; } catch(e) {}
+      }
       pauseDance();
       updateDancePreviewBarUI();
+      updatePlaybackUI();
       const curSong = songDatabase[currentSongKey];
-      if (window.KAIquestCDP) {
+      if (!wasAlreadyTriggered && window.KAIquestCDP) {
         window.KAIquestCDP.track('preview_30s_limit_reached', {
           song_id: currentSongKey,
           album_id: curSong?.albumId || currentAlbumId,
@@ -12890,11 +12939,17 @@
           preview_limit_sec: PREVIEW_LIMIT_SECONDS
         });
       }
-      openContextualVipPrompt({
-        type: 'preview_30s_limit',
-        song: curSong,
-        surface: 'dance'
-      });
+      const vipModalEl = document.getElementById('modal-contextual-vip-prompt');
+      const isModalHidden = !vipModalEl || vipModalEl.classList.contains('hidden');
+      const now = Date.now();
+      if (forceReopen || !wasAlreadyTriggered || (isModalHidden && now - lastDancePreviewPromptTs > 400)) {
+        lastDancePreviewPromptTs = now;
+        openContextualVipPrompt({
+          type: 'preview_30s_limit',
+          song: curSong,
+          surface: 'dance'
+        });
+      }
     }
 
     // 監聽原生音訊播放進度，毫秒級精準對齊歌詞與動作！
@@ -12903,15 +12958,29 @@
         currentTime = audioBgm.currentTime;
         updateDancePreviewBarUI();
         if (isSongInPreviewMode(currentSongKey) && currentTime >= PREVIEW_LIMIT_SECONDS) {
-          handleDance30sPreviewLimitReached();
+          handleDance30sPreviewLimitReached(false);
           return;
         }
         updatePlaybackUI();
       }
     });
 
+    audioBgm.addEventListener('play', () => {
+      if (isSongInPreviewMode(currentSongKey) && (
+        previewLimitTriggeredForCurrentSong ||
+        expiredPreviewSongIds.has(currentSongKey) ||
+        (audioBgm.currentTime || 0) >= PREVIEW_LIMIT_SECONDS - 0.05
+      )) {
+        handleDance30sPreviewLimitReached(true);
+      }
+    });
+
     audioBgm.addEventListener('ended', () => {
       challengeFallingBars = [];
+      if (isSongInPreviewMode(currentSongKey)) {
+        handleDance30sPreviewLimitReached(true);
+        return;
+      }
       emitDanceSessionCompletedCDP('song_ended');
       if (isAlbumContinuousPlay) {
         nextSong();
@@ -12950,6 +13019,17 @@
     }
 
     function startDance() {
+      const audioCur = (audioBgm && !isNaN(audioBgm.currentTime)) ? audioBgm.currentTime : 0;
+      if (isSongInPreviewMode(currentSongKey) && (
+        previewLimitTriggeredForCurrentSong ||
+        expiredPreviewSongIds.has(currentSongKey) ||
+        currentTime >= PREVIEW_LIMIT_SECONDS - 0.05 ||
+        audioCur >= PREVIEW_LIMIT_SECONDS - 0.05
+      )) {
+        handleDance30sPreviewLimitReached(true);
+        return;
+      }
+
       // 確保首頁主題曲絕對靜止
       stopHomeBgm(0);
       stopSpaceAmbient(0);
@@ -13037,11 +13117,15 @@
         }
         updateDancePreviewBarUI();
         if (isSongInPreviewMode(currentSongKey) && currentTime >= PREVIEW_LIMIT_SECONDS) {
-          handleDance30sPreviewLimitReached();
+          handleDance30sPreviewLimitReached(false);
           return;
         }
         const maxDur = (songDatabase[currentSongKey] && songDatabase[currentSongKey].duration) || 120;
         if (currentTime >= maxDur) {
+          if (isSongInPreviewMode(currentSongKey)) {
+            handleDance30sPreviewLimitReached(true);
+            return;
+          }
           emitDanceSessionCompletedCDP('duration_reached');
           if (isAlbumContinuousPlay) {
             nextSong();
@@ -13088,8 +13172,13 @@
 
     function seekTime(val) {
       const targetSec = parseFloat(val);
-      if (isSongInPreviewMode(currentSongKey) && targetSec >= PREVIEW_LIMIT_SECONDS) {
-        handleDance30sPreviewLimitReached();
+      if (isSongInPreviewMode(currentSongKey) && (
+        targetSec >= PREVIEW_LIMIT_SECONDS ||
+        previewLimitTriggeredForCurrentSong ||
+        expiredPreviewSongIds.has(currentSongKey)
+      )) {
+        if (timeSlider) timeSlider.value = PREVIEW_LIMIT_SECONDS;
+        handleDance30sPreviewLimitReached(true);
         return;
       }
       currentTime = targetSec;
@@ -13587,16 +13676,25 @@
       }
     }
 
-    function handleTurntable30sPreviewLimitReached() {
-      if (previewLimitTriggeredForTurntableSong) return;
+    function handleTurntable30sPreviewLimitReached(forceReopen = false) {
+      const wasAlreadyTriggered = previewLimitTriggeredForTurntableSong;
       previewLimitTriggeredForTurntableSong = true;
+      if (turntableActiveSongId) expiredPreviewSongIds.add(turntableActiveSongId);
       if (audioTurntable) {
-        audioTurntable.pause();
+        try { audioTurntable.pause(); } catch(e) {}
         try { audioTurntable.currentTime = PREVIEW_LIMIT_SECONDS; } catch(e) {}
+      }
+      const slider = document.getElementById('turntable-slider');
+      const curEl = document.getElementById('turntable-time-cur');
+      if (slider) slider.value = PREVIEW_LIMIT_SECONDS;
+      if (curEl) {
+        const m = Math.floor(PREVIEW_LIMIT_SECONDS / 60);
+        const s = Math.floor(PREVIEW_LIMIT_SECONDS % 60);
+        curEl.innerText = `${m}:${String(s).padStart(2, '0')}`;
       }
       turntableSetPlayState(false);
       const song = songDatabase[turntableActiveSongId];
-      if (window.KAIquestCDP) {
+      if (!wasAlreadyTriggered && window.KAIquestCDP) {
         window.KAIquestCDP.track('preview_30s_limit_reached', {
           song_id: turntableActiveSongId,
           album_id: song?.albumId || turntableActiveAlbum,
@@ -13604,11 +13702,17 @@
           preview_limit_sec: PREVIEW_LIMIT_SECONDS
         });
       }
-      openContextualVipPrompt({
-        type: 'preview_30s_limit',
-        song: song,
-        surface: 'turntable'
-      });
+      const vipModalEl = document.getElementById('modal-contextual-vip-prompt');
+      const isModalHidden = !vipModalEl || vipModalEl.classList.contains('hidden');
+      const now = Date.now();
+      if (forceReopen || !wasAlreadyTriggered || (isModalHidden && now - lastTurntablePreviewPromptTs > 400)) {
+        lastTurntablePreviewPromptTs = now;
+        openContextualVipPrompt({
+          type: 'preview_30s_limit',
+          song: song,
+          surface: 'turntable'
+        });
+      }
     }
 
     // 🎶 畫面下方的歌詞再往下移到畫面的中間：動態雙語同步歌詞更新 (英文字型較大，中文歌詞為輔)
@@ -13710,7 +13814,8 @@
       const song = songDatabase[songId];
       if (!song) return;
       turntableActiveSongId = songId;
-      previewLimitTriggeredForTurntableSong = false;
+      const isExpiredPreview = isSongInPreviewMode(songId, 'turntable') && expiredPreviewSongIds.has(songId);
+      previewLimitTriggeredForTurntableSong = isExpiredPreview;
       updateTurntablePreviewBadgeUI();
 
       if (song.albumId && song.albumId !== turntableActiveAlbum) {
@@ -13758,6 +13863,10 @@
       renderTurntablePlaylist();
 
       if (autoPlay && audioTurntable) {
+        if (isExpiredPreview) {
+          handleTurntable30sPreviewLimitReached(true);
+          return;
+        }
         audioTurntable.play().then(() => {
           turntableSetPlayState(true);
           if (window.KAIquestCDP) {
@@ -13832,10 +13941,15 @@
     }
 
     function turntableNextTrack(isAutoAdvance = false) {
+      if (isAutoAdvance && isSongInPreviewMode(turntableActiveSongId, 'turntable')) {
+        handleTurntable30sPreviewLimitReached(true);
+        return;
+      }
       const allSongs = turntableLoopMode === 'all' 
         ? getAllTurntableTracks() 
         : (window.KAI_ALBUM_DATABASE[turntableActiveAlbum]?.songs || []);
 
+      let nextSong = null;
       if (turntableIsShuffle) {
         const pool = hasFullVipAccess() ? allSongs : allSongs;
         if (pool.length > 0) {
@@ -13843,35 +13957,71 @@
           do {
             randIdx = Math.floor(Math.random() * pool.length);
           } while (pool[randIdx].id === turntableActiveSongId && pool.length > 1);
-          turntablePlaySong(pool[randIdx].id, true);
-          return;
+          nextSong = pool[randIdx];
         }
+      } else {
+        const curIdx = allSongs.findIndex(s => s.id === turntableActiveSongId);
+        const nextIdx = (curIdx + 1) % allSongs.length;
+        nextSong = allSongs[nextIdx];
       }
-
-      const curIdx = allSongs.findIndex(s => s.id === turntableActiveSongId);
-      const nextIdx = (curIdx + 1) % allSongs.length;
-      const nextSong = allSongs[nextIdx];
-      if (nextSong) {
-        turntablePlaySong(nextSong.id, true);
+      if (!nextSong) return;
+      if (isSongInPreviewMode(nextSong.id, 'turntable') && (
+        previewLimitTriggeredForTurntableSong ||
+        expiredPreviewSongIds.has(turntableActiveSongId) ||
+        expiredPreviewSongIds.has(nextSong.id)
+      )) {
+        if (audioTurntable) audioTurntable.pause();
+        turntableSetPlayState(false);
+        openContextualVipPrompt({
+          type: 'preview_30s_limit',
+          song: nextSong,
+          surface: 'turntable'
+        });
+        return;
       }
+      turntablePlaySong(nextSong.id, true);
     }
 
     function turntablePrevTrack() {
+      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (
+        previewLimitTriggeredForTurntableSong ||
+        expiredPreviewSongIds.has(turntableActiveSongId)
+      )) {
+        handleTurntable30sPreviewLimitReached(true);
+        return;
+      }
       if (audioTurntable && audioTurntable.currentTime > 3) {
         audioTurntable.currentTime = 0;
         return;
       }
+      let prevSong = null;
       if (turntableLoopMode === 'all') {
         const allSongs = getAllTurntableTracks();
         const curIdx = allSongs.findIndex(s => s.id === turntableActiveSongId);
         const prevIdx = (curIdx - 1 + allSongs.length) % allSongs.length;
-        turntablePlaySong(allSongs[prevIdx].id, true);
+        prevSong = allSongs[prevIdx];
       } else {
         const curAlbumSongs = window.KAI_ALBUM_DATABASE[turntableActiveAlbum]?.songs || [];
         const curIdx = curAlbumSongs.findIndex(s => s.id === turntableActiveSongId);
         const prevIdx = (curIdx - 1 + curAlbumSongs.length) % curAlbumSongs.length;
-        turntablePlaySong(curAlbumSongs[prevIdx].id, true);
+        prevSong = curAlbumSongs[prevIdx];
       }
+      if (!prevSong) return;
+      if (isSongInPreviewMode(prevSong.id, 'turntable') && (
+        previewLimitTriggeredForTurntableSong ||
+        expiredPreviewSongIds.has(turntableActiveSongId) ||
+        expiredPreviewSongIds.has(prevSong.id)
+      )) {
+        if (audioTurntable) audioTurntable.pause();
+        turntableSetPlayState(false);
+        openContextualVipPrompt({
+          type: 'preview_30s_limit',
+          song: prevSong,
+          surface: 'turntable'
+        });
+        return;
+      }
+      turntablePlaySong(prevSong.id, true);
     }
 
     function turntableTogglePlay() {
@@ -13881,8 +14031,12 @@
         return;
       }
       if (audioTurntable.paused) {
-        if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (audioTurntable.currentTime || 0) >= PREVIEW_LIMIT_SECONDS) {
-          handleTurntable30sPreviewLimitReached();
+        if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (
+          previewLimitTriggeredForTurntableSong ||
+          expiredPreviewSongIds.has(turntableActiveSongId) ||
+          (audioTurntable.currentTime || 0) >= PREVIEW_LIMIT_SECONDS - 0.05
+        )) {
+          handleTurntable30sPreviewLimitReached(true);
           return;
         }
         audioTurntable.play().then(() => {
@@ -13910,8 +14064,12 @@
       const cur = audioTurntable.currentTime || 0;
       const dur = audioTurntable.duration || 120;
       const nextTime = Math.max(0, Math.min(dur, cur + delta));
-      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && nextTime >= PREVIEW_LIMIT_SECONDS) {
-        handleTurntable30sPreviewLimitReached();
+      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (
+        nextTime >= PREVIEW_LIMIT_SECONDS ||
+        previewLimitTriggeredForTurntableSong ||
+        expiredPreviewSongIds.has(turntableActiveSongId)
+      )) {
+        handleTurntable30sPreviewLimitReached(true);
         return;
       }
       audioTurntable.currentTime = nextTime;
@@ -13959,9 +14117,13 @@
 
     function turntableOnSliderChange(val) {
       const numVal = parseFloat(val);
-      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && numVal >= PREVIEW_LIMIT_SECONDS) {
+      if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (
+        numVal >= PREVIEW_LIMIT_SECONDS ||
+        previewLimitTriggeredForTurntableSong ||
+        expiredPreviewSongIds.has(turntableActiveSongId)
+      )) {
         isTurntableSeeking = false;
-        handleTurntable30sPreviewLimitReached();
+        handleTurntable30sPreviewLimitReached(true);
         return;
       }
       if (audioTurntable) {
@@ -14014,7 +14176,7 @@
         if (isTurntableSeeking) return;
         const cur = audioTurntable.currentTime || 0;
         if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && cur >= PREVIEW_LIMIT_SECONDS) {
-          handleTurntable30sPreviewLimitReached();
+          handleTurntable30sPreviewLimitReached(false);
           return;
         }
         const dur = audioTurntable.duration || 120;
@@ -14046,6 +14208,10 @@
       });
 
       audioTurntable.addEventListener('ended', () => {
+        if (isSongInPreviewMode(turntableActiveSongId, 'turntable')) {
+          handleTurntable30sPreviewLimitReached(true);
+          return;
+        }
         if (turntableLoopMode === 'single') {
           audioTurntable.currentTime = 0;
           audioTurntable.play().catch(e => console.warn(e));
@@ -14054,7 +14220,17 @@
         }
       });
 
-      audioTurntable.addEventListener('play', () => turntableSetPlayState(true));
+      audioTurntable.addEventListener('play', () => {
+        if (isSongInPreviewMode(turntableActiveSongId, 'turntable') && (
+          previewLimitTriggeredForTurntableSong ||
+          expiredPreviewSongIds.has(turntableActiveSongId) ||
+          (audioTurntable.currentTime || 0) >= PREVIEW_LIMIT_SECONDS - 0.05
+        )) {
+          handleTurntable30sPreviewLimitReached(true);
+          return;
+        }
+        turntableSetPlayState(true);
+      });
       audioTurntable.addEventListener('pause', () => {
         if (!audioTurntable.ended) turntableSetPlayState(false);
       });
