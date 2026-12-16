@@ -1837,7 +1837,7 @@
   <!-- ========================================================= -->
   <!-- 頁面 1：宇宙 5 選項 3D 空間旋轉舞台 (鎖定視口比例 + 銀河旋臂 + 流星星群) -->
   <!-- ========================================================= -->
-  <div id="view-lobby" class="relative flex flex-col p-3 sm:p-4 md:p-5 max-w-6xl mx-auto w-full justify-between h-[calc(100vh-1.25rem)] max-h-[740px] min-h-[580px] rounded-3xl overflow-hidden border border-slate-700/70 shadow-[0_25px_70px_-12px_rgba(0,0,0,0.9)] my-1 select-none" style="background: radial-gradient(circle at 50% 30%, #151d36 0%, #0c1224 45%, #020617 100%);">
+  <div id="view-lobby" class="relative flex flex-col p-3 sm:p-4 md:p-5 max-w-6xl mx-auto w-full justify-between h-auto lg:h-[calc(100vh-1.25rem)] lg:max-h-[740px] min-h-0 sm:min-h-[360px] lg:min-h-[580px] rounded-3xl overflow-x-hidden overflow-y-auto lg:overflow-hidden border border-slate-700/70 shadow-[0_25px_70px_-12px_rgba(0,0,0,0.9)] my-1 select-none" style="background: radial-gradient(circle at 50% 30%, #151d36 0%, #0c1224 45%, #020617 100%);">
     
     <!-- 背景裝飾：銀河系旋臂、斜向銀河星河、星座連線、多軌道流星與40+璀璨動態星群 -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -1948,7 +1948,7 @@
     </div>
 
     <!-- 頂部狀態列：左上方獨立醒目無框 Logo (點選展開官方主題曲與動態歌詞)，右側總積分與家長設定 -->
-    <header class="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-3 pb-2 pt-1">
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-2 pb-2 pt-1">
       <!-- 左上方：全新 3D 獨立品牌 Logo [ KaiDance 奇妙星律動 ] (點選展開主題曲《Jump to the Moon》與電影滾動歌詞) -->
       <div id="home-kaidance-logo-btn" class="flex items-center gap-3.5 group cursor-pointer select-none self-start sm:self-auto hover-glow-logo" onclick="toggleThemeSongLyricsMode(event)" title="點選 KaiDance 播放官方主題曲《Jump to the Moon》與電影滾動歌詞">
         <img src="./images/ui/kaidance_logo.png" alt="KaiDance 奇妙星律動" class="h-14 md:h-18 lg:h-20 w-auto object-contain glow-kaidance-logo anim-float">
@@ -1956,15 +1956,15 @@
           <div class="flex items-center gap-2">
             <span class="font-black text-2xl md:text-3xl lg:text-4xl tracking-tight text-white select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">KaiDance</span>
           </div>
-          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+          <div class="flex flex-col items-start gap-1 mt-0.5">
             <span class="text-xs md:text-sm lg:text-base font-extrabold bg-gradient-to-r from-amber-300 via-pink-300 to-sky-300 bg-clip-text text-transparent select-none drop-shadow-sm">奇妙星律動</span>
-            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.16.02)">B.26.12.16.02</span>
+            <span id="app-version-badge-home" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-black bg-indigo-950/90 text-cyan-300 border border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)] select-none" title="KaiDance 官方版本編號 (B.26.12.16.03)">B.26.12.16.03</span>
           </div>
         </div>
       </div>
 
       <!-- 右側：旋轉 CD 背景音樂開關 + 累計總積分(點擊開排行榜) + 家長帳號同步 + VIP 訂閱 + 家長教練設定 -->
-      <div class="flex items-center gap-1.5 sm:gap-2 self-center sm:self-auto flex-wrap sm:flex-nowrap justify-center sm:justify-end w-full sm:w-auto">
+      <div class="flex items-center gap-1.5 sm:gap-2 self-center sm:self-auto flex-wrap justify-center sm:justify-end w-full sm:w-auto">
 
         <!-- 💿 CD 旋轉唱片背景音樂開關 (開啟時彩色旋轉，關閉時灰階停止) -->
         <button id="btn-home-cd" onclick="toggleHomeBgmFromCD(event)" 
@@ -1999,7 +1999,7 @@
         </button>
 
         <!-- 👨‍👩‍👧‍👦 家長雲端帳號與跨設備同步按鈕 (比照 KaiSpeak) -->
-        <button type="button" id="btn-home-account-sync" onclick="openParentAccountModal()"
+        <button type="button" id="btn-home-account-sync" onclick="triggerParentalGate(() => openParentAccountModal(), 'parent_account_sync')"
                 class="flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 border border-indigo-400/70 hover:border-indigo-300 px-2.5 sm:px-3 py-1.5 rounded-full text-white shadow-md transition-all active:scale-95 cursor-pointer select-none shrink-0"
                 title="家長雲端主帳號 · 跨設備 (iPad/手機/電腦) 同步 VIP 權限與累積總積分">
           <span class="text-xs sm:text-sm">👨‍👩‍👧‍👦</span>
@@ -2076,7 +2076,7 @@
       <div id="home-3d-stage" class="home-3d-stage relative w-full h-[350px] sm:h-[410px] flex items-center justify-center">
 
         <!-- 舞台底部霓虹發光旋轉圓盤地面 (隨選中項目切換光暈主色，位置同步上移配合軌道) -->
-        <div id="home-turntable-floor" class="absolute top-[73%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full border-2 border-white/25 pointer-events-none transition-all duration-500" style="transform: translate(-50%, -50%) rotateX(76deg); background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(245,158,11,0.25) 35%, rgba(56,189,248,0.18) 60%, transparent 75%); box-shadow: 0 0 50px rgba(245,158,11,0.45), inset 0 0 40px rgba(56,189,248,0.35);"></div>
+        <div id="home-turntable-floor" class="absolute top-[73%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] max-w-[92vw] h-[620px] max-h-[92vw] rounded-full border-2 border-white/25 pointer-events-none transition-all duration-500" style="transform: translate(-50%, -50%) rotateX(76deg); background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(245,158,11,0.25) 35%, rgba(56,189,248,0.18) 60%, transparent 75%); box-shadow: 0 0 50px rgba(245,158,11,0.45), inset 0 0 40px rgba(56,189,248,0.35);"></div>
 
         <!-- 5 個立體項目容器 (由 JS 動態建立) -->
         <div id="home-carousel-ring" class="relative w-full h-full flex items-center justify-center"></div>
@@ -2226,8 +2226,8 @@
   <!-- 彈窗：家長與教練設定 (Parent & Coach Settings Modal)       -->
   <!-- 支援語音開關、鏡頭預設開關、靈敏度預設、音樂與太空氛圍音效      -->
   <!-- ========================================================= -->
-  <div id="modal-parent-settings" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white">
+  <div id="modal-parent-settings" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="relative bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 sm:p-6 md:p-8 max-w-lg w-full my-auto max-h-[92vh] overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white">
       <!-- 標題 -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-800">
         <div class="flex items-center gap-3">
@@ -2368,7 +2368,7 @@
       <div class="pt-3 flex items-center justify-between border-t border-slate-800">
         <div class="flex items-center gap-2">
           <button onclick="resetParentSettingsDefault()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">恢復預設值</button>
-          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.16.02</span>
+          <span class="text-[11px] font-mono font-bold text-cyan-300/80 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-cyan-400/30">Ver B.26.12.16.03</span>
         </div>
         <button onclick="closeParentSettingsModal()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition active:scale-95">確認並儲存</button>
       </div>
@@ -2629,7 +2629,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.16.02</span>
+          <span class="text-[10px] font-mono font-bold text-cyan-300/80">Ver B.26.12.16.03</span>
           <button type="button" onclick="resetSubscriptionToFreeLocked()" class="px-3 py-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/40 font-bold transition cursor-pointer">
             🔒 重置為免費體驗版
           </button>
@@ -2791,8 +2791,8 @@
   <!-- ========================================================= -->
   <!-- 🛡️ 彈窗：Apple App Store 兒童類必備「家長防誤觸驗證門檻」     -->
   <!-- ========================================================= -->
-  <div id="modal-parental-gate" class="hidden fixed inset-0 z-[130] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border-2 border-amber-400/80 rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl text-center text-white space-y-4">
+  <div id="modal-parental-gate" class="hidden fixed inset-0 z-[130] bg-black/80 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-slate-900 border-2 border-amber-400/80 rounded-3xl p-4 sm:p-6 max-w-sm w-full my-auto max-h-[92vh] overflow-y-auto shadow-2xl text-center text-white space-y-3 sm:space-y-4">
       <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/60 flex items-center justify-center text-2xl mx-auto">
         🛡️
       </div>
@@ -2888,7 +2888,7 @@
 
       <!-- 底部說明與關閉 -->
       <div class="mt-3 pt-2.5 border-t border-indigo-900/60 flex items-center justify-between shrink-0 flex-wrap gap-2">
-        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.16.02</span></span>
+        <span class="text-[11px] text-indigo-300">💡 綁定「👨‍👩‍👧‍👦 家長雲端帳號」即可把累積總積分與 VIP 同步到所有設備！ · <span class="font-mono text-cyan-300">Ver B.26.12.16.03</span></span>
         <button type="button" onclick="DanceLeaderboardEngine.closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
           返回跳舞
         </button>
@@ -2951,7 +2951,7 @@
       <div class="p-3 bg-slate-950/80 rounded-2xl border border-white/10 text-left space-y-1">
         <div class="flex items-center justify-between text-xs font-black text-amber-300">
           <span>💡 跨設備同步保障機制（與 KaiSpeak 相同架構）：</span>
-          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.16.02</span>
+          <span class="font-mono text-[10px] text-cyan-300">Ver B.26.12.16.03</span>
         </div>
         <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
           <li><strong>一處購買，全家多設備通行</strong>：在平板購買或開通 VIP 後，新平板、手機或電腦登入同帳號（或掃描 QR Code）即自動開通 VIP。</li>
@@ -2999,7 +2999,7 @@
   <!-- 🌟 頁面 1-A：K-Pop 舞蹈戰隊 5 位小朋友 3D 環形旋轉選單頁    -->
   <!-- (上方動態投射燈掃射 + 圓形立體轉盤選角 + 小朋友童聲口號 + 專屬 8 首歌單連播) -->
   <!-- ========================================================= -->
-  <div id="view-dancer-squad" class="hidden flex-1 flex flex-col p-3 sm:p-4 md:p-5 max-w-6xl mx-auto w-full rounded-3xl overflow-hidden jelly-cosmic-stage my-2 relative">
+  <div id="view-dancer-squad" class="hidden flex-1 flex flex-col p-3 sm:p-4 md:p-5 max-w-6xl mx-auto w-full max-w-full rounded-3xl overflow-hidden overflow-x-hidden jelly-cosmic-stage my-2 relative">
 
     <!-- 🔦 上方演唱會舞台動態投射燈掃射系統 + K-Pop 5 人戰隊全景背景壓底 -->
     <div class="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none z-0">
@@ -3262,10 +3262,10 @@
     <canvas id="stage-panoramic-laser-canvas" class="absolute inset-0 w-full h-full pointer-events-none rounded-3xl z-10"></canvas>
 
     <!-- 教室頂欄：返回、3D主題徽章+歌曲名、火柴人皮膚、人數、得分、全螢幕 -->
-    <header class="jelly-glass-bar rounded-2xl md:rounded-3xl p-2 md:px-4 mb-2 flex items-center justify-between gap-2.5 overflow-x-auto allow-touch-scroll allow-touch-scroll-x touch-scroll-x min-h-[56px] md:min-h-[62px] shrink-0 no-scrollbar relative z-30" style="touch-action: pan-x !important; -webkit-overflow-scrolling: touch;">
+    <header class="jelly-glass-bar rounded-2xl md:rounded-3xl p-1.5 sm:p-2 md:px-4 mb-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 min-h-[56px] md:min-h-[62px] shrink-0 relative z-30 max-w-full">
       
       <!-- 返回與曲名 (含專屬 3D 主題果凍小圖示 + 左上角當前星球小標章) -->
-      <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 md:gap-2.5 max-w-full">
         <button onclick="backToLobby()" class="jelly-btn-indigo px-3.5 py-1.5 rounded-2xl text-xs font-black transition flex items-center gap-1 active:scale-95 shrink-0">
           ◀ 返回選歌
         </button>
@@ -3289,9 +3289,9 @@
       </div>
 
       <!-- 中間：火柴人外觀切換與人數模式 -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full">
         <!-- 火柴人頭部造型切換 (人物類 / 野生動物類 / 農場動物類) -->
-        <div class="header-pill-group flex items-center bg-slate-950/55 p-1 rounded-2xl border border-white/15 shadow-inner shrink-0">
+        <div class="header-pill-group flex flex-wrap items-center bg-slate-950/55 p-1 rounded-2xl border border-white/15 shadow-inner max-w-full">
           <button id="theme-btn-human" onclick="setHeadTheme('human')" class="px-2 md:px-2.5 py-1 rounded-xl text-xs font-black jelly-btn-gold transition" title="P1小男孩 · P2小女孩 · P3老爺爺">
             🧑 人物類
           </button>
@@ -3304,7 +3304,7 @@
         </div>
 
         <!-- 人數模式切換 (1人免費 / 2~6人全家派對 VIP) -->
-        <div class="header-pill-group flex items-center bg-slate-950/55 p-1 rounded-2xl border border-white/15 shadow-inner shrink-0" title="1人免費體驗；開啟 VIP 解鎖 2–6 人全家同屏共舞！">
+        <div class="header-pill-group flex flex-wrap items-center bg-slate-950/55 p-1 rounded-2xl border border-white/15 shadow-inner max-w-full" title="1人免費體驗；開啟 VIP 解鎖 2–6 人全家同屏共舞！">
           <span class="text-[10px] font-bold text-cyan-200/90 px-1.5 hidden lg:inline-flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>自動感應:
           </span>
@@ -3327,7 +3327,7 @@
       </div>
 
       <!-- 右側：口令開關、得分牌、全屏 (固定寬高容器，跳動時絕不擠壓排版) -->
-      <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 md:gap-2.5 max-w-full">
         <!-- 名師原聲開關 -->
         <button id="btn-voice-toggle" onclick="toggleVoice()" class="jelly-btn-emerald px-2.5 md:px-3 py-1.5 rounded-2xl text-xs font-black transition flex items-center gap-1 shrink-0 active:scale-95">
           <span id="voice-icon">🔊</span> 口令: 開
@@ -3583,7 +3583,7 @@
       </div>
 
       <!-- 🎵 30 秒免費試跳橫幅 (僅對 38 首試跳曲顯示，完整免費/VIP 曲自動隱藏) -->
-      <div id="dance-preview-30s-bar" class="hidden px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-300/60 flex items-center justify-between gap-2 text-[11px]">
+      <div id="dance-preview-30s-bar" class="hidden px-3 py-1.5 rounded-xl bg-slate-900/90 border border-amber-400/80 text-amber-200 flex items-center justify-between gap-2 text-[11px] shadow-md">
         <span id="dance-preview-30s-text" class="font-black text-amber-200 flex items-center gap-1.5 truncate">
           <span>🎵</span>
           <span>免費試跳 30 秒 (30s Preview) · 剩餘 <strong id="dance-preview-30s-countdown" class="font-mono text-white">30s</strong></span>
@@ -3693,7 +3693,7 @@
   <!-- ======================================================== -->
   <!-- 🪐 Kai 宇宙星空黑膠唱片機 (全 4 張專輯純音樂欣賞廳) -->
   <!-- ======================================================== -->
-  <div id="view-turntable" class="hidden flex-1 flex flex-col p-2.5 sm:p-3 md:p-4 max-w-6xl mx-auto w-full h-[calc(100vh-0.75rem)] max-h-[900px] min-h-[560px] rounded-3xl overflow-hidden border border-slate-700/80 shadow-[0_25px_70px_-12px_rgba(0,0,0,0.9)] my-0.5 select-none relative" style="background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #151132 45%, #0e0a22 80%, #0a0718 100%);">
+  <div id="view-turntable" class="hidden flex-1 flex flex-col p-2.5 sm:p-3 md:p-4 max-w-6xl mx-auto w-full min-h-0 h-auto max-h-none overflow-y-auto overflow-x-hidden lg:h-[calc(100vh-0.75rem)] lg:max-h-[900px] lg:overflow-hidden rounded-3xl border border-slate-700/80 shadow-[0_25px_70px_-12px_rgba(0,0,0,0.9)] my-0.5 select-none relative" style="background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #151132 45%, #0e0a22 80%, #0a0718 100%);">
     
     <!-- 深空星光背景裝飾 -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -4079,7 +4079,7 @@
     // 零 IDFA · 零 GAID · 零第三方廣告 SDK · 零兒童 PII，僅使用匿名輪換 anon_profile_id
     // ========================================================
     const KAI_BUILD_CHANNEL = 'BETA';
-    const KAIDANCE_APP_VERSION = 'B.26.12.16.02';
+    const KAIDANCE_APP_VERSION = 'B.26.12.16.03';
 
     window.KAIquestCDP = (function createKAIquestCDP() {
       const STORAGE_QUEUE_KEY = 'kaidance_cdp_events_queue';
